@@ -1,0 +1,27 @@
+# Hushtab next to an agent's container. The port is not published: only containers on this network reach it.
+# Run: HUSHTAB_TOKEN=$(openssl rand -hex 32) docker compose -f docker-compose.example.yml up -d
+services:
+  hushtab:
+    build: .
+    environment:
+      HUSHTAB_TOKEN: ${HUSHTAB_TOKEN:?set HUSHTAB_TOKEN}
+    volumes:
+      - hushtab-workspace:/workspace
+      - hushtab-profiles:/home/hushtab/.cache
+    shm_size: 1gb # Chrome needs more than Docker's default 64 MB /dev/shm
+    security_opt:
+      - seccomp=seccomp-chrome.json # lets Chrome's sandbox create namespaces; see README
+
+  agent:
+    image: node:22-bookworm-slim # your agent's image, with hushtab-remote-cli installed
+    command: sleep infinity
+    environment:
+      HUSHTAB_URL: http://hushtab:8931
+      HUSHTAB_TOKEN: ${HUSHTAB_TOKEN:?set HUSHTAB_TOKEN}
+    depends_on:
+      hushtab:
+        condition: service_healthy
+
+volumes:
+  hushtab-workspace:
+  hushtab-profiles:

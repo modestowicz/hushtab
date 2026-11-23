@@ -1,0 +1,2262 @@
+- generic [active] [ref=f2e1]:
+  - link "Jump to content" [ref=f2e2] [cursor=pointer]:
+    - /url: "#bodyContent"
+  - banner [ref=f2e4]:
+    - generic [ref=f2e5]:
+      - navigation "Site" [ref=f2e6]:
+        - generic "Main menu" [ref=f2e7]:
+          - button "Main menu" [ref=f2e8] [cursor=pointer]
+          - generic [ref=f2e11]: Main menu
+      - link [ref=f2e12] [cursor=pointer]:
+        - /url: /wiki/Main_Page
+        - generic [ref=f2e13]:
+          - img "Wikipedia" [ref=f2e14]
+          - img "The Free Encyclopedia" [ref=f2e15]
+    - generic [ref=f2e16]:
+      - search [ref=f2e17]:
+        - generic [ref=f2e20]:
+          - searchbox "Search Wikipedia" [ref=f2e23]
+          - button "Search" [ref=f2e25]
+      - navigation "Personal tools" [ref=f2e26]:
+        - list [ref=f2e30]:
+          - listitem [ref=f2e31]:
+            - link "Donate" [ref=f2e32] [cursor=pointer]:
+              - /url: https://donate.wikimedia.org/?wmf_source=donate&wmf_medium=sidebar&wmf_campaign=en.wikipedia.org&uselang=en
+          - listitem [ref=f2e33]:
+            - link "Create account" [ref=f2e34] [cursor=pointer]:
+              - /url: /w/index.php?title=Special:CreateAccount&returnto=Markdown
+          - listitem [ref=f2e35]:
+            - link "Log in" [ref=f2e36] [cursor=pointer]:
+              - /url: /w/index.php?title=Special:UserLogin&returnto=Markdown
+  - generic [ref=f2e38]:
+    - navigation "Contents" [ref=f2e42]:
+      - generic [ref=f2e44]:
+        - generic [ref=f2e45]:
+          - heading "Contents" [level=2] [ref=f2e46]
+          - button "Hide Contents" [ref=f2e47] [cursor=pointer]: hide
+        - list [ref=f2e48]:
+          - listitem [ref=f2e49]:
+            - link "(Top)" [ref=f2e50] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=f2e52]:
+            - link "History" [ref=f2e53] [cursor=pointer]:
+              - /url: "#History"
+            - list
+          - listitem [ref=f2e55]:
+            - link "Rise and divergence" [ref=f2e56] [cursor=pointer]:
+              - /url: "#Rise_and_divergence"
+            - list
+          - listitem [ref=f2e58]:
+            - link "CommonMark" [ref=f2e59] [cursor=pointer]:
+              - /url: "#CommonMark"
+            - button "Toggle CommonMark subsection" [expanded] [ref=f2e61]
+            - list [ref=f2e64]:
+              - listitem [ref=f2e65]:
+                - link "Standardization" [ref=f2e66] [cursor=pointer]:
+                  - /url: "#Standardization"
+                - list
+              - listitem [ref=f2e68]:
+                - link "Name" [ref=f2e69] [cursor=pointer]:
+                  - /url: "#Name"
+                - list
+              - listitem [ref=f2e71]:
+                - link "Adoption" [ref=f2e72] [cursor=pointer]:
+                  - /url: "#Adoption"
+                - list
+          - listitem [ref=f2e74]:
+            - link "Variants" [ref=f2e75] [cursor=pointer]:
+              - /url: "#Variants"
+            - button "Toggle Variants subsection" [expanded] [ref=f2e77]
+            - list [ref=f2e80]:
+              - listitem [ref=f2e81]:
+                - link "GitHub Flavored Markdown" [ref=f2e82] [cursor=pointer]:
+                  - /url: "#GitHub_Flavored_Markdown"
+                - list
+              - listitem [ref=f2e85]:
+                - link "Markdown Extra" [ref=f2e86] [cursor=pointer]:
+                  - /url: "#Markdown_Extra"
+                - list
+          - listitem [ref=f2e88]:
+            - link "Examples" [ref=f2e89] [cursor=pointer]:
+              - /url: "#Examples"
+            - list
+          - listitem [ref=f2e91]:
+            - link "Implementations" [ref=f2e92] [cursor=pointer]:
+              - /url: "#Implementations"
+            - list
+          - listitem [ref=f2e94]:
+            - link "See also" [ref=f2e95] [cursor=pointer]:
+              - /url: "#See_also"
+            - list
+          - listitem [ref=f2e97]:
+            - link "Explanatory notes" [ref=f2e98] [cursor=pointer]:
+              - /url: "#Explanatory_notes"
+            - list
+          - listitem [ref=f2e100]:
+            - link "References" [ref=f2e101] [cursor=pointer]:
+              - /url: "#References"
+            - list
+          - listitem [ref=f2e103]:
+            - link "Further reading" [ref=f2e104] [cursor=pointer]:
+              - /url: "#Further_reading"
+            - list
+          - listitem [ref=f2e106]:
+            - link "External links" [ref=f2e107] [cursor=pointer]:
+              - /url: "#External_links"
+            - list
+    - main [ref=f2e110]:
+      - generic [ref=f2e111]:
+        - heading "Markdown" [level=1] [ref=f2e112]
+        - generic [ref=f2e114]:
+          - button "33 languages" [ref=f2e115] [cursor=pointer]
+          - generic [ref=f2e118]: 33 languages
+      - generic [ref=f2e120]:
+        - navigation "Namespaces" [ref=f2e122]:
+          - list [ref=f2e125]:
+            - listitem [ref=f2e126]:
+              - link "Article" [ref=f2e127] [cursor=pointer]:
+                - /url: /wiki/Markdown
+            - listitem [ref=f2e129]:
+              - link "Talk" [ref=f2e130] [cursor=pointer]:
+                - /url: /wiki/Talk:Markdown
+        - generic [ref=f2e132]:
+          - navigation "Views" [ref=f2e133]:
+            - list [ref=f2e136]:
+              - listitem [ref=f2e137]:
+                - link "Read" [ref=f2e138] [cursor=pointer]:
+                  - /url: /wiki/Markdown
+              - listitem [ref=f2e140]:
+                - link "Edit" [ref=f2e141] [cursor=pointer]:
+                  - /url: /w/index.php?title=Markdown&action=edit
+              - listitem [ref=f2e143]:
+                - link "View history" [ref=f2e144] [cursor=pointer]:
+                  - /url: /w/index.php?title=Markdown&action=history
+              - listitem [ref=f2e146]:
+                - link "Save" [ref=f2e147] [cursor=pointer]:
+                  - /url: "#"
+          - navigation "Page tools" [ref=f2e150]:
+            - generic [ref=f2e151]:
+              - button "Tools" [ref=f2e152] [cursor=pointer]
+              - generic [ref=f2e155]: Tools
+      - navigation "Appearance" [ref=f2e158]:
+        - generic [ref=f2e160]:
+          - generic [ref=f2e161]:
+            - generic [ref=f2e162]: Appearance
+            - button "Hide Appearance" [ref=f2e163] [cursor=pointer]: hide
+          - generic [ref=f2e164]:
+            - generic [ref=f2e165]: Text
+            - list [ref=f2e167]:
+              - listitem [ref=f2e168]:
+                - generic [ref=f2e170]:
+                  - generic [ref=f2e171]:
+                    - radio "Small" [ref=f2e172]
+                    - generic [ref=f2e174]: Small
+                  - generic [ref=f2e176]:
+                    - radio "Standard" [checked] [ref=f2e177]
+                    - generic [ref=f2e179]: Standard
+                  - generic [ref=f2e181]:
+                    - radio "Large" [ref=f2e182]
+                    - generic [ref=f2e184]: Large
+          - generic [ref=f2e186]:
+            - generic [ref=f2e187]: Width
+            - list [ref=f2e189]:
+              - listitem [ref=f2e190]:
+                - generic [ref=f2e192]:
+                  - generic [ref=f2e193]:
+                    - radio "Standard" [checked] [ref=f2e194]
+                    - generic [ref=f2e196]: Standard
+                  - generic [ref=f2e198]:
+                    - radio "Wide" [ref=f2e199]
+                    - generic [ref=f2e201]: Wide
+          - generic [ref=f2e203]:
+            - generic [ref=f2e204]: Color
+            - list [ref=f2e206]:
+              - listitem [ref=f2e207]:
+                - generic [ref=f2e209]:
+                  - generic [ref=f2e210]:
+                    - radio "Automatic" [ref=f2e211]
+                    - generic [ref=f2e213]: Automatic
+                  - generic [ref=f2e215]:
+                    - radio "Light" [checked] [ref=f2e216]
+                    - generic [ref=f2e218]: Light
+                  - generic [ref=f2e220]:
+                    - radio "Dark" [ref=f2e221]
+                    - generic [ref=f2e223]: Dark
+      - generic "Markdown" [ref=f2e225]:
+        - generic [ref=f2e226]: From Wikipedia, the free encyclopedia
+        - generic [ref=f2e229]:
+          - generic [ref=f2e230]:
+            - note [ref=f2e231]:
+              - text: For the marketing term, see
+              - link "Price markdown" [ref=f2e232] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Price_markdown
+              - text: .
+            - link [ref=f2e235] [cursor=pointer]:
+              - /url: https://en.wikipedia.org/wiki/File:Question_book-new.svg
+              - img "icon" [ref=f2e236]
+            - generic [ref=f2e237]:
+              - text: This article
+              - generic [ref=f2e238]:
+                - text: relies excessively on
+                - link "references" [ref=f2e239] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Wikipedia:Verifiability
+                - text: to
+                - link "primary sources" [ref=f2e240] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Wikipedia:No_original_research#Primary,_secondary_and_tertiary_sources
+              - text: .
+              - generic [ref=f2e241]:
+                - text: Please improve this article by adding
+                - link "secondary or tertiary sources" [ref=f2e242] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Wikipedia:No_original_research#Primary,_secondary_and_tertiary_sources
+                - text: .
+                - generic [ref=f2e244]:
+                  - text: "Find sources:"
+                  - link "\"Markdown\"" [ref=f2e245] [cursor=pointer]:
+                    - /url: https://www.google.com/search?as_eq=wikipedia&q=%22Markdown%22
+                  - text: –
+                  - link "news" [ref=f2e246] [cursor=pointer]:
+                    - /url: https://www.google.com/search?tbm=nws&q=%22Markdown%22+-wikipedia&tbs=ar:1
+                  - text: ·
+                  - link "newspapers" [ref=f2e247] [cursor=pointer]:
+                    - /url: https://www.google.com/search?&q=%22Markdown%22&tbs=bkt:s&tbm=bks
+                  - text: ·
+                  - link "books" [ref=f2e248] [cursor=pointer]:
+                    - /url: https://www.google.com/search?tbs=bks:1&q=%22Markdown%22+-wikipedia
+                  - text: ·
+                  - link "scholar" [ref=f2e249] [cursor=pointer]:
+                    - /url: https://scholar.google.com/scholar?q=%22Markdown%22
+                  - text: ·
+                  - link "JSTOR" [ref=f2e250] [cursor=pointer]:
+                    - /url: https://www.jstor.org/action/doBasicSearch?Query=%22Markdown%22&acc=on&wc=on
+              - generic [ref=f2e251]: (September 2025)
+              - generic [ref=f2e254]:
+                - text: (
+                - link "Learn how and when to remove this message" [ref=f2e256] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Help:Maintenance_template_removal
+                - text: )
+            - table [ref=f2e257]:
+              - rowgroup [ref=f2e258]:
+                - row [ref=f2e259]:
+                  - columnheader "Markdown" [ref=f2e260]
+                - row [ref=f2e261]:
+                  - cell [ref=f2e262]:
+                    - link [ref=f2e264] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/File:Markdown-mark.svg
+                - row [ref=f2e266]:
+                  - rowheader [ref=f2e267]:
+                    - link "Filename extensions" [ref=f2e268] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Filename_extension
+                  - cell [ref=f2e269]:
+                    - code [ref=f2e270]: .md
+                    - text: ","
+                    - code [ref=f2e271]: .markdown
+                    - superscript [ref=f2e272]:
+                      - link "[1]" [ref=f2e273] [cursor=pointer]:
+                        - /url: "#cite_note-df-2022-1"
+                    - superscript [ref=f2e275]:
+                      - link "[2]" [ref=f2e276] [cursor=pointer]:
+                        - /url: "#cite_note-rfc7763-2"
+                - row [ref=f2e278]:
+                  - rowheader [ref=f2e279]:
+                    - link "Internet media type" [ref=f2e280] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Media_type
+                  - cell [ref=f2e281]:
+                    - code [ref=f2e282]: text/markdown
+                    - superscript [ref=f2e283]:
+                      - link "[2]" [ref=f2e284] [cursor=pointer]:
+                        - /url: "#cite_note-rfc7763-2"
+                - row [ref=f2e286]:
+                  - rowheader [ref=f2e287]:
+                    - link "Uniform Type Identifier (UTI)" [ref=f2e288] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Uniform_Type_Identifier
+                  - cell [ref=f2e289]:
+                    - code [ref=f2e290]: net.daringfireball.markdown
+                - row [ref=f2e291]:
+                  - rowheader "UTI conformation" [ref=f2e292]
+                  - cell [ref=f2e293]:
+                    - code [ref=f2e294]: public.utf8-plain-text
+                - row [ref=f2e295]:
+                  - rowheader [ref=f2e296]:
+                    - link "Magic number" [ref=f2e297] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/File_format#Magic_number
+                  - cell "None" [ref=f2e298]
+                - row [ref=f2e299]:
+                  - rowheader "Developed by" [ref=f2e300]
+                  - cell [ref=f2e301]:
+                    - list [ref=f2e303]:
+                      - listitem [ref=f2e304]:
+                        - link "John Gruber" [ref=f2e305] [cursor=pointer]:
+                          - /url: https://en.wikipedia.org/wiki/John_Gruber
+                - row [ref=f2e306]:
+                  - rowheader "Initial release" [ref=f2e307]
+                  - cell "March 9, 2004 (22 years ago) [3][4]" [ref=f2e308]:
+                    - text: March 9, 2004
+                    - generic [ref=f2e309]: (22 years ago)
+                    - superscript [ref=f2e310]:
+                      - link "[3]" [ref=f2e311] [cursor=pointer]:
+                        - /url: "#cite_note-markdown-swartz-3"
+                    - superscript [ref=f2e313]:
+                      - link "[4]" [ref=f2e314] [cursor=pointer]:
+                        - /url: "#cite_note-gruber-2004-release-4"
+                - row [ref=f2e316]:
+                  - rowheader [ref=f2e317]:
+                    - link "Latest release" [ref=f2e318] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Software_release_life_cycle
+                  - cell "1.0.1 December 17, 2004 (21 years ago) [5]" [ref=f2e319]:
+                    - generic [ref=f2e320]:
+                      - text: 1.0.1December 17, 2004
+                      - generic [ref=f2e321]: (21 years ago)
+                      - superscript [ref=f2e322]:
+                        - link "[5]" [ref=f2e323] [cursor=pointer]:
+                          - /url: "#cite_note-md-5"
+                - row [ref=f2e325]:
+                  - rowheader "Type of format" [ref=f2e326]
+                  - cell [ref=f2e327]:
+                    - link "Open file format" [ref=f2e328] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Open_file_format
+                    - superscript [ref=f2e329]:
+                      - link "[6]" [ref=f2e330] [cursor=pointer]:
+                        - /url: "#cite_note-license-6"
+                - row [ref=f2e332]:
+                  - rowheader "Extended to" [ref=f2e333]
+                  - cell [ref=f2e334]:
+                    - link "pandoc" [ref=f2e335] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Pandoc
+                    - text: ","
+                    - link "MultiMarkdown" [ref=f2e336] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/MultiMarkdown
+                    - text: ","
+                    - link "Markdown Extra" [ref=f2e337] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Markdown_Extra
+                    - text: ","
+                    - link "CommonMark" [ref=f2e338] [cursor=pointer]:
+                      - /url: "#CommonMark"
+                    - text: ","
+                    - superscript [ref=f2e339]:
+                      - link "[7]" [ref=f2e340] [cursor=pointer]:
+                        - /url: "#cite_note-rfc7764-7"
+                    - link "RMarkdown" [ref=f2e342] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/RMarkdown
+                    - superscript [ref=f2e343]:
+                      - link "[8]" [ref=f2e344] [cursor=pointer]:
+                        - /url: "#cite_note-RMarkdown-8"
+                - row [ref=f2e346]:
+                  - rowheader "Website" [ref=f2e347]
+                  - cell [ref=f2e348]:
+                    - link "daringfireball.net/projects/markdown/" [ref=f2e350] [cursor=pointer]:
+                      - /url: https://daringfireball.net/projects/markdown/
+            - paragraph [ref=f2e351]:
+              - text: Markdown
+              - superscript [ref=f2e352]:
+                - link "[9]" [ref=f2e353] [cursor=pointer]:
+                  - /url: "#cite_note-philosophy-9"
+              - text: is a
+              - link "lightweight markup language" [ref=f2e355] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Lightweight_markup_language
+              - text: for creating
+              - link "formatted text" [ref=f2e356] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Formatted_text
+              - text: using a
+              - link "plain-text editor" [ref=f2e357] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Text_editor
+              - text: .
+              - link "John Gruber" [ref=f2e358] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/John_Gruber
+              - text: created Markdown in 2004 as an easy-to-read
+              - link "markup language" [ref=f2e359] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Markup_language
+              - text: .
+              - superscript [ref=f2e360]:
+                - link "[9]" [ref=f2e361] [cursor=pointer]:
+                  - /url: "#cite_note-philosophy-9"
+              - text: Markdown is widely used for
+              - link "blogging" [ref=f2e363] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Blog
+              - text: ","
+              - link "instant messaging" [ref=f2e364] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Instant_messaging
+              - text: ", and"
+              - link "large language models" [ref=f2e365] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Large_language_models
+              - text: ","
+              - superscript [ref=f2e366]:
+                - link "[10]" [ref=f2e367] [cursor=pointer]:
+                  - /url: "#cite_note-llm-markdown-10"
+              - text: and also used elsewhere in
+              - link "online forums" [ref=f2e369] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Online_forums
+              - text: ","
+              - link "collaborative software" [ref=f2e370] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Collaborative_software
+              - text: ","
+              - link "note-taking software" [ref=f2e371] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Note-taking_software
+              - text: ","
+              - link "documentation" [ref=f2e372] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Documentation
+              - text: pages, and
+              - link "README files" [ref=f2e373] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/README
+              - text: .
+            - paragraph [ref=f2e374]:
+              - text: The initial description of Markdown
+              - superscript [ref=f2e375]:
+                - link "[11]" [ref=f2e376] [cursor=pointer]:
+                  - /url: "#cite_note-11"
+              - text: contained ambiguities and raised unanswered questions, causing implementations to both intentionally and accidentally diverge from the original version. This was addressed in 2014 when long-standing Markdown contributors released
+              - link "CommonMark" [ref=f2e378] [cursor=pointer]:
+                - /url: "#CommonMark"
+              - text: ", an unambiguous specification and test suite for Markdown."
+              - superscript [ref=f2e379]:
+                - link "[12]" [ref=f2e380] [cursor=pointer]:
+                  - /url: "#cite_note-FutureOfMarkdown-12"
+              - superscript [ref=f2e382]:
+                - text: "["
+                - link "better source needed" [ref=f2e384] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Wikipedia:Verifiability#Questionable_sources
+                  - generic "The current source is a blog (WP:BLOG). (September 2025)" [ref=f2e385]: better source needed
+                - text: "]"
+          - region [ref=f2e386]:
+            - generic [ref=f2e387]:
+              - heading "History" [level=2] [ref=f2e388]
+              - link "edit" [ref=f2e390] [cursor=pointer]:
+                - /url: /w/index.php?title=Markdown&action=edit&section=1
+            - paragraph [ref=f2e391]:
+              - text: Markdown was inspired by pre-existing
+              - link "conventions" [ref=f2e392] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Convention_(norm)
+              - text: for marking up
+              - link "plain text" [ref=f2e393] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Plain_text
+              - text: in
+              - link "email" [ref=f2e394] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Email
+              - text: and
+              - link "usenet" [ref=f2e395] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Usenet
+              - text: posts,
+              - superscript [ref=f2e396]:
+                - link "[13]" [ref=f2e397] [cursor=pointer]:
+                  - /url: "#cite_note-ArsTechnica2014-13"
+              - text: such as the earlier markup languages
+              - link "setext" [ref=f2e399] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Setext
+              - text: (c.
+              - generic [ref=f2e400]: "1992"
+              - text: ),
+              - link "Textile" [ref=f2e401] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Textile_(markup_language)
+              - text: (c.
+              - generic [ref=f2e402]: "2002"
+              - text: ), and
+              - link "reStructuredText" [ref=f2e403] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/ReStructuredText
+              - text: (c.
+              - generic [ref=f2e404]: "2002"
+              - text: ).
+              - superscript [ref=f2e405]:
+                - link "[9]" [ref=f2e406] [cursor=pointer]:
+                  - /url: "#cite_note-philosophy-9"
+            - paragraph [ref=f2e408]:
+              - text: In 2002,
+              - link "Aaron Swartz" [ref=f2e409] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Aaron_Swartz
+              - text: created
+              - link "atx" [ref=f2e410] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Atx_(markup_language)
+              - text: and referred to it as "the true structured text format". Gruber created the Markdown language in 2004 with Swartz as his "sounding board".
+              - superscript [ref=f2e411]:
+                - link "[14]" [ref=f2e412] [cursor=pointer]:
+                  - /url: "#cite_note-Gruber-14"
+              - text: The goal of the language was to enable people "to write using an easy-to-read and easy-to-write plain text format, optionally convert it to structurally valid
+              - link "XHTML" [ref=f2e414] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/XHTML
+              - text: (or
+              - link "HTML" [ref=f2e415] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/HTML
+              - text: )".
+              - superscript [ref=f2e416]:
+                - link "[5]" [ref=f2e417] [cursor=pointer]:
+                  - /url: "#cite_note-md-5"
+            - paragraph [ref=f2e419]:
+              - text: Another key design goal was readability, that the language be readable as-is, without looking like it has been marked up with tags or formatting instructions,
+              - superscript [ref=f2e420]:
+                - link "[9]" [ref=f2e421] [cursor=pointer]:
+                  - /url: "#cite_note-philosophy-9"
+              - text: unlike text formatted with "heavier"
+              - link "markup languages" [ref=f2e423] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Markup_language
+              - text: ", such as"
+              - link "Rich Text Format" [ref=f2e424] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Rich_Text_Format
+              - text: (RTF), HTML, or even
+              - link "wikitext" [ref=f2e425] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Wikitext
+              - text: ", each of which have obvious in-line tags and formatting instructions which can make the text more difficult for humans to read."
+              - superscript [ref=f2e426]:
+                - text: "["
+                - link "citation needed" [ref=f2e428] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Wikipedia:Citation_needed
+                - text: "]"
+            - paragraph [ref=f2e429]:
+              - text: Gruber wrote a
+              - link "Perl" [ref=f2e430] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Perl
+              - text: script,
+              - code [ref=f2e431]: Markdown.pl
+              - text: ", which converts marked-up text input to valid,"
+              - link "well-formed" [ref=f2e432] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Well-formed_document
+              - text: XHTML or HTML, encoding angle brackets (
+              - code [ref=f2e433]: <
+              - text: ","
+              - code [ref=f2e434]: ">"
+              - text: ) and
+              - link "ampersands" [ref=f2e435] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Ampersand
+              - text: (
+              - code [ref=f2e436]: "&"
+              - text: ), which would be misinterpreted as special characters in those languages. It can take the role of a standalone script, a plugin for
+              - link "Blosxom" [ref=f2e437] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Blosxom
+              - text: or
+              - link "Movable Type" [ref=f2e438] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Movable_Type
+              - text: ", or of a text filter for"
+              - link "BBEdit" [ref=f2e439] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/BBEdit
+              - text: .
+              - superscript [ref=f2e440]:
+                - link "[5]" [ref=f2e441] [cursor=pointer]:
+                  - /url: "#cite_note-md-5"
+          - region [ref=f2e443]:
+            - generic [ref=f2e444]:
+              - heading "Rise and divergence" [level=2] [ref=f2e445]
+              - link "edit" [ref=f2e447] [cursor=pointer]:
+                - /url: /w/index.php?title=Markdown&action=edit&section=2
+            - paragraph [ref=f2e448]:
+              - text: As Markdown's popularity grew rapidly, many Markdown
+              - link "implementations" [ref=f2e449] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Implementation
+              - text: appeared, driven mostly by the need for additional features such as
+              - link "tables" [ref=f2e450] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Table_(information)
+              - text: ","
+              - link "footnotes" [ref=f2e451] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Note_(typography)
+              - text: ", definition lists,"
+              - superscript [ref=f2e452]:
+                - link "[note 1]" [ref=f2e453] [cursor=pointer]:
+                  - /url: "#cite_note-17"
+              - text: and Markdown inside HTML blocks.
+              - superscript [ref=f2e455]:
+                - text: "["
+                - link "citation needed" [ref=f2e457] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Wikipedia:Citation_needed
+                - text: "]"
+            - paragraph [ref=f2e458]:
+              - text: The behavior of some of these diverged from the reference implementation, as Markdown was only characterised by an informal
+              - link "specification" [ref=f2e459] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Specification_(technical_standard)
+              - superscript [ref=f2e460]:
+                - link "[17]" [ref=f2e461] [cursor=pointer]:
+                  - /url: "#cite_note-18"
+              - text: and a
+              - link "Perl" [ref=f2e463] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Perl
+              - text: implementation for conversion to HTML.
+              - superscript [ref=f2e464]:
+                - text: "["
+                - link "citation needed" [ref=f2e466] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Wikipedia:Citation_needed
+                - text: "]"
+            - paragraph [ref=f2e467]:
+              - text: At the same time, a number of ambiguities in the informal specification had attracted attention.
+              - superscript [ref=f2e468]:
+                - link "[18]" [ref=f2e469] [cursor=pointer]:
+                  - /url: "#cite_note-gfm_on_github-why_spec-19"
+              - text: These issues spurred the creation of tools such as Babelmark
+              - superscript [ref=f2e471]:
+                - link "[19]" [ref=f2e472] [cursor=pointer]:
+                  - /url: "#cite_note-babelmark-2-20"
+              - superscript [ref=f2e474]:
+                - link "[20]" [ref=f2e475] [cursor=pointer]:
+                  - /url: "#cite_note-babelmark-3-21"
+              - text: to compare the output of various implementations,
+              - superscript [ref=f2e477]:
+                - link "[21]" [ref=f2e478] [cursor=pointer]:
+                  - /url: "#cite_note-22"
+              - text: and an effort by some developers of Markdown
+              - link "parsers" [ref=f2e480] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Parsing
+              - text: "for standardization. However, Gruber has argued that complete standardization would be a mistake: \"Different sites (and people) have different needs. No one syntax would make all happy.\""
+              - superscript [ref=f2e481]:
+                - link "[22]" [ref=f2e482] [cursor=pointer]:
+                  - /url: "#cite_note-23"
+            - paragraph [ref=f2e484]:
+              - text: Gruber avoided using curly braces in Markdown to unofficially reserve them for implementation-specific extensions.
+              - superscript [ref=f2e485]:
+                - link "[23]" [ref=f2e486] [cursor=pointer]:
+                  - /url: "#cite_note-curlyBraces-24"
+          - region [ref=f2e488]:
+            - generic [ref=f2e489]:
+              - heading "CommonMark" [level=2] [ref=f2e490]
+              - link "edit" [ref=f2e492] [cursor=pointer]:
+                - /url: /w/index.php?title=Markdown&action=edit&section=3
+            - table [ref=f2e493]:
+              - rowgroup [ref=f2e494]:
+                - row [ref=f2e495]:
+                  - columnheader "CommonMark" [ref=f2e496]
+                - row [ref=f2e497]:
+                  - rowheader [ref=f2e498]:
+                    - link "Filename extensions" [ref=f2e499] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Filename_extension
+                  - cell [ref=f2e500]:
+                    - code [ref=f2e501]: .md
+                    - text: ","
+                    - code [ref=f2e502]: .markdown
+                    - superscript [ref=f2e503]:
+                      - link "[2]" [ref=f2e504] [cursor=pointer]:
+                        - /url: "#cite_note-rfc7763-2"
+                - row [ref=f2e506]:
+                  - rowheader [ref=f2e507]:
+                    - link "Internet media type" [ref=f2e508] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Media_type
+                  - cell [ref=f2e509]:
+                    - code [ref=f2e510]: text/markdown; variant=CommonMark
+                    - superscript [ref=f2e511]:
+                      - link "[7]" [ref=f2e512] [cursor=pointer]:
+                        - /url: "#cite_note-rfc7764-7"
+                - row [ref=f2e514]:
+                  - rowheader [ref=f2e515]:
+                    - link "Uniform Type Identifier (UTI)" [ref=f2e516] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Uniform_Type_Identifier
+                  - cell [ref=f2e517]:
+                    - text: uncertain
+                    - superscript [ref=f2e518]:
+                      - link "[24]" [ref=f2e519] [cursor=pointer]:
+                        - /url: "#cite_note-cm-uti-25"
+                - row [ref=f2e521]:
+                  - rowheader "UTI conformation" [ref=f2e522]
+                  - cell "public.plain-text" [ref=f2e523]
+                - row [ref=f2e524]:
+                  - rowheader "Developed by" [ref=f2e525]
+                  - cell [ref=f2e526]:
+                    - link "John MacFarlane" [ref=f2e527] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/John_MacFarlane_(philosopher)
+                    - text: ", open source"
+                - row [ref=f2e528]:
+                  - rowheader "Initial release" [ref=f2e529]
+                  - cell "October 25, 2014 (12 years ago)" [ref=f2e530]:
+                    - text: October 25, 2014
+                    - generic [ref=f2e531]: (12 years ago)
+                - row [ref=f2e532]:
+                  - rowheader [ref=f2e533]:
+                    - link "Latest release" [ref=f2e534] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Software_release_life_cycle
+                  - cell "0.31.2 January 28, 2024 (2 years ago) [25]" [ref=f2e535]:
+                    - generic [ref=f2e536]:
+                      - text: 0.31.2January 28, 2024
+                      - generic [ref=f2e537]: (2 years ago)
+                      - superscript [ref=f2e538]:
+                        - link "[25]" [ref=f2e539] [cursor=pointer]:
+                          - /url: "#cite_note-cm-spec-26"
+                - row [ref=f2e541]:
+                  - rowheader "Type of format" [ref=f2e542]
+                  - cell [ref=f2e543]:
+                    - link "Open file format" [ref=f2e544] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Open_file_format
+                - row [ref=f2e545]:
+                  - rowheader "Extended from" [ref=f2e546]
+                  - cell "Markdown" [ref=f2e547]
+                - row [ref=f2e548]:
+                  - rowheader "Extended to" [ref=f2e549]
+                  - cell [ref=f2e550]:
+                    - link "GitHub Flavored Markdown" [ref=f2e551] [cursor=pointer]:
+                      - /url: "#GFM"
+                - row [ref=f2e552]:
+                  - rowheader "Website" [ref=f2e553]
+                  - cell [ref=f2e554]:
+                    - link "commonmark.org" [ref=f2e556] [cursor=pointer]:
+                      - /url: https://commonmark.org/
+                    - link "spec.commonmark.org" [ref=f2e558] [cursor=pointer]:
+                      - /url: http://spec.commonmark.org/
+            - region [ref=f2e559]:
+              - generic [ref=f2e560]:
+                - heading "Standardization" [level=3] [ref=f2e561]
+                - link "edit" [ref=f2e563] [cursor=pointer]:
+                  - /url: /w/index.php?title=Markdown&action=edit&section=4
+              - paragraph [ref=f2e564]:
+                - text: In 2012, a group of people, including
+                - link "Jeff Atwood" [ref=f2e565] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Jeff_Atwood
+                - text: and
+                - link "John MacFarlane" [ref=f2e566] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/John_MacFarlane_(philosopher)
+                - text: ", launched what Atwood characterised as a standardization effort."
+                - superscript [ref=f2e567]:
+                  - link "[12]" [ref=f2e568] [cursor=pointer]:
+                    - /url: "#cite_note-FutureOfMarkdown-12"
+              - paragraph [ref=f2e570]:
+                - text: A community website now aims to "document various tools and resources available to document authors and developers, as well as implementors of the various Markdown implementations".
+                - superscript [ref=f2e571]:
+                  - link "[26]" [ref=f2e572] [cursor=pointer]:
+                    - /url: "#cite_note-27"
+            - region [ref=f2e574]:
+              - generic [ref=f2e575]:
+                - heading "Name" [level=3] [ref=f2e576]
+                - link "edit" [ref=f2e578] [cursor=pointer]:
+                  - /url: /w/index.php?title=Markdown&action=edit&section=5
+              - paragraph [ref=f2e579]:
+                - text: In September 2014, Gruber objected to the usage of "Markdown" in the name of this effort and it was rebranded as "CommonMark".
+                - superscript [ref=f2e580]:
+                  - link "[13]" [ref=f2e581] [cursor=pointer]:
+                    - /url: "#cite_note-ArsTechnica2014-13"
+                - superscript [ref=f2e583]:
+                  - link "[27]" [ref=f2e584] [cursor=pointer]:
+                    - /url: "#cite_note-28"
+                - superscript [ref=f2e586]:
+                  - link "[28]" [ref=f2e587] [cursor=pointer]:
+                    - /url: "#cite_note-29"
+                - text: CommonMark.org published several versions of a specification, reference implementation, test suite, and "[plans] to announce a finalized 1.0 spec and test suite in 2019".
+                - superscript [ref=f2e589]:
+                  - link "[29]" [ref=f2e590] [cursor=pointer]:
+                    - /url: "#cite_note-commonmark.org-30"
+                - text: A finalized 1.0 spec has not been released, as major issues still remain unsolved.
+                - superscript [ref=f2e592]:
+                  - link "[30]" [ref=f2e593] [cursor=pointer]:
+                    - /url: "#cite_note-31"
+            - region [ref=f2e595]:
+              - generic [ref=f2e596]:
+                - heading "Adoption" [level=3] [ref=f2e597]
+                - link "edit" [ref=f2e599] [cursor=pointer]:
+                  - /url: /w/index.php?title=Markdown&action=edit&section=6
+              - paragraph [ref=f2e600]:
+                - text: Nonetheless, several websites and projects have adopted CommonMark, including
+                - link "Codeberg" [ref=f2e601] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Codeberg
+                - text: ","
+                - link "Discourse" [ref=f2e602] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Discourse_(software)
+                - text: ","
+                - link "GitHub" [ref=f2e603] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/GitHub
+                - text: ","
+                - link "GitLab" [ref=f2e604] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/GitLab
+                - text: ","
+                - link "Reddit" [ref=f2e605] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Reddit
+                - text: ","
+                - link "Qt" [ref=f2e606] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Qt_(software)
+                - text: ","
+                - link "Stack Exchange" [ref=f2e607] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Stack_Exchange
+                - text: (
+                - link "Stack Overflow" [ref=f2e608] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Stack_Overflow
+                - text: ), and
+                - link "Swift" [ref=f2e609] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Swift_(programming_language)
+                - text: .
+              - paragraph [ref=f2e610]:
+                - text: In March 2016, two relevant informational Internet
+                - link "RFCs" [ref=f2e611] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Request_for_Comments
+                - text: "were published:"
+              - list [ref=f2e612]:
+                - listitem [ref=f2e613]:
+                  - text: RFC
+                  - link "7763" [ref=f2e614] [cursor=pointer]:
+                    - /url: https://www.rfc-editor.org/rfc/rfc7763
+                  - text: – "The text/markdown Media Type,"
+                  - superscript [ref=f2e615]:
+                    - link "[2]" [ref=f2e616] [cursor=pointer]:
+                      - /url: "#cite_note-rfc7763-2"
+                  - text: Informational.
+                  - generic [ref=f2e618]:
+                    - text: Introduces
+                    - link "MIME" [ref=f2e619] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/MIME
+                    - text: type
+                    - code [ref=f2e621]: text/markdown
+                    - text: .
+                - listitem [ref=f2e622]:
+                  - text: RFC
+                  - link "7764" [ref=f2e623] [cursor=pointer]:
+                    - /url: https://www.rfc-editor.org/rfc/rfc7764
+                  - text: "– \"Guidance on Markdown: Design Philosophies, Stability Strategies, and Select Registrations,\""
+                  - superscript [ref=f2e624]:
+                    - link "[7]" [ref=f2e625] [cursor=pointer]:
+                      - /url: "#cite_note-rfc7764-7"
+                  - text: Informational.
+                  - generic [ref=f2e627]:
+                    - text: Discusses and registers the variants
+                    - link "MultiMarkdown" [ref=f2e628] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/MultiMarkdown
+                    - text: ","
+                    - link "GitHub Flavored Markdown" [ref=f2e629] [cursor=pointer]:
+                      - /url: "#GFM"
+                    - text: (GFM),
+                    - link "Pandoc" [ref=f2e630] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Pandoc
+                    - text: ", and Markdown Extra (among others)."
+                    - superscript [ref=f2e631]:
+                      - link "[31]" [ref=f2e632] [cursor=pointer]:
+                        - /url: "#cite_note-IANA-32"
+              - paragraph [ref=f2e634]:
+                - text: It is also used for the output of generative artificial intelligences, like Gemini, in Internet browsers
+                - superscript [ref=f2e635]:
+                  - link "[32]" [ref=f2e636] [cursor=pointer]:
+                    - /url: "#cite_note-33"
+                - text: .
+          - region [ref=f2e638]:
+            - generic [ref=f2e639]:
+              - heading "Variants" [level=2] [ref=f2e640]
+              - link "edit" [ref=f2e642] [cursor=pointer]:
+                - /url: /w/index.php?title=Markdown&action=edit&section=7
+            - paragraph [ref=f2e643]:
+              - text: Websites including
+              - link "Bitbucket" [ref=f2e644] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Bitbucket
+              - text: ","
+              - link "Diaspora" [ref=f2e645] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Diaspora_(social_network)
+              - text: ","
+              - link "Discord" [ref=f2e646] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Discord
+              - text: ","
+              - superscript [ref=f2e647]:
+                - link "[33]" [ref=f2e648] [cursor=pointer]:
+                  - /url: "#cite_note-34"
+              - link "GitHub" [ref=f2e650] [cursor=pointer]:
+                - /url: "#GFM"
+              - text: ","
+              - superscript [ref=f2e651]:
+                - link "[34]" [ref=f2e652] [cursor=pointer]:
+                  - /url: "#cite_note-gfm_on_github-35"
+              - link "OpenStreetMap" [ref=f2e654] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/OpenStreetMap
+              - text: ","
+              - link "Reddit" [ref=f2e655] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Reddit
+              - text: ","
+              - superscript [ref=f2e656]:
+                - link "[35]" [ref=f2e657] [cursor=pointer]:
+                  - /url: "#cite_note-36"
+              - link "SourceForge" [ref=f2e659] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/SourceForge
+              - superscript [ref=f2e660]:
+                - link "[36]" [ref=f2e661] [cursor=pointer]:
+                  - /url: "#cite_note-37"
+              - text: and
+              - link "Stack Exchange" [ref=f2e663] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Stack_Exchange
+              - superscript [ref=f2e664]:
+                - link "[37]" [ref=f2e665] [cursor=pointer]:
+                  - /url: "#cite_note-38"
+              - text: use variants of Markdown to make discussions between users easier.
+            - paragraph [ref=f2e667]:
+              - text: Depending on implementation, basic inline
+              - link "HTML tags" [ref=f2e668] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/HTML_tag
+              - text: may be supported.
+              - superscript [ref=f2e669]:
+                - link "[38]" [ref=f2e670] [cursor=pointer]:
+                  - /url: "#cite_note-39"
+            - paragraph [ref=f2e672]:
+              - text: Italic text may be implemented by
+              - code [ref=f2e673]: _underscores_
+              - text: or
+              - code [ref=f2e674]: "*single-asterisks*"
+              - text: .
+              - superscript [ref=f2e675]:
+                - link "[39]" [ref=f2e676] [cursor=pointer]:
+                  - /url: "#cite_note-italic-40"
+            - paragraph [ref=f2e678]:
+              - text: Many platforms implement spoiler formatting that hides text until hovered, clicked or tapped. The most common markup is ||spoiler|| used by Discord
+              - superscript [ref=f2e679]:
+                - link "[40]" [ref=f2e680] [cursor=pointer]:
+                  - /url: "#cite_note-41"
+              - text: ", Telegram"
+              - superscript [ref=f2e682]:
+                - link "[41]" [ref=f2e683] [cursor=pointer]:
+                  - /url: "#cite_note-42"
+              - superscript [ref=f2e685]:
+                - link "[42]" [ref=f2e686] [cursor=pointer]:
+                  - /url: "#cite_note-43"
+              - text: ", various Matrix clients"
+              - superscript [ref=f2e688]:
+                - link "[43]" [ref=f2e689] [cursor=pointer]:
+                  - /url: "#cite_note-44"
+              - text: ", now defunct Guilded"
+              - superscript [ref=f2e691]:
+                - link "[44]" [ref=f2e692] [cursor=pointer]:
+                  - /url: "#cite_note-45"
+              - text: ", a forum called Flarum"
+              - superscript [ref=f2e694]:
+                - link "[45]" [ref=f2e695] [cursor=pointer]:
+                  - /url: "#cite_note-46"
+              - text: ", a NodeBB plugin"
+              - superscript [ref=f2e697]:
+                - link "[46]" [ref=f2e698] [cursor=pointer]:
+                  - /url: "#cite_note-47"
+              - text: ", the imageboard engine JSChan"
+              - superscript [ref=f2e700]:
+                - link "[47]" [ref=f2e701] [cursor=pointer]:
+                  - /url: "#cite_note-48"
+              - text: and possibly more.
+            - region [ref=f2e703]:
+              - generic [ref=f2e704]:
+                - heading "GitHub Flavored Markdown" [level=3] [ref=f2e705]
+                - link "edit" [ref=f2e707] [cursor=pointer]:
+                  - /url: /w/index.php?title=Markdown&action=edit&section=8
+              - paragraph [ref=f2e708]:
+                - link "GitHub" [ref=f2e709] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/GitHub
+                - text: had been using its own variant of Markdown since as early as 2009,
+                - superscript [ref=f2e710]:
+                  - link "[48]" [ref=f2e711] [cursor=pointer]:
+                    - /url: "#cite_note-49"
+                - text: which added support for additional formatting such as tables and nesting
+                - link "block content" [ref=f2e713] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/HTML_element#Block_elements
+                - text: inside list elements, as well as GitHub-specific features such as auto-linking references to commits, issues, usernames, etc.
+              - paragraph [ref=f2e714]:
+                - text: In 2017, GitHub released a formal specification of its
+                - link "GitHub Flavored Markdown" [ref=f2e715] [cursor=pointer]:
+                  - /url: https://github.github.com/gfm/
+                - text: (GFM) that is based on
+                - link "CommonMark" [ref=f2e716] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/CommonMark
+                - text: .
+                - superscript [ref=f2e717]:
+                  - link "[34]" [ref=f2e718] [cursor=pointer]:
+                    - /url: "#cite_note-gfm_on_github-35"
+                - text: It is a
+                - link "strict superset" [ref=f2e720] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Superset
+                - text: of CommonMark, following its specification exactly except for tables,
+                - link "strikethrough" [ref=f2e721] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Strikethrough
+                - text: ","
+                - link "autolinks" [ref=f2e722] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Automatic_hyperlinking
+                - text: and task lists, which GFM adds as extensions.
+                - superscript [ref=f2e723]:
+                  - link "[49]" [ref=f2e724] [cursor=pointer]:
+                    - /url: "#cite_note-50"
+              - paragraph [ref=f2e726]:
+                - text: Accordingly, GitHub also changed the parser used on their sites, which required that some documents be changed. For instance, GFM now requires that the
+                - link "hash symbol" [ref=f2e727] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Number_sign
+                - text: that creates a heading be separated from the heading text by a space character.
+            - region [ref=f2e728]:
+              - generic [ref=f2e729]:
+                - heading "Markdown Extra" [level=3] [ref=f2e730]
+                - link "edit" [ref=f2e732] [cursor=pointer]:
+                  - /url: /w/index.php?title=Markdown&action=edit&section=9
+              - paragraph [ref=f2e733]:
+                - text: Markdown Extra is a
+                - link "lightweight markup language" [ref=f2e734] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Lightweight_markup_language
+                - text: based on Markdown implemented in
+                - link "PHP" [ref=f2e735] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/PHP
+                - text: (originally),
+                - link "Python" [ref=f2e736] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Python_(programming_language)
+                - text: and
+                - link "Ruby" [ref=f2e737] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Ruby_(programming_language)
+                - text: .
+                - superscript [ref=f2e738]:
+                  - link "[50]" [ref=f2e739] [cursor=pointer]:
+                    - /url: "#cite_note-fortin-2018-51"
+                - text: "It adds the following features that are not available with regular Markdown:"
+              - list [ref=f2e741]:
+                - listitem [ref=f2e742]:
+                  - text: Markdown markup inside
+                  - link "HTML" [ref=f2e743] [cursor=pointer]:
+                    - /url: https://en.wikipedia.org/wiki/HTML
+                  - text: blocks
+                - listitem [ref=f2e744]: Elements with id/class attribute
+                - listitem [ref=f2e745]: "\"Fenced code blocks\" that span multiple lines of code"
+                - listitem [ref=f2e746]:
+                  - text: Tables
+                  - superscript [ref=f2e747]:
+                    - link "[50]" [ref=f2e748] [cursor=pointer]:
+                      - /url: "#cite_note-fortin-2018-51"
+                - listitem [ref=f2e750]: Definition lists
+                - listitem [ref=f2e751]: Footnotes
+                - listitem [ref=f2e752]: Abbreviations
+              - paragraph [ref=f2e753]:
+                - text: Markdown Extra is supported in some
+                - link "content management systems" [ref=f2e754] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Content_management_system
+                - text: such as
+                - link "Drupal" [ref=f2e755] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Drupal
+                - text: ","
+                - superscript [ref=f2e756]:
+                  - link "[51]" [ref=f2e757] [cursor=pointer]:
+                    - /url: "#cite_note-52"
+                - link "Grav (CMS)" [ref=f2e759] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Grav_(CMS)
+                - text: ","
+                - link "Textpattern CMS" [ref=f2e760] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Textpattern
+                - superscript [ref=f2e761]:
+                  - link "[52]" [ref=f2e762] [cursor=pointer]:
+                    - /url: "#cite_note-53"
+                - text: and
+                - link "TYPO3" [ref=f2e764] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/TYPO3
+                - text: .
+                - superscript [ref=f2e765]:
+                  - link "[53]" [ref=f2e766] [cursor=pointer]:
+                    - /url: "#cite_note-54"
+          - region [ref=f2e768]:
+            - generic [ref=f2e769]:
+              - heading "Examples" [level=2] [ref=f2e770]
+              - link "edit" [ref=f2e772] [cursor=pointer]:
+                - /url: /w/index.php?title=Markdown&action=edit&section=10
+            - table [ref=f2e773]:
+              - rowgroup [ref=f2e774]:
+                - row [ref=f2e775]:
+                  - columnheader "Text using Markdown syntax" [ref=f2e776]
+                  - columnheader "Corresponding HTML produced by a Markdown processor" [ref=f2e777]
+                  - columnheader "Text viewed in a browser" [ref=f2e778]
+                - row [ref=f2e779]:
+                  - 'cell "Heading ======= Sub-heading ----------- # Alternative heading ## Alternative sub-heading Paragraphs are separated by a blank line. Two spaces at the end of a line produce a line break." [ref=f2e780]'
+                  - cell "<h1>Heading</h1> <h2>Sub-heading</h2> <h1>Alternative heading</h1> <h2>Alternative sub-heading</h2> <p>Paragraphs are separated by a blank line.</p> <p>Two spaces at the end of a line<br /> produce a line break.</p>" [ref=f2e783]
+                  - cell "Heading Sub-heading Alternative heading Alternative sub-heading Paragraphs are separated by a blank line. Two spaces at the end of a line produce a line break." [ref=f2e786]:
+                    - generic [ref=f2e787]: Heading
+                    - generic [ref=f2e788]: Sub-heading
+                    - generic [ref=f2e789]: Alternative heading
+                    - generic [ref=f2e790]: Alternative sub-heading
+                    - paragraph [ref=f2e791]: Paragraphs are separated by a blank line.
+                    - paragraph [ref=f2e792]: Two spaces at the end of a line produce a line break.
+                - row [ref=f2e793]:
+                  - 'cell "Text attributes *italic*, **bold**, `monospace`. Horizontal rule: ---" [ref=f2e794]'
+                  - cell "<p>Text attributes <em>italic</em>, <strong>bold</strong>, <code>monospace</code>.</p> <p>Horizontal rule:</p> <hr />" [ref=f2e797]
+                  - cell [ref=f2e800]:
+                    - text: Text attributes italic, bold,
+                    - code [ref=f2e801]: monospace
+                    - text: .
+                    - paragraph [ref=f2e802]: "Horizontal rule:"
+                    - separator [ref=f2e803]
+                - row [ref=f2e804]:
+                  - 'cell "Bullet lists nested within numbered list: 1. fruits * apple * banana 2. vegetables - carrot - broccoli" [ref=f2e805]'
+                  - cell "<p>Bullet lists nested within numbered list:</p> <ol> <li>fruits <ul> <li>apple</li> <li>banana</li> </ul></li> <li>vegetables <ul> <li>carrot</li> <li>broccoli</li> </ul></li> </ol>" [ref=f2e808]
+                  - cell [ref=f2e811]:
+                    - text: "Bullet lists nested within numbered list:"
+                    - list [ref=f2e812]:
+                      - listitem [ref=f2e813]:
+                        - text: fruits
+                        - list [ref=f2e814]:
+                          - listitem [ref=f2e815]: apple
+                          - listitem [ref=f2e816]: banana
+                      - listitem [ref=f2e817]:
+                        - text: vegetables
+                        - list [ref=f2e818]:
+                          - listitem [ref=f2e819]: carrot
+                          - listitem [ref=f2e820]: broccoli
+                - row [ref=f2e821]:
+                  - cell "A [link](http://example.com). ![Image](Icon-pictures.png \"icon\") > Markdown uses email-style characters for blockquoting. > > Multiple paragraphs need to be prepended individually. Most inline <abbr title=\"Hypertext Markup Language\">HTML</abbr> tags are supported." [ref=f2e822]
+                  - cell "<p>A <a href=\"http://example.com\">link</a>.</p> <p><img alt=\"Image\" title=\"icon\" src=\"Icon-pictures.png\" /></p> <blockquote> <p>Markdown uses email-style characters for blockquoting.</p> <p>Multiple paragraphs need to be prepended individually.</p> </blockquote> <p>Most inline <abbr title=\"Hypertext Markup Language\">HTML</abbr> tags are supported.</p>" [ref=f2e825]
+                  - cell [ref=f2e828]:
+                    - text: A
+                    - link "link" [ref=f2e829] [cursor=pointer]:
+                      - /url: https://example.com/
+                    - text: .
+                    - paragraph [ref=f2e830]:
+                      - generic "icon" [ref=f2e832]:
+                        - img "Image" [ref=f2e833]
+                    - blockquote [ref=f2e834]:
+                      - paragraph [ref=f2e835]: Markdown uses email-style characters for blockquoting.
+                      - paragraph [ref=f2e836]: Multiple paragraphs need to be prepended individually.
+                    - paragraph [ref=f2e837]: Most inline HTML tags are supported.
+          - region [ref=f2e838]:
+            - generic [ref=f2e839]:
+              - heading "Implementations" [level=2] [ref=f2e840]
+              - link "edit" [ref=f2e842] [cursor=pointer]:
+                - /url: /w/index.php?title=Markdown&action=edit&section=11
+            - paragraph [ref=f2e843]:
+              - text: Implementations of Markdown are available for over a dozen
+              - link "programming languages" [ref=f2e844] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Programming_language
+              - text: ; in addition, many
+              - link "applications" [ref=f2e845] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Application_software
+              - text: ", platforms and"
+              - link "frameworks" [ref=f2e846] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Software_framework
+              - text: support Markdown.
+              - superscript [ref=f2e847]:
+                - link "[54]" [ref=f2e848] [cursor=pointer]:
+                  - /url: "#cite_note-55"
+              - text: For example, Markdown
+              - link "plugins" [ref=f2e850] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Plug-in_(computing)
+              - text: exist for every major
+              - link "blogging" [ref=f2e851] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Blog
+              - text: platform.
+              - superscript [ref=f2e852]:
+                - link "[13]" [ref=f2e853] [cursor=pointer]:
+                  - /url: "#cite_note-ArsTechnica2014-13"
+            - paragraph [ref=f2e855]:
+              - text: While Markdown is a minimal markup language and is read and edited with a normal
+              - link "text editor" [ref=f2e856] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Text_editor
+              - text: ", there are specially designed editors that preview the files with styles, which are available for all major platforms. Many general-purpose text and"
+              - link "code editors" [ref=f2e857] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Source-code_editor
+              - text: have
+              - link "syntax highlighting" [ref=f2e858] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Syntax_highlighting
+              - text: plugins for Markdown built into them or available as optional download.
+            - paragraph [ref=f2e859]:
+              - text: Editors may feature a side-by-side preview window or render the code directly in a
+              - link "WYSIWYG" [ref=f2e860] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/WYSIWYG
+              - text: fashion. Some Markdown editors display an inline preview as users edit Markdown source. Popular examples include
+              - link "Typora" [ref=f2e861] [cursor=pointer]:
+                - /url: https://typora.io/
+              - text: ","
+              - link "Obsidian" [ref=f2e862] [cursor=pointer]:
+                - /url: https://obsidian.md/
+              - text: ", and"
+              - link "Marble" [ref=f2e863] [cursor=pointer]:
+                - /url: https://marble.md/
+              - text: .
+          - region [ref=f2e864]:
+            - generic [ref=f2e865]:
+              - heading "See also" [level=2] [ref=f2e866]
+              - link "edit" [ref=f2e868] [cursor=pointer]:
+                - /url: /w/index.php?title=Markdown&action=edit&section=12
+            - list [ref=f2e869]:
+              - listitem [ref=f2e870]:
+                - link "Comparison of document markup languages" [ref=f2e871] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Comparison_of_document_markup_languages
+              - listitem [ref=f2e872]:
+                - link "Comparison of documentation generators" [ref=f2e873] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Comparison_of_documentation_generators
+              - listitem [ref=f2e874]:
+                - link "Comparison of wiki software" [ref=f2e875] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Comparison_of_wiki_software
+              - listitem [ref=f2e876]:
+                - link "Lightweight markup language" [ref=f2e877] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Lightweight_markup_language
+              - listitem [ref=f2e878]:
+                - link "List of markup languages" [ref=f2e879] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/List_of_markup_languages
+              - listitem [ref=f2e880]:
+                - link "List of text editors" [ref=f2e881] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/List_of_text_editors
+              - listitem [ref=f2e882]:
+                - link "Wiki markup" [ref=f2e883] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Wiki_markup
+          - region [ref=f2e884]:
+            - generic [ref=f2e885]:
+              - heading "Explanatory notes" [level=2] [ref=f2e886]
+              - link "edit" [ref=f2e888] [cursor=pointer]:
+                - /url: /w/index.php?title=Markdown&action=edit&section=13
+            - list [ref=f2e891]:
+              - listitem [ref=f2e892]:
+                - link "Jump up" [ref=f2e894] [cursor=pointer]:
+                  - /url: "#cite_ref-17"
+                  - text: ^
+                - text: Technically HTML description lists
+          - region [ref=f2e895]:
+            - generic [ref=f2e896]:
+              - heading "References" [level=2] [ref=f2e897]
+              - link "edit" [ref=f2e899] [cursor=pointer]:
+                - /url: /w/index.php?title=Markdown&action=edit&section=14
+            - list [ref=f2e901]:
+              - listitem [ref=f2e902]:
+                - link "Jump up" [ref=f2e904] [cursor=pointer]:
+                  - /url: "#cite_ref-df-2022_1-0"
+                  - text: ^
+                - generic [ref=f2e905]:
+                  - generic [ref=f2e906]:
+                    - text: Gruber, John (8 January 2014).
+                    - link "\"The Markdown File Extension\"" [ref=f2e907] [cursor=pointer]:
+                      - /url: https://daringfireball.net/linked/2014/01/08/markdown-extension
+                    - text: . The Daring Fireball Company, LLC.
+                    - link "Archived" [ref=f2e908] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20200712120733/https://daringfireball.net/linked/2014/01/08/markdown-extension
+                    - text: from the original on 12 July 2020
+                    - generic [ref=f2e909]: . Retrieved 27 March 2022
+                    - text: .
+                    - generic [ref=f2e910]: "Too late now, I suppose, but the only file extension I would endorse is \".markdown\", for the same reason offered by Hilton Lipschitz: We no longer live in a 8.3 world, so we should be using the most descriptive file extensions. It's sad that all our operating systems rely on this stupid convention instead of the better creator code or a metadata model, but great that they now support longer file extensions."
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=unknown&rft.btitle=The+Markdown+File+Extension&rft.pub=The+Daring+Fireball+Company%2C+LLC&rft.date=2014-01-08&rft.au=Gruber%2C+John&rft_id=https%3A%2F%2Fdaringfireball.net%2Flinked%2F2014%2F01%2F08%2Fmarkdown-extension&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e911]:
+                - generic [ref=f2e912]:
+                  - text: ^
+                  - link "Jump up to:" [ref=f2e913] [cursor=pointer]:
+                    - /url: "#cite_ref-rfc7763_2-0"
+                  - link [ref=f2e915] [cursor=pointer]:
+                    - /url: "#cite_ref-rfc7763_2-1"
+                  - link [ref=f2e916] [cursor=pointer]:
+                    - /url: "#cite_ref-rfc7763_2-2"
+                  - link [ref=f2e917] [cursor=pointer]:
+                    - /url: "#cite_ref-rfc7763_2-3"
+                - generic [ref=f2e918]:
+                  - generic [ref=f2e919]:
+                    - text: S. Leonard (March 2016).
+                    - link "The text/markdown Media Type" [ref=f2e920] [cursor=pointer]:
+                      - /url: https://www.rfc-editor.org/rfc/rfc7763
+                    - text: .
+                    - link "Internet Engineering Task Force" [ref=f2e921] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Internet_Engineering_Task_Force
+                    - text: .
+                    - link "doi" [ref=f2e922] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Doi_(identifier)
+                    - text: ":"
+                    - generic "Freely accessible" [ref=f2e923]:
+                      - link "10.17487/RFC7763" [ref=f2e924] [cursor=pointer]:
+                        - /url: https://doi.org/10.17487%2FRFC7763
+                    - text: .
+                    - link "ISSN" [ref=f2e925] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/ISSN_(identifier)
+                    - link "2070-1721" [ref=f2e926] [cursor=pointer]:
+                      - /url: https://search.worldcat.org/issn/2070-1721
+                    - text: .
+                    - link "RFC" [ref=f2e927] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/RFC_(identifier)
+                    - link "7763" [ref=f2e928] [cursor=pointer]:
+                      - /url: https://www.rfc-editor.org/rfc/rfc7763
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=book&rft.btitle=The+text%2Fmarkdown+Media+Type&rft.pub=Internet+Engineering+Task+Force&rft.date=2016-03&rft_id=info%3Adoi%2F10.17487%2FRFC7763&rft.issn=2070-1721&rft.au=S.+Leonard&rft_id=https%3A%2F%2Fwww.rfc-editor.org%2Frfc%2Frfc7763&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+                  - text: Informational.
+              - listitem [ref=f2e929]:
+                - link "Jump up" [ref=f2e931] [cursor=pointer]:
+                  - /url: "#cite_ref-markdown-swartz_3-0"
+                  - text: ^
+                - generic [ref=f2e932]:
+                  - generic [ref=f2e933]:
+                    - link "Swartz, Aaron" [ref=f2e934] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Aaron_Swartz
+                    - text: (19 March 2004).
+                    - link "\"Markdown\"" [ref=f2e935] [cursor=pointer]:
+                      - /url: http://www.aaronsw.com/weblog/001189
+                    - text: ". Aaron Swartz: The Weblog."
+                    - link "Archived" [ref=f2e936] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20171224200232/http://www.aaronsw.com/weblog/001189
+                    - text: from the original on 24 December 2017
+                    - generic [ref=f2e937]: . Retrieved 1 September 2013
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=Aaron+Swartz%3A+The+Weblog&rft.atitle=Markdown&rft.date=2004-03-19&rft.aulast=Swartz&rft.aufirst=Aaron&rft_id=http%3A%2F%2Fwww.aaronsw.com%2Fweblog%2F001189&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e938]:
+                - link "Jump up" [ref=f2e940] [cursor=pointer]:
+                  - /url: "#cite_ref-gruber-2004-release_4-0"
+                  - text: ^
+                - generic [ref=f2e941]:
+                  - generic [ref=f2e942]:
+                    - link "Gruber, John" [ref=f2e943] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/John_Gruber
+                    - text: .
+                    - link "\"Markdown\"" [ref=f2e944] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20040311230924/https://daringfireball.net/projects/markdown/index.text
+                    - text: .
+                    - link "Daring Fireball" [ref=f2e946] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Daring_Fireball
+                    - text: . Archived from
+                    - link "the original" [ref=f2e947] [cursor=pointer]:
+                      - /url: https://daringfireball.net/projects/markdown/index.text
+                    - text: on 11 March 2004
+                    - generic [ref=f2e948]: . Retrieved 20 August 2022
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=Daring+Fireball&rft.atitle=Markdown&rft.aulast=Gruber&rft.aufirst=John&rft_id=https%3A%2F%2Fdaringfireball.net%2Fprojects%2Fmarkdown%2Findex.text&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e949]:
+                - generic [ref=f2e950]:
+                  - text: ^
+                  - link "Jump up to:" [ref=f2e951] [cursor=pointer]:
+                    - /url: "#cite_ref-md_5-0"
+                  - link [ref=f2e953] [cursor=pointer]:
+                    - /url: "#cite_ref-md_5-1"
+                  - link [ref=f2e954] [cursor=pointer]:
+                    - /url: "#cite_ref-md_5-2"
+                - generic [ref=f2e955]:
+                  - text: Markdown 1.0.1 readme source code
+                  - generic [ref=f2e956]:
+                    - link "\"Daring Fireball – Markdown\"" [ref=f2e957] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20040402182332/http://daringfireball.net/projects/markdown/
+                    - text: . 17 December 2004. Archived from
+                    - link "the original" [ref=f2e958] [cursor=pointer]:
+                      - /url: http://daringfireball.net/projects/markdown/
+                    - text: on 2 April 2004.
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=unknown&rft.btitle=Daring+Fireball+%E2%80%93+Markdown&rft.date=2004-12-17&rft_id=http%3A%2F%2Fdaringfireball.net%2Fprojects%2Fmarkdown%2F&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e959]:
+                - link "Jump up" [ref=f2e961] [cursor=pointer]:
+                  - /url: "#cite_ref-license_6-0"
+                  - text: ^
+                - generic [ref=f2e962]:
+                  - generic [ref=f2e963]:
+                    - 'link "\"Markdown: License\"" [ref=f2e964] [cursor=pointer]':
+                      - /url: http://daringfireball.net/projects/markdown/license
+                    - text: . Daring Fireball.
+                    - link "Archived" [ref=f2e965] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20200218183533/https://daringfireball.net/projects/markdown/license
+                    - text: from the original on 18 February 2020
+                    - generic [ref=f2e966]: . Retrieved 25 April 2014
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=unknown&rft.btitle=Markdown%3A+License&rft.pub=Daring+Fireball&rft_id=http%3A%2F%2Fdaringfireball.net%2Fprojects%2Fmarkdown%2Flicense&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e967]:
+                - generic [ref=f2e968]:
+                  - text: ^
+                  - link "Jump up to:" [ref=f2e969] [cursor=pointer]:
+                    - /url: "#cite_ref-rfc7764_7-0"
+                  - link [ref=f2e971] [cursor=pointer]:
+                    - /url: "#cite_ref-rfc7764_7-1"
+                  - link [ref=f2e972] [cursor=pointer]:
+                    - /url: "#cite_ref-rfc7764_7-2"
+                - generic [ref=f2e973]:
+                  - generic [ref=f2e974]:
+                    - text: S. Leonard (March 2016).
+                    - 'link "Guidance on Markdown: Design Philosophies, Stability Strategies, and Select Registrations" [ref=f2e975] [cursor=pointer]':
+                      - /url: https://www.rfc-editor.org/rfc/rfc7764
+                    - text: .
+                    - link "Internet Engineering Task Force" [ref=f2e976] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Internet_Engineering_Task_Force
+                    - text: .
+                    - link "doi" [ref=f2e977] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Doi_(identifier)
+                    - text: ":"
+                    - generic "Freely accessible" [ref=f2e978]:
+                      - link "10.17487/RFC7764" [ref=f2e979] [cursor=pointer]:
+                        - /url: https://doi.org/10.17487%2FRFC7764
+                    - text: .
+                    - link "ISSN" [ref=f2e980] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/ISSN_(identifier)
+                    - link "2070-1721" [ref=f2e981] [cursor=pointer]:
+                      - /url: https://search.worldcat.org/issn/2070-1721
+                    - text: .
+                    - link "RFC" [ref=f2e982] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/RFC_(identifier)
+                    - link "7764" [ref=f2e983] [cursor=pointer]:
+                      - /url: https://www.rfc-editor.org/rfc/rfc7764
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=book&rft.btitle=Guidance+on+Markdown%3A+Design+Philosophies%2C+Stability+Strategies%2C+and+Select+Registrations&rft.pub=Internet+Engineering+Task+Force&rft.date=2016-03&rft_id=info%3Adoi%2F10.17487%2FRFC7764&rft.issn=2070-1721&rft.au=S.+Leonard&rft_id=https%3A%2F%2Fwww.rfc-editor.org%2Frfc%2Frfc7764&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+                  - text: Informational.
+              - listitem [ref=f2e984]:
+                - link "Jump up" [ref=f2e986] [cursor=pointer]:
+                  - /url: "#cite_ref-RMarkdown_8-0"
+                  - text: ^
+                - generic [ref=f2e987]:
+                  - generic [ref=f2e988]:
+                    - link "\"RMarkdown Reference site\"" [ref=f2e989] [cursor=pointer]:
+                      - /url: https://rmarkdown.rstudio.com/
+                    - text: .
+                    - link "Archived" [ref=f2e990] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20200303054734/https://rmarkdown.rstudio.com/
+                    - text: from the original on 3 March 2020
+                    - generic [ref=f2e991]: . Retrieved 21 November 2019
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=unknown&rft.btitle=RMarkdown+Reference+site&rft_id=https%3A%2F%2Frmarkdown.rstudio.com%2F&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e992]:
+                - generic [ref=f2e993]:
+                  - text: ^
+                  - link "Jump up to:" [ref=f2e994] [cursor=pointer]:
+                    - /url: "#cite_ref-philosophy_9-0"
+                  - link [ref=f2e996] [cursor=pointer]:
+                    - /url: "#cite_ref-philosophy_9-1"
+                  - link [ref=f2e997] [cursor=pointer]:
+                    - /url: "#cite_ref-philosophy_9-2"
+                  - link [ref=f2e998] [cursor=pointer]:
+                    - /url: "#cite_ref-philosophy_9-3"
+                - generic [ref=f2e999]:
+                  - text: Markdown Syntax
+                  - generic [ref=f2e1000]:
+                    - link "\"Daring Fireball – Markdown – Syntax\"" [ref=f2e1001] [cursor=pointer]:
+                      - /url: https://daringfireball.net/projects/markdown/syntax#philosophy
+                    - text: . 13 June 2013.
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=unknown&rft.btitle=Daring+Fireball+%E2%80%93+Markdown+%E2%80%93+Syntax&rft.date=2013-06-13&rft_id=https%3A%2F%2Fdaringfireball.net%2Fprojects%2Fmarkdown%2Fsyntax%23philosophy&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+                  - text: "\"Readability, however, is emphasized above all else. A Markdown-formatted document should be publishable as-is, as plain text, without looking like it's been marked up with tags or formatting instructions. While Markdown's syntax has been influenced by several existing text-to-HTML filters — including Setext, atx, Textile, reStructuredText, Grutatext"
+                  - superscript [ref=f2e1002]:
+                    - link "[15]" [ref=f2e1003] [cursor=pointer]:
+                      - /url: "#cite_note-grutatext-15"
+                  - text: ", and EtText"
+                  - superscript [ref=f2e1005]:
+                    - link "[16]" [ref=f2e1006] [cursor=pointer]:
+                      - /url: "#cite_note-ettext-16"
+                  - text: — the single biggest source of inspiration for Markdown's syntax is the format of plain text email."
+              - listitem [ref=f2e1008]:
+                - link "Jump up" [ref=f2e1010] [cursor=pointer]:
+                  - /url: "#cite_ref-llm-markdown_10-0"
+                  - text: ^
+                - generic [ref=f2e1011]:
+                  - generic [ref=f2e1012]:
+                    - text: Dillet, Romain (6 March 2025).
+                    - link "\"Mistral adds a new API that turns any PDF document into an AI-ready Markdown file\"" [ref=f2e1013] [cursor=pointer]:
+                      - /url: https://techcrunch.com/2025/03/06/mistrals-new-ocr-api-turns-any-pdf-document-into-an-ai-ready-markdown-file/
+                    - text: . TechCrunch
+                    - generic [ref=f2e1014]: . Retrieved 7 September 2025
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=TechCrunch&rft.atitle=Mistral+adds+a+new+API+that+turns+any+PDF+document+into+an+AI-ready+Markdown+file&rft.date=2025-03-06&rft.aulast=Dillet&rft.aufirst=Romain&rft_id=https%3A%2F%2Ftechcrunch.com%2F2025%2F03%2F06%2Fmistrals-new-ocr-api-turns-any-pdf-document-into-an-ai-ready-markdown-file%2F&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1015]:
+                - link "Jump up" [ref=f2e1017] [cursor=pointer]:
+                  - /url: "#cite_ref-11"
+                  - text: ^
+                - generic [ref=f2e1018]:
+                  - generic [ref=f2e1019]:
+                    - 'link "\"Daring Fireball: Introducing Markdown\"" [ref=f2e1020] [cursor=pointer]':
+                      - /url: https://daringfireball.net/2004/03/introducing_markdown
+                    - text: . daringfireball.net.
+                    - link "Archived" [ref=f2e1021] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20200920182442/https://daringfireball.net/2004/03/introducing_markdown
+                    - text: from the original on 20 September 2020
+                    - generic [ref=f2e1022]: . Retrieved 23 September 2020
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=daringfireball.net&rft.atitle=Daring+Fireball%3A+Introducing+Markdown&rft_id=https%3A%2F%2Fdaringfireball.net%2F2004%2F03%2Fintroducing_markdown&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1023]:
+                - generic [ref=f2e1024]:
+                  - text: ^
+                  - link "Jump up to:" [ref=f2e1025] [cursor=pointer]:
+                    - /url: "#cite_ref-FutureOfMarkdown_12-0"
+                  - link [ref=f2e1027] [cursor=pointer]:
+                    - /url: "#cite_ref-FutureOfMarkdown_12-1"
+                - generic [ref=f2e1028]:
+                  - generic [ref=f2e1029]:
+                    - text: Atwood, Jeff (25 October 2012).
+                    - link "\"The Future of Markdown\"" [ref=f2e1030] [cursor=pointer]:
+                      - /url: https://blog.codinghorror.com/the-future-of-markdown/
+                    - text: . CodingHorror.com.
+                    - link "Archived" [ref=f2e1031] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20140211233513/http://www.codinghorror.com/blog/2012/10/the-future-of-markdown.html
+                    - text: from the original on 11 February 2014
+                    - generic [ref=f2e1032]: . Retrieved 25 April 2014
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=unknown&rft.btitle=The+Future+of+Markdown&rft.pub=CodingHorror.com&rft.date=2012-10-25&rft.aulast=Atwood&rft.aufirst=Jeff&rft_id=https%3A%2F%2Fblog.codinghorror.com%2Fthe-future-of-markdown%2F&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1033]:
+                - generic [ref=f2e1034]:
+                  - text: ^
+                  - link "Jump up to:" [ref=f2e1035] [cursor=pointer]:
+                    - /url: "#cite_ref-ArsTechnica2014_13-0"
+                  - link [ref=f2e1037] [cursor=pointer]:
+                    - /url: "#cite_ref-ArsTechnica2014_13-1"
+                  - link [ref=f2e1038] [cursor=pointer]:
+                    - /url: "#cite_ref-ArsTechnica2014_13-2"
+                - generic [ref=f2e1039]:
+                  - generic [ref=f2e1040]:
+                    - text: Gilbertson, Scott (5 October 2014).
+                    - 'link "\"Markdown throwdown: What happens when FOSS software gets corporate backing?\"" [ref=f2e1041] [cursor=pointer]':
+                      - /url: https://arstechnica.com/information-technology/2014/10/markdown-throwdown-what-happens-when-foss-software-gets-corporate-backing/
+                    - text: .
+                    - link "Ars Technica" [ref=f2e1043] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Ars_Technica
+                    - text: .
+                    - link "Archived" [ref=f2e1044] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20201114231130/https://arstechnica.com/information-technology/2014/10/markdown-throwdown-what-happens-when-foss-software-gets-corporate-backing/
+                    - text: from the original on 14 November 2020
+                    - generic [ref=f2e1045]: . Retrieved 14 June 2017
+                    - text: .
+                    - generic [ref=f2e1046]:
+                      - link "CommonMark" [ref=f2e1047] [cursor=pointer]:
+                        - /url: https://en.wikipedia.org/wiki/CommonMark
+                      - text: fork could end up better for users... but original creators seem to disagree.
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=article&rft.jtitle=Ars+Technica&rft.atitle=Markdown+throwdown%3A+What+happens+when+FOSS+software+gets+corporate+backing%3F&rft.date=2014-10-05&rft.aulast=Gilbertson&rft.aufirst=Scott&rft_id=https%3A%2F%2Farstechnica.com%2Finformation-technology%2F2014%2F10%2Fmarkdown-throwdown-what-happens-when-foss-software-gets-corporate-backing%2F&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1048]:
+                - link "Jump up" [ref=f2e1050] [cursor=pointer]:
+                  - /url: "#cite_ref-Gruber_14-0"
+                  - text: ^
+                - generic [ref=f2e1051]:
+                  - generic [ref=f2e1052]:
+                    - text: "@gruber (12 June 2016)."
+                    - 'link "\"I should write about it, but it''s painful. More or less: Aaron was my sounding board, my muse\"" [ref=f2e1053] [cursor=pointer]':
+                      - /url: https://twitter.com/gruber/status/741989829173510145
+                    - text: (
+                    - link "Tweet" [ref=f2e1054] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Tweet_(social_media)
+                    - text: ) – via
+                    - link "Twitter" [ref=f2e1055] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Twitter
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=unknown&rft.btitle=I+should+write+about+it%2C+but+it%27s+painful.+More+or+less%3A+Aaron+was+my+sounding+board%2C+my+muse.&rft.date=2016-06-12&rft.au=gruber&rft_id=https%3A%2F%2Ftwitter.com%2Fgruber%2Fstatus%2F741989829173510145&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1056]:
+                - link "Jump up" [ref=f2e1058] [cursor=pointer]:
+                  - /url: "#cite_ref-grutatext_15-0"
+                  - text: ^
+                - generic [ref=f2e1059]:
+                  - generic [ref=f2e1060]:
+                    - 'link "\"Un naufragio personal: The Grutatxt markup\"" [ref=f2e1061] [cursor=pointer]':
+                      - /url: https://web.archive.org/web/20220630230546/https://triptico.com/docs/grutatxt_markup.html
+                    - text: . triptico.com. Archived from
+                    - link "the original" [ref=f2e1062] [cursor=pointer]:
+                      - /url: https://triptico.com/docs/grutatxt_markup.html
+                    - text: on 30 June 2022
+                    - generic [ref=f2e1063]: . Retrieved 30 June 2022
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=triptico.com&rft.atitle=Un+naufragio+personal%3A+The+Grutatxt+markup&rft_id=https%3A%2F%2Ftriptico.com%2Fdocs%2Fgrutatxt_markup.html&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1064]:
+                - link "Jump up" [ref=f2e1066] [cursor=pointer]:
+                  - /url: "#cite_ref-ettext_16-0"
+                  - text: ^
+                - generic [ref=f2e1067]:
+                  - generic [ref=f2e1068]:
+                    - 'link "\"EtText: Documentation: Using EtText\"" [ref=f2e1069] [cursor=pointer]':
+                      - /url: http://ettext.taint.org/doc/ettext.html
+                    - text: . ettext.taint.org
+                    - generic [ref=f2e1070]: . Retrieved 30 June 2022
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=ettext.taint.org&rft.atitle=EtText%3A+Documentation%3A+Using+EtText&rft_id=http%3A%2F%2Fettext.taint.org%2Fdoc%2Fettext.html&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1071]:
+                - link "Jump up" [ref=f2e1073] [cursor=pointer]:
+                  - /url: "#cite_ref-18"
+                  - text: ^
+                - generic [ref=f2e1074]:
+                  - generic [ref=f2e1075]:
+                    - link "\"Markdown Syntax Documentation\"" [ref=f2e1076] [cursor=pointer]:
+                      - /url: https://daringfireball.net/projects/markdown/syntax
+                    - text: . Daring Fireball.
+                    - link "Archived" [ref=f2e1077] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20190909051956/https://daringfireball.net/projects/markdown/syntax
+                    - text: from the original on 9 September 2019
+                    - generic [ref=f2e1078]: . Retrieved 9 March 2018
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=unknown&rft.btitle=Markdown+Syntax+Documentation&rft.pub=Daring+Fireball&rft_id=https%3A%2F%2Fdaringfireball.net%2Fprojects%2Fmarkdown%2Fsyntax&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1079]:
+                - link "Jump up" [ref=f2e1081] [cursor=pointer]:
+                  - /url: "#cite_ref-gfm_on_github-why_spec_19-0"
+                  - text: ^
+                - generic [ref=f2e1082]:
+                  - generic [ref=f2e1083]:
+                    - link "\"GitHub Flavored Markdown Spec – Why is a spec needed?\"" [ref=f2e1084] [cursor=pointer]:
+                      - /url: https://github.github.com/gfm/#why-is-a-spec-needed-
+                    - text: . github.github.com.
+                    - link "Archived" [ref=f2e1085] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20200203204734/https://github.github.com/gfm/#why-is-a-spec-needed-
+                    - text: from the original on 3 February 2020
+                    - generic [ref=f2e1086]: . Retrieved 17 May 2018
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=github.github.com&rft.atitle=GitHub+Flavored+Markdown+Spec+%E2%80%93+Why+is+a+spec+needed%3F&rft_id=https%3A%2F%2Fgithub.github.com%2Fgfm%2F%23why-is-a-spec-needed-&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1087]:
+                - link "Jump up" [ref=f2e1089] [cursor=pointer]:
+                  - /url: "#cite_ref-babelmark-2_20-0"
+                  - text: ^
+                - generic [ref=f2e1090]:
+                  - generic [ref=f2e1091]:
+                    - link "\"Babelmark 2 – Compare markdown implementations\"" [ref=f2e1092] [cursor=pointer]:
+                      - /url: http://johnmacfarlane.net/babelmark2/
+                    - text: . Johnmacfarlane.net.
+                    - link "Archived" [ref=f2e1093] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20170718113552/http://johnmacfarlane.net/babelmark2/
+                    - text: from the original on 18 July 2017
+                    - generic [ref=f2e1094]: . Retrieved 25 April 2014
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=unknown&rft.btitle=Babelmark+2+%E2%80%93+Compare+markdown+implementations&rft.pub=Johnmacfarlane.net&rft_id=http%3A%2F%2Fjohnmacfarlane.net%2Fbabelmark2%2F&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1095]:
+                - link "Jump up" [ref=f2e1097] [cursor=pointer]:
+                  - /url: "#cite_ref-babelmark-3_21-0"
+                  - text: ^
+                - generic [ref=f2e1098]:
+                  - generic [ref=f2e1099]:
+                    - link "\"Babelmark 3 – Compare Markdown Implementations\"" [ref=f2e1100] [cursor=pointer]:
+                      - /url: https://babelmark.github.io/
+                    - text: . github.io.
+                    - link "Archived" [ref=f2e1101] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20201112043521/https://babelmark.github.io/
+                    - text: from the original on 12 November 2020
+                    - generic [ref=f2e1102]: . Retrieved 10 December 2017
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=unknown&rft.btitle=Babelmark+3+%E2%80%93+Compare+Markdown+Implementations&rft.pub=github.io&rft_id=https%3A%2F%2Fbabelmark.github.io%2F&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1103]:
+                - link "Jump up" [ref=f2e1105] [cursor=pointer]:
+                  - /url: "#cite_ref-22"
+                  - text: ^
+                - generic [ref=f2e1106]:
+                  - generic [ref=f2e1107]:
+                    - link "\"Babelmark 2 – FAQ\"" [ref=f2e1108] [cursor=pointer]:
+                      - /url: http://johnmacfarlane.net/babelmark2/faq.html
+                    - text: . Johnmacfarlane.net.
+                    - link "Archived" [ref=f2e1109] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20170728115918/http://johnmacfarlane.net/babelmark2/faq.html
+                    - text: from the original on 28 July 2017
+                    - generic [ref=f2e1110]: . Retrieved 25 April 2014
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=unknown&rft.btitle=Babelmark+2+%E2%80%93+FAQ&rft.pub=Johnmacfarlane.net&rft_id=http%3A%2F%2Fjohnmacfarlane.net%2Fbabelmark2%2Ffaq.html&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1111]:
+                - link "Jump up" [ref=f2e1113] [cursor=pointer]:
+                  - /url: "#cite_ref-23"
+                  - text: ^
+                - generic [ref=f2e1114]:
+                  - generic [ref=f2e1115]:
+                    - link "Gruber, John [@gruber]" [ref=f2e1116] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/John_Gruber
+                    - text: (4 September 2014).
+                    - link "\"@tobie @espadrine @comex @wycats Because different sites (and people) have different needs. No one syntax would make all happy\"" [ref=f2e1117] [cursor=pointer]:
+                      - /url: https://twitter.com/gruber/status/507670720886091776
+                    - text: (
+                    - link "Tweet" [ref=f2e1118] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Tweet_(social_media)
+                    - text: ) – via
+                    - link "Twitter" [ref=f2e1119] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Twitter
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=unknown&rft.btitle=%40tobie+%40espadrine+%40comex+%40wycats+Because+different+sites+%28and+people%29+have+different+needs.+No+one+syntax+would+make+all+happy.&rft.date=2014-09-04&rft.aulast=Gruber&rft.aufirst=John&rft_id=https%3A%2F%2Ftwitter.com%2Fgruber%2Fstatus%2F507670720886091776&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1120]:
+                - link "Jump up" [ref=f2e1122] [cursor=pointer]:
+                  - /url: "#cite_ref-curlyBraces_24-0"
+                  - text: ^
+                - generic [ref=f2e1123]:
+                  - generic [ref=f2e1124]:
+                    - text: Gruber, John (19 May 2022).
+                    - link "\"Markdoc\"" [ref=f2e1125] [cursor=pointer]:
+                      - /url: https://daringfireball.net/linked/2022/05/19/markdoc
+                    - text: . Daring Fireball.
+                    - link "Archived" [ref=f2e1126] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20220519202920/https://daringfireball.net/linked/2022/05/19/markdoc
+                    - text: from the original on 19 May 2022
+                    - generic [ref=f2e1127]: . Retrieved 19 May 2022
+                    - text: . I love their syntax extensions — very true to the spirit of Markdown. They use curly braces for their extensions; I'm not sure I ever made this clear, publicly, but I avoided using curly braces in Markdown itself — even though they are very tempting characters — to unofficially reserve them for implementation-specific extensions. Markdoc's extensive use of curly braces for its syntax is exactly the sort of thing I was thinking about.
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=Daring+Fireball&rft.atitle=Markdoc&rft.date=2022-05-19&rft.aulast=Gruber&rft.aufirst=John&rft_id=https%3A%2F%2Fdaringfireball.net%2Flinked%2F2022%2F05%2F19%2Fmarkdoc&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1128]:
+                - link "Jump up" [ref=f2e1130] [cursor=pointer]:
+                  - /url: "#cite_ref-cm-uti_25-0"
+                  - text: ^
+                - generic [ref=f2e1131]:
+                  - generic [ref=f2e1132]:
+                    - link "\"UTI of a CommonMark document\"" [ref=f2e1133] [cursor=pointer]:
+                      - /url: https://talk.commonmark.org/t/uti-of-a-commonmark-document/2406
+                    - text: . 12 April 2017.
+                    - link "Archived" [ref=f2e1134] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20181122140119/https://talk.commonmark.org/t/uti-of-a-commonmark-document/2406
+                    - text: from the original on 22 November 2018
+                    - generic [ref=f2e1135]: . Retrieved 29 September 2017
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=unknown&rft.btitle=UTI+of+a+CommonMark+document&rft.date=2017-04-12&rft_id=https%3A%2F%2Ftalk.commonmark.org%2Ft%2Futi-of-a-commonmark-document%2F2406&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1136]:
+                - link "Jump up" [ref=f2e1138] [cursor=pointer]:
+                  - /url: "#cite_ref-cm-spec_26-0"
+                  - text: ^
+                - generic [ref=f2e1139]:
+                  - generic [ref=f2e1140]:
+                    - link "\"CommonMark specification\"" [ref=f2e1141] [cursor=pointer]:
+                      - /url: http://spec.commonmark.org/
+                    - text: .
+                    - link "Archived" [ref=f2e1142] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20170807052756/http://spec.commonmark.org/
+                    - text: from the original on 7 August 2017
+                    - generic [ref=f2e1143]: . Retrieved 26 July 2017
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=unknown&rft.btitle=CommonMark+specification&rft_id=http%3A%2F%2Fspec.commonmark.org%2F&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1144]:
+                - link "Jump up" [ref=f2e1146] [cursor=pointer]:
+                  - /url: "#cite_ref-27"
+                  - text: ^
+                - generic [ref=f2e1147]:
+                  - generic [ref=f2e1148]:
+                    - link "\"Markdown Community Page\"" [ref=f2e1149] [cursor=pointer]:
+                      - /url: https://markdown.github.io/
+                    - text: . GitHub.
+                    - link "Archived" [ref=f2e1150] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20201026161924/http://markdown.github.io/
+                    - text: from the original on 26 October 2020
+                    - generic [ref=f2e1151]: . Retrieved 25 April 2014
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=unknown&rft.btitle=Markdown+Community+Page&rft.pub=GitHub&rft_id=https%3A%2F%2Fmarkdown.github.io%2F&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1152]:
+                - link "Jump up" [ref=f2e1154] [cursor=pointer]:
+                  - /url: "#cite_ref-28"
+                  - text: ^
+                - generic [ref=f2e1155]:
+                  - generic [ref=f2e1156]:
+                    - link "\"Standard Markdown is now Common Markdown\"" [ref=f2e1157] [cursor=pointer]:
+                      - /url: http://blog.codinghorror.com/standard-markdown-is-now-common-markdown/
+                    - text: . Jeff Atwood. 4 September 2014.
+                    - link "Archived" [ref=f2e1158] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20141009181014/http://blog.codinghorror.com/standard-markdown-is-now-common-markdown/
+                    - text: from the original on 9 October 2014
+                    - generic [ref=f2e1159]: . Retrieved 7 October 2014
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=unknown&rft.btitle=Standard+Markdown+is+now+Common+Markdown&rft.pub=Jeff+Atwood&rft.date=2014-09-04&rft_id=http%3A%2F%2Fblog.codinghorror.com%2Fstandard-markdown-is-now-common-markdown%2F&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1160]:
+                - link "Jump up" [ref=f2e1162] [cursor=pointer]:
+                  - /url: "#cite_ref-29"
+                  - text: ^
+                - generic [ref=f2e1163]:
+                  - generic [ref=f2e1164]:
+                    - link "\"Standard Markdown Becomes Common Markdown then CommonMark\"" [ref=f2e1165] [cursor=pointer]:
+                      - /url: https://www.infoq.com/news/2014/09/markdown-commonmark
+                    - text: . InfoQ.
+                    - link "Archived" [ref=f2e1166] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20200930150521/https://www.infoq.com/news/2014/09/markdown-commonmark/
+                    - text: from the original on 30 September 2020
+                    - generic [ref=f2e1167]: . Retrieved 7 October 2014
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=InfoQ&rft.atitle=Standard+Markdown+Becomes+Common+Markdown+then+CommonMark&rft_id=https%3A%2F%2Fwww.infoq.com%2Fnews%2F2014%2F09%2Fmarkdown-commonmark&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1168]:
+                - link "Jump up" [ref=f2e1170] [cursor=pointer]:
+                  - /url: "#cite_ref-commonmark.org_30-0"
+                  - text: ^
+                - generic [ref=f2e1171]:
+                  - generic [ref=f2e1172]:
+                    - link "\"CommonMark\"" [ref=f2e1173] [cursor=pointer]:
+                      - /url: http://commonmark.org/
+                    - text: .
+                    - link "Archived" [ref=f2e1174] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20160412211434/http://commonmark.org/
+                    - text: from the original on 12 April 2016
+                    - generic [ref=f2e1175]: . Retrieved 20 June 2018
+                    - text: . The current version of the CommonMark spec is complete, and quite robust after a year of public feedback … but not quite final. With your help, we plan to announce a finalized 1.0 spec and test suite in 2019.
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=unknown&rft.btitle=CommonMark&rft_id=http%3A%2F%2Fcommonmark.org%2F&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1176]:
+                - link "Jump up" [ref=f2e1178] [cursor=pointer]:
+                  - /url: "#cite_ref-31"
+                  - text: ^
+                - generic [ref=f2e1179]:
+                  - generic [ref=f2e1180]:
+                    - link "\"Issues we MUST resolve before 1.0 release [6 remaining]\"" [ref=f2e1181] [cursor=pointer]:
+                      - /url: https://talk.commonmark.org/t/issues-we-must-resolve-before-1-0-release-6-remaining/1287
+                    - text: . CommonMark Discussion. 26 July 2015.
+                    - link "Archived" [ref=f2e1182] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20210414032229/https://talk.commonmark.org/t/issues-we-must-resolve-before-1-0-release-6-remaining/1287
+                    - text: from the original on 14 April 2021
+                    - generic [ref=f2e1183]: . Retrieved 2 October 2020
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=CommonMark+Discussion&rft.atitle=Issues+we+MUST+resolve+before+1.0+release+%5B6+remaining%5D&rft.date=2015-07-26&rft_id=https%3A%2F%2Ftalk.commonmark.org%2Ft%2Fissues-we-must-resolve-before-1-0-release-6-remaining%2F1287&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1184]:
+                - link "Jump up" [ref=f2e1186] [cursor=pointer]:
+                  - /url: "#cite_ref-IANA_32-0"
+                  - text: ^
+                - generic [ref=f2e1187]:
+                  - generic [ref=f2e1188]:
+                    - link "\"Markdown Variants\"" [ref=f2e1189] [cursor=pointer]:
+                      - /url: https://www.iana.org/assignments/markdown-variants/markdown-variants.xhtml
+                    - text: .
+                    - link "IANA" [ref=f2e1190] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Internet_Assigned_Numbers_Authority
+                    - text: . 28 March 2016.
+                    - link "Archived" [ref=f2e1191] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20201027005128/https://www.iana.org/assignments/markdown-variants/markdown-variants.xhtml
+                    - text: from the original on 27 October 2020
+                    - generic [ref=f2e1192]: . Retrieved 6 July 2016
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=unknown&rft.btitle=Markdown+Variants&rft.pub=IANA&rft.date=2016-03-28&rft_id=https%3A%2F%2Fwww.iana.org%2Fassignments%2Fmarkdown-variants%2Fmarkdown-variants.xhtml&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1193]:
+                - link "Jump up" [ref=f2e1195] [cursor=pointer]:
+                  - /url: "#cite_ref-33"
+                  - text: ^
+                - generic [ref=f2e1196]:
+                  - generic [ref=f2e1197]:
+                    - text: "Chen, Zhongpu; Liu, Yinfeng; Shi, Long; Wang, Zhi-Jie; Chen, Xingyan; Zhao, Yu; Ren, Fuji (2025). \"MDEval: Evaluating and Enhancing Markdown Awareness in Large Language Models\". Proceedings of the ACM on Web Conference 2025."
+                    - link "arXiv" [ref=f2e1198] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/ArXiv_(identifier)
+                    - text: ":"
+                    - generic "Freely accessible" [ref=f2e1199]:
+                      - link "2501.15000" [ref=f2e1200] [cursor=pointer]:
+                        - /url: https://arxiv.org/abs/2501.15000
+                    - text: .
+                    - link "doi" [ref=f2e1201] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Doi_(identifier)
+                    - text: ":"
+                    - link "10.1145/3696410.3714674" [ref=f2e1202] [cursor=pointer]:
+                      - /url: https://doi.org/10.1145%2F3696410.3714674
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=conference&rft.atitle=MDEval%3A+Evaluating+and+Enhancing+Markdown+Awareness+in+Large+Language+Models&rft.btitle=Proceedings+of+the+ACM+on+Web+Conference+2025&rft.date=2025&rft_id=info%3Aarxiv%2F2501.15000&rft_id=info%3Adoi%2F10.1145%2F3696410.3714674&rft.aulast=Chen&rft.aufirst=Zhongpu&rft.au=Liu%2C+Yinfeng&rft.au=Shi%2C+Long&rft.au=Wang%2C+Zhi-Jie&rft.au=Chen%2C+Xingyan&rft.au=Zhao%2C+Yu&rft.au=Ren%2C+Fuji&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1203]:
+                - link "Jump up" [ref=f2e1205] [cursor=pointer]:
+                  - /url: "#cite_ref-34"
+                  - text: ^
+                - generic [ref=f2e1206]:
+                  - generic [ref=f2e1207]:
+                    - 'link "\"Markdown Text 101 (Chat Formatting: Bold, Italic, Underline)\"" [ref=f2e1208] [cursor=pointer]':
+                      - /url: https://support.discord.com/hc/en-us/articles/210298617-Markdown-Text-101-Chat-Formatting-Bold-Italic-Underline
+                    - text: . Discord. 3 October 2024
+                    - generic [ref=f2e1209]: . Retrieved 7 February 2025
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=Discord&rft.atitle=Markdown+Text+101+%28Chat+Formatting%3A+Bold%2C+Italic%2C+Underline%29&rft.date=2024-10-03&rft_id=https%3A%2F%2Fsupport.discord.com%2Fhc%2Fen-us%2Farticles%2F210298617-Markdown-Text-101-Chat-Formatting-Bold-Italic-Underline&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1210]:
+                - generic [ref=f2e1211]:
+                  - text: ^
+                  - link "Jump up to:" [ref=f2e1212] [cursor=pointer]:
+                    - /url: "#cite_ref-gfm_on_github_35-0"
+                  - link [ref=f2e1214] [cursor=pointer]:
+                    - /url: "#cite_ref-gfm_on_github_35-1"
+                - generic [ref=f2e1215]:
+                  - generic [ref=f2e1216]:
+                    - link "\"GitHub Flavored Markdown Spec\"" [ref=f2e1217] [cursor=pointer]:
+                      - /url: https://github.github.com/gfm/
+                    - text: . GitHub.
+                    - link "Archived" [ref=f2e1218] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20200203204734/https://github.github.com/gfm/
+                    - text: from the original on 3 February 2020
+                    - generic [ref=f2e1219]: . Retrieved 11 June 2020
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=unknown&rft.btitle=GitHub+Flavored+Markdown+Spec&rft.pub=GitHub&rft_id=https%3A%2F%2Fgithub.github.com%2Fgfm%2F&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1220]:
+                - link "Jump up" [ref=f2e1222] [cursor=pointer]:
+                  - /url: "#cite_ref-36"
+                  - text: ^
+                - generic [ref=f2e1223]:
+                  - generic [ref=f2e1224]:
+                    - link "\"Reddit markdown primer. Or, how do you do all that fancy formatting in your comments, anyway?\"" [ref=f2e1225] [cursor=pointer]:
+                      - /url: https://www.reddit.com/r/reddit.com/comments/6ewgt/reddit_markdown_primer_or_how_do_you_do_all_that/
+                    - text: . Reddit.
+                    - link "Archived" [ref=f2e1226] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20190611185827/https://www.reddit.com/r/reddit.com/comments/6ewgt/reddit_markdown_primer_or_how_do_you_do_all_that/
+                    - text: from the original on 11 June 2019
+                    - generic [ref=f2e1227]: . Retrieved 29 March 2013
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=unknown&rft.btitle=Reddit+markdown+primer.+Or%2C+how+do+you+do+all+that+fancy+formatting+in+your+comments%2C+anyway%3F&rft.pub=Reddit&rft_id=https%3A%2F%2Fwww.reddit.com%2Fr%2Freddit.com%2Fcomments%2F6ewgt%2Freddit_markdown_primer_or_how_do_you_do_all_that%2F&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1228]:
+                - link "Jump up" [ref=f2e1230] [cursor=pointer]:
+                  - /url: "#cite_ref-37"
+                  - text: ^
+                - generic [ref=f2e1231]:
+                  - generic [ref=f2e1232]:
+                    - 'link "\"SourceForge: Markdown Syntax Guide\"" [ref=f2e1233] [cursor=pointer]':
+                      - /url: https://sourceforge.net/p/forge/documentation/markdown_syntax/
+                    - text: .
+                    - link "SourceForge" [ref=f2e1234] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/SourceForge
+                    - text: .
+                    - link "Archived" [ref=f2e1235] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20190613130356/https://sourceforge.net/p/forge/documentation/markdown_syntax/
+                    - text: from the original on 13 June 2019
+                    - generic [ref=f2e1236]: . Retrieved 10 May 2013
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=unknown&rft.btitle=SourceForge%3A+Markdown+Syntax+Guide&rft.pub=SourceForge&rft_id=https%3A%2F%2Fsourceforge.net%2Fp%2Fforge%2Fdocumentation%2Fmarkdown_syntax%2F&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1237]:
+                - link "Jump up" [ref=f2e1239] [cursor=pointer]:
+                  - /url: "#cite_ref-38"
+                  - text: ^
+                - generic [ref=f2e1240]:
+                  - generic [ref=f2e1241]:
+                    - link "\"Markdown Editing Help\"" [ref=f2e1242] [cursor=pointer]:
+                      - /url: https://stackoverflow.com/editing-help
+                    - text: . StackOverflow.com.
+                    - link "Archived" [ref=f2e1243] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20140328061854/http://stackoverflow.com/editing-help
+                    - text: from the original on 28 March 2014
+                    - generic [ref=f2e1244]: . Retrieved 11 April 2014
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=unknown&rft.btitle=Markdown+Editing+Help&rft.pub=StackOverflow.com&rft_id=https%3A%2F%2Fstackoverflow.com%2Fediting-help&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1245]:
+                - link "Jump up" [ref=f2e1247] [cursor=pointer]:
+                  - /url: "#cite_ref-39"
+                  - text: ^
+                - generic [ref=f2e1248]:
+                  - generic [ref=f2e1249]:
+                    - link "\"Markdown Syntax Documentation\"" [ref=f2e1250] [cursor=pointer]:
+                      - /url: https://daringfireball.net/projects/markdown/syntax#html
+                    - text: . daringfireball.net.
+                    - link "Archived" [ref=f2e1251] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20190909051956/https://daringfireball.net/projects/markdown/syntax#html
+                    - text: from the original on 9 September 2019
+                    - generic [ref=f2e1252]: . Retrieved 1 March 2021
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=daringfireball.net&rft.atitle=Markdown+Syntax+Documentation&rft_id=https%3A%2F%2Fdaringfireball.net%2Fprojects%2Fmarkdown%2Fsyntax%23html&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1253]:
+                - link "Jump up" [ref=f2e1255] [cursor=pointer]:
+                  - /url: "#cite_ref-italic_40-0"
+                  - text: ^
+                - generic [ref=f2e1256]:
+                  - generic [ref=f2e1257]:
+                    - 'link "\"Basic Syntax: Italic\"" [ref=f2e1258] [cursor=pointer]':
+                      - /url: https://www.markdownguide.org/basic-syntax/#italic
+                    - text: . The Markdown Guide. Matt Cone.
+                    - link "Archived" [ref=f2e1259] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20220326234942/https://www.markdownguide.org/basic-syntax/#italic
+                    - text: from the original on 26 March 2022
+                    - generic [ref=f2e1260]: . Retrieved 27 March 2022
+                    - text: . To italicize text, add one asterisk or underscore before and after a word or phrase. To italicize the middle of a word for emphasis, add one asterisk without spaces around the letters.
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=The+Markdown+Guide&rft.atitle=Basic+Syntax%3A+Italic&rft_id=https%3A%2F%2Fwww.markdownguide.org%2Fbasic-syntax%2F%23italic&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1261]:
+                - link "Jump up" [ref=f2e1263] [cursor=pointer]:
+                  - /url: "#cite_ref-41"
+                  - text: ^
+                - generic [ref=f2e1264]:
+                  - generic [ref=f2e1265]:
+                    - link "\"Spoiler Tags!\"" [ref=f2e1266] [cursor=pointer]:
+                      - /url: https://support.discord.com/hc/en-us/articles/360022320632-Spoiler-Tags
+                    - text: . Discord. 30 January 2022
+                    - generic [ref=f2e1267]: . Retrieved 2 June 2026
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=Discord&rft.atitle=Spoiler+Tags%21&rft.date=2022-01-30&rft_id=https%3A%2F%2Fsupport.discord.com%2Fhc%2Fen-us%2Farticles%2F360022320632-Spoiler-Tags&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1268]:
+                - link "Jump up" [ref=f2e1270] [cursor=pointer]:
+                  - /url: "#cite_ref-42"
+                  - text: ^
+                - generic [ref=f2e1271]:
+                  - generic [ref=f2e1272]:
+                    - 'link "\"Telegram Text Formatting Options: A Complete Guide by Umnico\"" [ref=f2e1273] [cursor=pointer]':
+                      - /url: https://umnico.com/blog/telegram-text-formatting/
+                    - text: . umnico.com. 16 December 2024
+                    - generic [ref=f2e1274]: . Retrieved 2 June 2026
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=umnico.com&rft.atitle=Telegram+Text+Formatting+Options%3A+A+Complete+Guide+by+Umnico&rft.date=2024-12-16&rft_id=https%3A%2F%2Fumnico.com%2Fblog%2Ftelegram-text-formatting%2F&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1275]:
+                - link "Jump up" [ref=f2e1277] [cursor=pointer]:
+                  - /url: "#cite_ref-43"
+                  - text: ^
+                - generic [ref=f2e1278]:
+                  - generic [ref=f2e1279]:
+                    - 'link "\"GitHub - AndyRightNow/telegram-markdown-v2: Transform your markdown to be ready and compatible for Telegram''s MarkdownV2 parse mode\"" [ref=f2e1280] [cursor=pointer]':
+                      - /url: https://github.com/AndyRightNow/telegram-markdown-v2
+                    - text: . GitHub
+                    - generic [ref=f2e1281]: . Retrieved 2 June 2026
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=GitHub&rft.atitle=GitHub+-+AndyRightNow%2Ftelegram-markdown-v2%3A+Transform+your+markdown+to+be+ready+and+compatible+for+Telegram%27s+MarkdownV2+parse+mode&rft_id=https%3A%2F%2Fgithub.com%2FAndyRightNow%2Ftelegram-markdown-v2&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1282]:
+                - link "Jump up" [ref=f2e1284] [cursor=pointer]:
+                  - /url: "#cite_ref-44"
+                  - text: ^
+                - generic [ref=f2e1285]:
+                  - generic [ref=f2e1286]:
+                    - text: Suomalainen, Aminda.
+                    - link "\"Spoilers on Matrix protocol\"" [ref=f2e1287] [cursor=pointer]:
+                      - /url: https://aminda.eu/n/matrixspoilers.html
+                    - text: . Aminda Suomalainen
+                    - generic [ref=f2e1288]: . Retrieved 2 June 2026
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=Aminda+Suomalainen&rft.atitle=Spoilers+on+Matrix+protocol&rft.aulast=Suomalainen&rft.aufirst=Aminda&rft_id=https%3A%2F%2Faminda.eu%2Fn%2Fmatrixspoilers.html&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1289]:
+                - link "Jump up" [ref=f2e1291] [cursor=pointer]:
+                  - /url: "#cite_ref-45"
+                  - text: ^
+                - generic [ref=f2e1292]:
+                  - generic [ref=f2e1293]:
+                    - link "\"Using Markdowns\"" [ref=f2e1294] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20251124052456/https://support.guilded.gg/hc/en-us/articles/360039352653-Using-Markdowns
+                    - text: . Guilded. 1 July 2025. Archived from
+                    - link "the original" [ref=f2e1295] [cursor=pointer]:
+                      - /url: https://support.guilded.gg/hc/en-us/articles/360039352653-Using-Markdowns
+                    - text: on 24 November 2025
+                    - generic [ref=f2e1296]: . Retrieved 2 June 2026
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=Guilded&rft.atitle=Using+Markdowns&rft.date=2025-07-01&rft_id=https%3A%2F%2Fsupport.guilded.gg%2Fhc%2Fen-us%2Farticles%2F360039352653-Using-Markdowns&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1297]:
+                - link "Jump up" [ref=f2e1299] [cursor=pointer]:
+                  - /url: "#cite_ref-46"
+                  - text: ^
+                - generic [ref=f2e1300]:
+                  - generic [ref=f2e1301]:
+                    - link "\"Markdown spoilers - Flarum Community\"" [ref=f2e1302] [cursor=pointer]:
+                      - /url: https://discuss.flarum.org/d/20817-markdown-spoilers
+                    - text: . discuss.flarum.org
+                    - generic [ref=f2e1303]: . Retrieved 2 June 2026
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=discuss.flarum.org&rft.atitle=Markdown+spoilers+-+Flarum+Community&rft_id=https%3A%2F%2Fdiscuss.flarum.org%2Fd%2F20817-markdown-spoilers&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1304]:
+                - link "Jump up" [ref=f2e1306] [cursor=pointer]:
+                  - /url: "#cite_ref-47"
+                  - text: ^
+                - generic [ref=f2e1307]:
+                  - generic [ref=f2e1308]:
+                    - link "\"nodebb-plugin-extended-markdown - npm\"" [ref=f2e1309] [cursor=pointer]:
+                      - /url: https://www.npmjs.com/package/nodebb-plugin-extended-markdown
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=unknown&rft.btitle=nodebb-plugin-extended-markdown+-+npm&rft_id=https%3A%2F%2Fwww.npmjs.com%2Fpackage%2Fnodebb-plugin-extended-markdown&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1310]:
+                - link "Jump up" [ref=f2e1312] [cursor=pointer]:
+                  - /url: "#cite_ref-48"
+                  - text: ^
+                - generic [ref=f2e1313]:
+                  - generic [ref=f2e1314]:
+                    - link "\"lib/post/markdown/markdown.js · master · Thomas Lynch / jschan · GitLab\"" [ref=f2e1315] [cursor=pointer]:
+                      - /url: https://gitgud.io/fatchan/jschan/-/blob/master/lib/post/markdown/markdown.js
+                    - text: . GitLab
+                    - generic [ref=f2e1316]: . Retrieved 3 June 2026
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=GitLab&rft.atitle=lib%2Fpost%2Fmarkdown%2Fmarkdown.js+%C2%B7+master+%C2%B7+Thomas+Lynch+%2F+jschan+%C2%B7+GitLab&rft_id=https%3A%2F%2Fgitgud.io%2Ffatchan%2Fjschan%2F-%2Fblob%2Fmaster%2Flib%2Fpost%2Fmarkdown%2Fmarkdown.js&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1317]:
+                - link "Jump up" [ref=f2e1319] [cursor=pointer]:
+                  - /url: "#cite_ref-49"
+                  - text: ^
+                - generic [ref=f2e1320]:
+                  - generic [ref=f2e1321]:
+                    - link "Tom Preston-Werner" [ref=f2e1322] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Tom_Preston-Werner
+                    - text: .
+                    - link "\"GitHub Flavored Markdown Examples\"" [ref=f2e1323] [cursor=pointer]:
+                      - /url: https://github.com/mojombo/github-flavored-markdown/issues/1
+                    - text: . GitHub.
+                    - link "Archived" [ref=f2e1324] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20210513154115/https://github.com/mojombo/github-flavored-markdown/issues/1
+                    - text: from the original on 13 May 2021
+                    - generic [ref=f2e1325]: . Retrieved 2 April 2021
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=GitHub&rft.atitle=GitHub+Flavored+Markdown+Examples&rft.au=Tom+Preston-Werner&rft_id=https%3A%2F%2Fgithub.com%2Fmojombo%2Fgithub-flavored-markdown%2Fissues%2F1&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1326]:
+                - link "Jump up" [ref=f2e1328] [cursor=pointer]:
+                  - /url: "#cite_ref-50"
+                  - text: ^
+                - generic [ref=f2e1329]:
+                  - generic [ref=f2e1330]:
+                    - link "\"A formal spec for GitHub Flavored Markdown\"" [ref=f2e1331] [cursor=pointer]:
+                      - /url: https://githubengineering.com/a-formal-spec-for-github-markdown/
+                    - text: . GitHub Engineering. 14 March 2017.
+                    - link "Archived" [ref=f2e1332] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20200203205138/https://githubengineering.com/a-formal-spec-for-github-markdown/
+                    - text: from the original on 3 February 2020
+                    - generic [ref=f2e1333]: . Retrieved 16 March 2017
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=GitHub+Engineering&rft.atitle=A+formal+spec+for+GitHub+Flavored+Markdown&rft.date=2017-03-14&rft_id=https%3A%2F%2Fgithubengineering.com%2Fa-formal-spec-for-github-markdown%2F&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1334]:
+                - generic [ref=f2e1335]:
+                  - text: ^
+                  - link "Jump up to:" [ref=f2e1336] [cursor=pointer]:
+                    - /url: "#cite_ref-fortin-2018_51-0"
+                  - link [ref=f2e1338] [cursor=pointer]:
+                    - /url: "#cite_ref-fortin-2018_51-1"
+                - generic [ref=f2e1339]:
+                  - generic [ref=f2e1340]:
+                    - text: Fortin, Michel (2018).
+                    - link "\"PHP Markdown Extra\"" [ref=f2e1341] [cursor=pointer]:
+                      - /url: https://michelf.ca/projects/php-markdown/extra
+                    - text: . Michel Fortin website.
+                    - link "Archived" [ref=f2e1342] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20210117015819/https://michelf.ca/projects/php-markdown/extra/
+                    - text: from the original on 17 January 2021
+                    - generic [ref=f2e1343]: . Retrieved 26 December 2018
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=Michel+Fortin+website&rft.atitle=PHP+Markdown+Extra&rft.date=2018&rft.aulast=Fortin&rft.aufirst=Michel&rft_id=https%3A%2F%2Fmichelf.ca%2Fprojects%2Fphp-markdown%2Fextra&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1344]:
+                - link "Jump up" [ref=f2e1346] [cursor=pointer]:
+                  - /url: "#cite_ref-52"
+                  - text: ^
+                - generic [ref=f2e1347]:
+                  - generic [ref=f2e1348]:
+                    - link "\"Markdown editor for BUEditor\"" [ref=f2e1349] [cursor=pointer]:
+                      - /url: https://drupal.org/project/markdowneditor
+                    - text: . 4 December 2008.
+                    - link "Archived" [ref=f2e1350] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20200917172201/https://www.drupal.org/project/markdowneditor
+                    - text: from the original on 17 September 2020
+                    - generic [ref=f2e1351]: . Retrieved 15 January 2017
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=unknown&rft.btitle=Markdown+editor+for+BUEditor&rft.date=2008-12-04&rft_id=https%3A%2F%2Fdrupal.org%2Fproject%2Fmarkdowneditor&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1352]:
+                - link "Jump up" [ref=f2e1354] [cursor=pointer]:
+                  - /url: "#cite_ref-53"
+                  - text: ^
+                - generic [ref=f2e1355]:
+                  - generic [ref=f2e1356]:
+                    - 'link "\"Plugin: wet_textfilter_markdown\"" [ref=f2e1357] [cursor=pointer]':
+                      - /url: https://plugins.textpattern.com/plugins/wet_textfilter_markdown
+                    - text: . Textpattern CMS plugins. 27 April 2025.
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=Textpattern+CMS+plugins&rft.atitle=Plugin%3A+wet_textfilter_markdown&rft.date=2025-04-27&rft_id=https%3A%2F%2Fplugins.textpattern.com%2Fplugins%2Fwet_textfilter_markdown&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1358]:
+                - link "Jump up" [ref=f2e1360] [cursor=pointer]:
+                  - /url: "#cite_ref-54"
+                  - text: ^
+                - generic [ref=f2e1361]:
+                  - generic [ref=f2e1362]:
+                    - link "\"Markdown for TYPO3 (markdown_content)\"" [ref=f2e1363] [cursor=pointer]:
+                      - /url: https://extensions.typo3.org/extension/markdown_content/
+                    - text: . extensions.typo3.org.
+                    - link "Archived" [ref=f2e1364] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20210201205749/https://extensions.typo3.org/extension/markdown_content/
+                    - text: from the original on 1 February 2021
+                    - generic [ref=f2e1365]: . Retrieved 6 February 2019
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=extensions.typo3.org&rft.atitle=Markdown+for+TYPO3+%28markdown_content%29&rft_id=https%3A%2F%2Fextensions.typo3.org%2Fextension%2Fmarkdown_content%2F&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+              - listitem [ref=f2e1366]:
+                - link "Jump up" [ref=f2e1368] [cursor=pointer]:
+                  - /url: "#cite_ref-55"
+                  - text: ^
+                - generic [ref=f2e1369]:
+                  - generic [ref=f2e1370]:
+                    - link "\"W3C Community Page of Markdown Implementations\"" [ref=f2e1371] [cursor=pointer]:
+                      - /url: https://www.w3.org/community/markdown/wiki/MarkdownImplementations
+                    - text: . W3C Markdown Wiki.
+                    - link "Archived" [ref=f2e1372] [cursor=pointer]:
+                      - /url: https://web.archive.org/web/20200917231621/https://www.w3.org/community/markdown/wiki/MarkdownImplementations
+                    - text: from the original on 17 September 2020
+                    - generic [ref=f2e1373]: . Retrieved 24 March 2016
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=W3C+Markdown+Wiki&rft.atitle=W3C+Community+Page+of+Markdown+Implementations&rft_id=https%3A%2F%2Fwww.w3.org%2Fcommunity%2Fmarkdown%2Fwiki%2FMarkdownImplementations&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+          - region [ref=f2e1374]:
+            - generic [ref=f2e1375]:
+              - heading "Further reading" [level=2] [ref=f2e1376]
+              - link "edit" [ref=f2e1378] [cursor=pointer]:
+                - /url: /w/index.php?title=Markdown&action=edit&section=15
+            - list [ref=f2e1379]:
+              - listitem [ref=f2e1380]:
+                - generic [ref=f2e1381]:
+                  - text: Wilburn, Gene (12 January 2022).
+                  - link "Markdown for Writers" [ref=f2e1382] [cursor=pointer]:
+                    - /url: https://books.apple.com/jp/book/markdown-for-writers-2nd-ed-rev/id1604646441
+                  - text: (2nd, revised ed.). Gene Wilburn.
+                  - link "ISBN" [ref=f2e1383] [cursor=pointer]:
+                    - /url: https://en.wikipedia.org/wiki/ISBN_(identifier)
+                  - link "978-1-895934-15-1" [ref=f2e1384] [cursor=pointer]:
+                    - /url: https://en.wikipedia.org/wiki/Special:BookSources/978-1-895934-15-1
+                  - text: .
+                - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=book&rft.btitle=Markdown+for+Writers&rft.edition=2nd%2C+revised&rft.pub=Gene+Wilburn&rft.date=2022-01-12&rft.isbn=978-1-895934-15-1&rft.aulast=Wilburn&rft.aufirst=Gene&rft_id=https%3A%2F%2Fbooks.apple.com%2Fjp%2Fbook%2Fmarkdown-for-writers-2nd-ed-rev%2Fid1604646441&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+          - region [ref=f2e1385]:
+            - generic [ref=f2e1386]:
+              - heading "External links" [level=2] [ref=f2e1387]
+              - link "edit" [ref=f2e1389] [cursor=pointer]:
+                - /url: /w/index.php?title=Markdown&action=edit&section=16
+            - list [ref=f2e1390]:
+              - listitem [ref=f2e1391]:
+                - link "Official website" [ref=f2e1394] [cursor=pointer]:
+                  - /url: https://daringfireball.net/projects/markdown/
+                - text: for original John Gruber markup
+            - list [ref=f2e1395]:
+              - listitem [ref=f2e1396]:
+                - generic [ref=f2e1397]:
+                  - link "\"Docling\"" [ref=f2e1398] [cursor=pointer]:
+                    - /url: https://docling.ai
+                  - text: . docling.ai.
+                - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=docling.ai&rft.atitle=Docling&rft_id=https%3A%2F%2Fdocling.ai&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+                - text: ", converts messy documents — PDFs, Office files, HTML, images and audio — to structured Markdown"
+            - list [ref=f2e1399]:
+              - listitem [ref=f2e1400]:
+                - generic [ref=f2e1401]:
+                  - link "\"Datalab Playground\"" [ref=f2e1402] [cursor=pointer]:
+                    - /url: https://www.datalab.to/playground/documents/new
+                  - text: . www.datalab.to.
+                - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=www.datalab.to&rft.atitle=Datalab+Playground&rft_id=https%3A%2F%2Fwww.datalab.to%2Fplayground%2Fdocuments%2Fnew&rfr_id=info%3Asid%2Fen.wikipedia.org%3AMarkdown"
+                - text: ", conversion tool"
+              - listitem [ref=f2e1403]:
+                - text: "\""
+                - link "Ultimate Markdown Editor" [ref=f2e1404] [cursor=pointer]:
+                  - /url: https://www.pilandrome.com/editor/MarkdownEditor
+                - text: "\" an online open source version of the high end markdown editor which supports comments and export to docx format."
+            - navigation [ref=f2e1405]:
+              - table [ref=f2e1406]:
+                - rowgroup [ref=f2e1407]:
+                  - row [ref=f2e1408]:
+                    - columnheader [ref=f2e1409]:
+                      - button "[show]" [ref=f2e1410] [cursor=pointer]
+                      - list [ref=f2e1412]:
+                        - listitem [ref=f2e1413]:
+                          - link "v" [ref=f2e1414] [cursor=pointer]:
+                            - /url: https://en.wikipedia.org/wiki/Template:Document_markup_languages
+                          - text: ·
+                        - listitem [ref=f2e1415]:
+                          - link "t" [ref=f2e1416] [cursor=pointer]:
+                            - /url: https://en.wikipedia.org/wiki/Template_talk:Document_markup_languages
+                          - text: ·
+                        - listitem [ref=f2e1417]:
+                          - link "e" [ref=f2e1418] [cursor=pointer]:
+                            - /url: https://en.wikipedia.org/wiki/Special:EditPage/Template:Document_markup_languages
+                      - link "Document markup languages" [ref=f2e1420] [cursor=pointer]:
+                        - /url: https://en.wikipedia.org/wiki/Markup_language
+                  - row: ( · · ) ·
+                  - row: · · · · · ·
+                  - row: · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ·
+                  - row
+            - navigation [ref=f2e1421]:
+              - table [ref=f2e1422]:
+                - rowgroup [ref=f2e1423]:
+                  - row [ref=f2e1424]:
+                    - columnheader [ref=f2e1425]:
+                      - button "[show]" [ref=f2e1426] [cursor=pointer]
+                      - list [ref=f2e1428]:
+                        - listitem [ref=f2e1429]:
+                          - link "v" [ref=f2e1430] [cursor=pointer]:
+                            - /url: https://en.wikipedia.org/wiki/Template:Data_exchange
+                          - text: ·
+                        - listitem [ref=f2e1431]:
+                          - link "t" [ref=f2e1432] [cursor=pointer]:
+                            - /url: https://en.wikipedia.org/wiki/Template_talk:Data_exchange
+                          - text: ·
+                        - listitem [ref=f2e1433]:
+                          - link "e" [ref=f2e1434] [cursor=pointer]:
+                            - /url: https://en.wikipedia.org/wiki/Special:EditPage/Template:Data_exchange
+                      - generic [ref=f2e1435]:
+                        - link "Data exchange" [ref=f2e1436] [cursor=pointer]:
+                          - /url: https://en.wikipedia.org/wiki/Data_exchange
+                        - text: formats
+                  - row: · · ( · · ) · · · · · · · () ·
+                  - row: · · () · · · · · () · · · · · · · · · · ·
+                  - row
+            - navigation [ref=f2e1437]:
+              - table [ref=f2e1438]:
+                - rowgroup [ref=f2e1439]:
+                  - row [ref=f2e1440]:
+                    - columnheader [ref=f2e1441]:
+                      - button "[show]" [ref=f2e1442] [cursor=pointer]
+                      - generic [ref=f2e1443]:
+                        - link "Authority control databases" [ref=f2e1444] [cursor=pointer]:
+                          - /url: https://en.wikipedia.org/wiki/Help:Authority_control
+                        - link [ref=f2e1446] [cursor=pointer]:
+                          - /url: https://www.wikidata.org/wiki/Q1193600#identifiers
+                          - img "Edit this at Wikidata" [ref=f2e1447]
+                  - row
+                  - row: ·
+        - generic [ref=f2e1449]:
+          - link "Categories" [ref=f2e1450] [cursor=pointer]:
+            - /url: /wiki/Help:Category
+          - text: ":"
+          - list [ref=f2e1451]:
+            - listitem [ref=f2e1452]:
+              - link "Computer-related introductions in 2004" [ref=f2e1453] [cursor=pointer]:
+                - /url: /wiki/Category:Computer-related_introductions_in_2004
+            - listitem [ref=f2e1454]:
+              - link "Lightweight markup languages" [ref=f2e1455] [cursor=pointer]:
+                - /url: /wiki/Category:Lightweight_markup_languages
+            - listitem [ref=f2e1456]:
+              - link "Open formats" [ref=f2e1457] [cursor=pointer]:
+                - /url: /wiki/Category:Open_formats
+    - contentinfo [ref=f2e1459]:
+      - list [ref=f2e1460]:
+        - listitem [ref=f2e1461]: This page was last edited on 15 November 2026, at 06:40 (UTC).
+        - listitem [ref=f2e1462]:
+          - text: Page was rendered with
+          - link "Parsoid" [ref=f2e1463] [cursor=pointer]:
+            - /url: https://www.mediawiki.org/wiki/Special:MyLanguage/Parsoid
+          - text: .
+        - listitem [ref=f2e1464]:
+          - text: Text is available under the
+          - link "Creative Commons Attribution-ShareAlike 4.0 License" [ref=f2e1465] [cursor=pointer]:
+            - /url: https://en.wikipedia.org/wiki/Wikipedia:Text_of_the_Creative_Commons_Attribution-ShareAlike_4.0_International_License
+          - text: ; additional terms may apply. By using this site, you agree to the
+          - link "Terms of Use" [ref=f2e1466] [cursor=pointer]:
+            - /url: https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Terms_of_Use
+          - text: and
+          - link "Privacy Policy" [ref=f2e1467] [cursor=pointer]:
+            - /url: https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Privacy_policy
+          - text: . Wikipedia® is a registered trademark of the
+          - link "Wikimedia Foundation, Inc." [ref=f2e1468] [cursor=pointer]:
+            - /url: https://wikimediafoundation.org/
+          - text: ", a non-profit organization."
+      - list:
+        - listitem [ref=f2e1469]:
+          - link "Privacy policy" [ref=f2e1470] [cursor=pointer]:
+            - /url: https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Privacy_policy
+        - listitem [ref=f2e1471]:
+          - link "About Wikipedia" [ref=f2e1472] [cursor=pointer]:
+            - /url: /wiki/Wikipedia:About
+        - listitem [ref=f2e1473]:
+          - link "Disclaimers" [ref=f2e1474] [cursor=pointer]:
+            - /url: /wiki/Wikipedia:General_disclaimer
+        - listitem [ref=f2e1475]:
+          - link "Contact Wikipedia" [ref=f2e1476] [cursor=pointer]:
+            - /url: //en.wikipedia.org/wiki/Wikipedia:Contact_us
+        - listitem [ref=f2e1477]:
+          - link "Legal & safety contacts" [ref=f2e1478] [cursor=pointer]:
+            - /url: https://foundation.wikimedia.org/wiki/Special:MyLanguage/Legal:Wikimedia_Foundation_Legal_and_Safety_Contact_Information
+        - listitem [ref=f2e1479]:
+          - link "Code of Conduct" [ref=f2e1480] [cursor=pointer]:
+            - /url: https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Universal_Code_of_Conduct
+        - listitem [ref=f2e1481]:
+          - link "Developers" [ref=f2e1482] [cursor=pointer]:
+            - /url: https://developer.wikimedia.org
+        - listitem [ref=f2e1483]:
+          - link "Statistics" [ref=f2e1484] [cursor=pointer]:
+            - /url: https://stats.wikimedia.org/#/en.wikipedia.org
+        - listitem [ref=f2e1485]:
+          - link "Cookie statement" [ref=f2e1486] [cursor=pointer]:
+            - /url: https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Cookie_statement
+        - listitem [ref=f2e1487]:
+          - link "Mobile view" [ref=f2e1488] [cursor=pointer]:
+            - /url: //en.wikipedia.org/w/index.php?title=Markdown&mobileaction=toggle_view_mobile
+      - list [ref=f2e1489]:
+        - listitem [ref=f2e1490]:
+          - link [ref=f2e1491] [cursor=pointer]:
+            - /url: https://www.wikimedia.org/
+            - img "Wikimedia Foundation" [ref=f2e1493]
+        - listitem [ref=f2e1494]:
+          - link [ref=f2e1495] [cursor=pointer]:
+            - /url: https://www.mediawiki.org/
+            - img "Powered by MediaWiki" [ref=f2e1497]
+  - generic [ref=f2e1498]:
+    - list
