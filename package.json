@@ -2,6 +2,12 @@
   "name": "hushtab",
   "version": "0.1.0",
   "description": "Playwright CLI for agents, driving Google Chrome through Patchright",
+  "keywords": ["playwright", "patchright", "chrome", "browser-automation", "cli", "llm", "agent"],
+  "homepage": "https://github.com/OWNER/hushtab#readme",
+  "bugs": { "url": "https://github.com/OWNER/hushtab/issues" },
+  "repository": { "type": "git", "url": "git+https://github.com/OWNER/hushtab.git" },
+  "license": "MIT",
+  "author": "Marcin Modestowicz",
   "engines": { "node": ">=20" },
   "bin": {
     "hushtab-cli": "bin/hushtab-cli.js",
@@ -9,6 +15,6 @@
     "hushtab-server": "bin/hushtab-server.js"
   },
   "files": ["bin", "lib", "skills"],
-  "scripts": { "test": "node --test" },
+  "scripts": { "test": "node --test", "prepublishOnly": "npm test" },
   "dependencies": { "patchright-core": "1.64.3" }
 }

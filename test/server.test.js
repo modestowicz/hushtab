@@ -4,6 +4,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
+const http = require('http');
 const os = require('os');
 const path = require('path');
 const { execFile } = require('child_process');
@@ -20,6 +21,7 @@ console.log(JSON.stringify(args));
 for (const a of args)
   if (a.includes('hushtab-input-')) console.log('content:' + fs.readFileSync(a.replace(/^--\\w+=/, ''), 'utf-8'));
 if (args[0] === 'write') { fs.mkdirSync('out', { recursive: true }); fs.writeFileSync('out/' + args[1], 'png'); }
+if (args[0] === 'touch') { fs.mkdirSync(require('path').dirname(args[1]), { recursive: true }); fs.writeFileSync(args[1], 'x'); }
 if (args[0] === 'hang') setTimeout(() => {}, 60_000);
 process.exitCode = args[0] === 'fail' ? 3 : 0;
 `;
@@ -94,6 +96,15 @@ test('files created in the workspace are returned', async t => {
   assert.deepStrictEqual(Object.keys((await post({ args: ['write', 'b.png'] })).body.files), ['out/b.png']);
 });
 
+test('files behind a symlinked folder in the workspace are not returned', async t => {
+  const { dir, workspace, post } = await start(t);
+  const outside = path.join(dir, 'outside');
+  fs.mkdirSync(outside);
+  fs.symlinkSync(outside, path.join(workspace, 'linked'));
+  const { body } = await post({ args: ['touch', path.join(outside, 'secret.txt')] });
+  assert.deepStrictEqual(body.files, {});
+});
+
 test('a run over the timeout is killed with exit code 124', async t => {
   const { post } = await start(t, { timeoutMs: 500 });
   const { body } = await post({ args: ['hang'] });
@@ -118,6 +129,30 @@ test('remote CLI sends input files and writes returned files', async t => {
   assert.strictEqual(fs.readFileSync(path.join(cwd, 'out', 'shot.png'), 'utf-8'), 'png');
   assert.strictEqual(write.code, 0);
   assert.strictEqual((await run(['fail'])).code, 3);
+  // Returned files are not written through a symlink that leaves the current directory.
+  const outside = fs.mkdtempSync(path.join(dir, 'outside-'));
+  fs.rmSync(path.join(cwd, 'out'), { recursive: true });
+  fs.symlinkSync(outside, path.join(cwd, 'out'));
+  const linked = await run(['write', 'evil.png']);
+  assert.strictEqual(linked.code, 1);
+  assert.match(linked.stderr, /symlink/);
+  assert.deepStrictEqual(fs.readdirSync(outside), []);
+  assert.match(linked.stdout, /evil\.png/, 'the command output is still printed');
+  // A dangling symlink on the path is refused, not a crash.
+  fs.symlinkSync(path.join(dir, 'missing'), path.join(cwd, 'dangling'));
+  const dangling = await run(['touch', 'dangling/x.txt']);
+  assert.strictEqual(dangling.code, 1);
+  assert.match(dangling.stderr, /not writing dangling\/x\.txt/);
+  // Names that only start with `..` stay inside.
+  assert.strictEqual((await run(['touch', '..cache/x.txt'])).code, 0);
+  assert.strictEqual(fs.readFileSync(path.join(cwd, '..cache', 'x.txt'), 'utf-8'), 'x');
+  // Redirects are not followed: they would send the token elsewhere.
+  const redirector = http.createServer((req, res) => res.writeHead(307, { location: `${url}/run` }).end());
+  await new Promise(resolve => redirector.listen(0, '127.0.0.1', () => resolve(undefined)));
+  t.after(() => redirector.close());
+  const redirected = await run(['write', 'r.png'], { HUSHTAB_URL: `http://127.0.0.1:${/** @type {import('net').AddressInfo} */ (redirector.address()).port}`, HUSHTAB_TOKEN: 'secret' });
+  assert.strictEqual(redirected.code, 1);
+  assert.match(redirected.stderr, /redirect/);
   const missing = await run(['open'], {});
   assert.strictEqual(missing.code, 1);
   assert.match(missing.stderr, /HUSHTAB_URL/);

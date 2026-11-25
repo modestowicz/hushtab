@@ -125,6 +125,9 @@ If your host still refuses user namespaces (some kernels and AppArmor setups do)
 - The token guards a server that runs browser automation and `run-code`, which is arbitrary JavaScript in the server's Node process. Anyone with the token controls the container. Use a long random token.
 - Keep the port off public networks. The example compose file publishes no port: only containers on its network reach the server. Traffic is plain HTTP; put TLS in front if it leaves the host.
 - The server logs one line per command run (command, exit code, duration), never arguments: they can hold text typed into forms.
+- `hushtab-remote-cli` sends the token only to `HUSHTAB_URL` and follows no redirects. It writes returned files only inside the current directory: it skips a file whose path is a symlink, or whose folder path leads out of the current directory through a symlink, and then exits with code 1.
+- `hushtab-cli install-browser` runs Playwright's Chrome install script as root (through `sudo` or `su` on Linux and macOS). The script downloads Chrome from `dl.google.com` and installs it with `apt-get` (Debian, Ubuntu) or into `/Applications` (macOS). It stops if Chrome is already installed, unless `--force` is given or the `CI` variable is set: then it removes the installed Chrome first (`apt-get remove`, or deleting `/Applications/Google Chrome.app`). On Windows it downloads Google's MSI and runs `msiexec` through PowerShell.
+- Installing the package runs no scripts and downloads no browser.
 
 ## Agent skill
 

@@ -41,9 +41,14 @@ function fail(message) {
       method: 'POST',
       headers: { 'authorization': `Bearer ${HUSHTAB_TOKEN}`, 'content-type': 'application/json' },
       body: JSON.stringify({ args, files }),
+      // The server never redirects; following one would send the token and files elsewhere.
+      redirect: 'error',
     });
   } catch (e) {
-    fail(`cannot reach ${HUSHTAB_URL}: ${e.cause?.message ?? e.message}`);
+    const reason = e.cause?.message ?? e.message;
+    if (/redirect/.test(reason))
+      fail(`${HUSHTAB_URL} replied with a redirect: not following it, it would resend the token`);
+    fail(`cannot reach ${HUSHTAB_URL}: ${reason}`);
   }
   if (!response.ok)
     fail(`server replied ${response.status}: ${await response.text()}`);
@@ -55,16 +60,32 @@ function fail(message) {
   }
 
   // The server's paths are relative to its workspace; the files land at the same paths here.
-  const cwd = process.cwd();
+  const cwd = fs.realpathSync(process.cwd());
+  /** @param {string} p @param {boolean} [orCwd] */
+  const inside = (p, orCwd = false) => {
+    const relative = path.relative(cwd, p);
+    return (orCwd || relative !== '') && relative !== '..' && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
+  };
+  let skipped = false;
   for (const [file, data] of Object.entries(result.files ?? {})) {
     const target = path.resolve(cwd, file);
-    const relative = path.relative(cwd, target);
-    if (!relative || relative.startsWith('..') || path.isAbsolute(relative))
-      fail(`server sent a file outside the current directory: ${file}`);
-    fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.writeFileSync(target, Buffer.from(data, 'base64'));
+    try {
+      if (!inside(target))
+        throw new Error('it is outside the current directory');
+      // A symlink in the current directory would redirect the write outside it: check the deepest existing folder.
+      let existing = path.dirname(target);
+      while (!fs.lstatSync(existing, { throwIfNoEntry: false }))
+        existing = path.dirname(existing);
+      if (!inside(fs.realpathSync(existing), true) || fs.lstatSync(target, { throwIfNoEntry: false })?.isSymbolicLink())
+        throw new Error('it is a symlink, or a symlink on its path leaves the current directory');
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.writeFileSync(target, Buffer.from(data, 'base64'));
+    } catch (e) {
+      console.error(`hushtab-remote-cli: not writing ${file}: ${e.message}`);
+      skipped = true;
+    }
   }
   process.stdout.write(result.stdout ?? '');
   process.stderr.write(result.stderr ?? '');
-  process.exitCode = result.exitCode ?? 1;
+  process.exitCode = skipped ? 1 : result.exitCode ?? 1;
 })();
