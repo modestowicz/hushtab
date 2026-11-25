@@ -133,4 +133,8 @@ test('mapFileArgs finds input files only', () => {
   // eval --filename and screenshot --filename are outputs.
   assert.deepStrictEqual(map(['eval', 'f', '--filename', 'a']).argv, ['eval', 'f', '--filename', 'a']);
   assert.deepStrictEqual(map(['--session=upload', 'click', 'e1']).command, 'click');
+  // --full is boolean: it does not take the command as its value.
+  assert.deepStrictEqual(map(['--full', 'snapshot', 'e1']), { argv: ['--full', 'snapshot', 'e1'], command: 'snapshot' });
+  // search has no input files: its query passes unchanged.
+  assert.deepStrictEqual(map(['-s', 'x', 'search', 'upload', 'a.js']), { argv: ['-s', 'x', 'search', 'upload', 'a.js'], command: 'search' });
 });

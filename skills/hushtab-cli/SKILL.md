@@ -1,6 +1,6 @@
 ---
 name: hushtab-cli
-description: Browse the web with a real Google Chrome that passes automated-browsing checks. Open pages, read them as Markdown, click, fill forms, take screenshots.
+description: Search and browse the web with a real Google Chrome that passes automated-browsing checks. Run a web search in one call, open pages, read them as Markdown, click, fill forms, take screenshots.
 allowed-tools: Bash(hushtab-cli:*) Bash(hushtab-remote-cli:*)
 ---
 
@@ -9,6 +9,10 @@ allowed-tools: Bash(hushtab-cli:*) Bash(hushtab-remote-cli:*)
 `hushtab-cli` drives Google Chrome through Patchright. It takes the same commands as Playwright CLI, minus the ones listed under "Not available".
 
 `hushtab-remote-cli` takes exactly the same commands and prints the same output, but runs them on a Hushtab server (`HUSHTAB_URL`, `HUSHTAB_TOKEN`). Files you pass (`upload`, `state-load`, `drop --path`, `run-code --filename`) are sent to the server, and files the command saves (screenshots, `--filename` outputs) come back to the same relative path in your current directory. Use whichever of the two is installed; the examples use `hushtab-cli`.
+
+## Web search
+
+Start a web search with `hushtab-cli search <query>`. Every word after `search` is the query, `-word` too; quote it only for shell characters such as `&` or `?`. It opens the browser if needed and prints the numbered results, each with title, URL, ref and snippet, then a `Next` link. `click` a result's ref to open it, or the `Next` ref for page 2.
 
 ## Quick start
 
@@ -36,8 +40,10 @@ After each command, the output ends with a `### Page content` section: the page 
 ```
 
 - Interactive elements are in brackets: `[role name]`, or `[role "name" flags]` when they have flags, for example `[checkbox "Agree" checked]`. A text field shows its value after a colon: `[textbox "Name": Ada]`. Links are Markdown links.
-- The first ref after an element is its own. More refs on the same line belong to the unnamed containers that start there, innermost first.
+- The first ref after an element is its own. More refs on the same line belong to the clickable unnamed containers that start there, innermost first. Ads, repeated links and refs of elements you cannot act on are left out.
 - `hushtab-cli snapshot` prints the page again. `snapshot e34` or `snapshot --depth=4` print a part. `snapshot --filename=page.md` saves it.
+- Some known pages print a compact view of their main content, marked by a `(compact view for …)` line. `snapshot --full` prints the whole page.
+- On those pages, `open` and `goto` wait up to 10 s until the compact view can be shown.
 - `hushtab-cli find "Add to cart"` searches the page instead of printing it all. `find --regex "Sign (in|up)"` takes a regexp.
 - Refs, CSS selectors and Playwright locators all work as targets: `click "#submit"`, `click "getByRole('button', { name: 'Submit' })"`.
 
@@ -45,8 +51,9 @@ After each command, the output ends with a `### Page content` section: the page 
 
 ```bash
 # core
-hushtab-cli open [url]            # --headless to run without a window (headed by default)
+hushtab-cli open [url]
 hushtab-cli goto https://example.com
+hushtab-cli search best hiking trails  # web search results page
 hushtab-cli type "search query"
 hushtab-cli click e3              # also: dblclick, hover, check, uncheck
 hushtab-cli fill e5 "text" --submit
@@ -115,7 +122,7 @@ hushtab-cli list
 
 ## Things that differ from Playwright CLI
 
-- The browser is always Google Chrome with a persistent profile per session: logins stay until `delete-data`. `open --browser`, `--mobile` and `--device` are rejected.
+- The browser is always Google Chrome with a persistent profile per session: logins stay until `delete-data`. It always runs headed. `open --headless`, `--browser`, `--mobile` and `--device` are rejected.
 - `eval` runs in an isolated world: globals set by the page's scripts (`window.app`) are `undefined`. The DOM is shared, so read it instead.
 - Not available: `console`, `tracing-start`, `tracing-stop`, `recording-start`, `recording-stop`, `generate-locator`, `highlight`, `show`, `pause-at`, `resume`, `step-over`, `tray`, `attach`, `detach`, `install`, `webmcp-list`, `webmcp-call`. They print the reason and exit 1.
 

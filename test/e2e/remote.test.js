@@ -33,9 +33,8 @@ test('remote CLI drives Chrome through the server', { skip: !process.env.HUSHTAB
       resolve({ code: error ? error.code : 0, out: stdout + stderr });
     });
   });
-  const headless = process.env.HUSHTAB_E2E_HEADLESS ? ['--headless'] : [];
   try {
-    const open = await run('open', ...headless, 'data:text/html,<title>Remote</title><h1>Remote fixture</h1>');
+    const open = await run('open', 'data:text/html,<title>Remote</title><h1>Remote fixture</h1>');
     assert.strictEqual(open.code, 0, open.out);
     assert.match(open.out, /### Page content\n# Remote fixture e\d+/);
     const shot = await run('screenshot', '--filename', 'shots/remote.png');

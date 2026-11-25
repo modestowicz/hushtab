@@ -19,7 +19,48 @@ A browser CLI for LLM agents. It takes the commands of [Playwright CLI](https://
   [button Sign in] e6
   ```
 
+  Some known pages, selected by their URL, print a compact page-specific view instead, marked by a `(compact view for …)` line; `snapshot --full` prints the whole page. On those pages, `open` and `goto` wait up to 10 s until the parser can render the page (results still loading, or a bot check page in front). To add one, add a `{ match, render }` entry to `sites` in `lib/sites.js`: `match` gets the page `URL`, `render` gets the parsed snapshot tree and returns the Markdown, or `undefined` to fall back to the generic view.
+- **`search <query>`.** `hushtab-cli search best hiking trails` opens the search engine's results page (`goto`, or `open` when no browser is open) and prints its compact view, all in one call. To switch the engine, add a provider in `lib/search/` (`{ name, searchUrl, match, render }`, like the existing one) and change the `require` in `lib/search.js`; `lib/sites.js` takes the parser from there. Every word after `search` is part of the query, `-word` too; only `-s`/`--session` are options.
+
 `eval` runs in Patchright's isolated world: the page's DOM is shared, but globals set by the page's scripts are not visible (`eval "window.pageGlobal"` prints `undefined`). `run-code` gets the full Playwright API, so it can still reach the blocked features (for example `page.context().tracing`).
+
+## Hushtab search vs Claude WebSearch
+
+`hushtab-cli search <query>` gives an agent a web search in one call, run in a real browser, as fast as Claude Code's built-in WebSearch and with fewer tokens.
+
+Claude Code sessions on Opus, 3 queries (an npm package, a release date, local places), 1 run each, measured with `bench/web-search.js`. Means per search:
+
+| | Claude WebSearch | Hushtab search |
+|---|---|---|
+| Time | 15.4 s | 15.2 s |
+| Tool calls | 1 | 1 |
+| Results | 17 | 10 |
+| Total tokens | 33.1k | 24.4k (-26%) |
+| Of them, a separate Haiku search call | 14k | none |
+| Cost for 3 searches | $0.335 | $0.344 |
+| 5-hour plan usage for 3 searches | +2 pp | +3 pp |
+
+How they differ:
+
+- **The real results page.** WebSearch returns results from its own search backend. Hushtab search returns the search engine's first results page as a person sees it: 10 ranked results with title, real URL and snippet, and a `Next` link.
+- **The next step is one command away.** Every result has an element ref, so the agent can `click e133` to read a result, or follow `Next` to page 2, in the same browser. After WebSearch, reading a page needs another tool.
+- **No second model.** WebSearch hands the query to a separate Haiku call, which is 14k of its 33k tokens. Hushtab search costs only the main model's tokens.
+- **Your browser.** The search runs in headed Google Chrome with Hushtab's persistent profile, on your machine, or in the Hushtab container through `hushtab-remote-cli search`.
+- **About the same price.** Time and cost are within 3%. The usage deltas are 1 point apart, which is the window's step size.
+- **Where WebSearch is better:** more results per search, and no browser to install or keep running.
+
+With 1 run per query these numbers are rough, and search results change from run to run. The WebSearch runs used Claude Code's `auto` permission mode, the Hushtab runs `dontAsk`.
+
+### What made it fast
+
+Early runs had the agent search with plain `open` and `snapshot` commands, on a results page that hid the real URLs behind redirect links. The agent needed many calls per search, and every page it read stayed in the context for all later calls. These changes brought it down to one call:
+
+- **A results page with direct links.** `search` uses an engine whose results link the real URLs, so the agent has nothing to resolve.
+- **Markdown snapshots.** Pages print as compact Markdown instead of the YAML accessibility tree, at about half the tokens.
+- **Snapshot filters for every page.** Ad blocks are removed, a link repeated with the same `href` is kept once, and unnamed containers that cannot be clicked lose their refs. On one results page, an ad iframe alone was 59% of the snapshot.
+- **A compact view of the results page.** A site parser prints only the search box, the numbered results and `Next`: 3-4k characters, down from 5-23k for the whole page before the filters. `snapshot --full` still shows the whole page.
+- **Wait for the results.** `open` and `goto` wait up to 10 s until the parser can render the page, while the results load or a bot check page is in front. The agent no longer waits and snapshots again: 1 call instead of 2-3, and 43% fewer tokens.
+- **One command.** `search` builds the search URL, opens the browser when needed and prints the compact results, so the agent does not need to know the engine or its URL format.
 
 ## Local install
 
@@ -33,7 +74,7 @@ hushtab-cli click e6
 hushtab-cli close
 ```
 
-The browser runs headed (headless Chrome is easier to detect). `open --headless` runs it without a window. On Linux without a display, run under Xvfb or use `--headless`.
+The browser always runs headed: headless Chrome is easier to detect, so `open --headless` is rejected. On Linux without a display, run under Xvfb.
 
 ## Remote: Hushtab in a container
 
@@ -56,6 +97,8 @@ export HUSHTAB_URL=http://hushtab:8931 HUSHTAB_TOKEN=...
 hushtab-remote-cli open https://example.com
 hushtab-remote-cli screenshot --filename=shots/page.png   # lands in ./shots/page.png
 ```
+
+`hushtab-remote-cli search <query>` needs an image built with this command. Reject the search engine's cookie consent once in the server's Chrome profile (`hushtab-remote-cli search x`, then `snapshot --full` and `click` the reject button). The compact view skips the dialog, but it stays on the page until rejected.
 
 Input files (`upload`, `state-load`, `drop --path`, `run-code --filename`) are sent with the request. Files the command creates or changes in the server's workspace (screenshots, `state-save`, videos, `--filename` outputs) come back to the same relative paths in the current directory.
 
@@ -91,6 +134,6 @@ If your host still refuses user namespaces (some kernels and AppArmor setups do)
 
 ```bash
 npm test                                  # unit tests
-HUSHTAB_E2E=1 node --test test/e2e        # every allowed command against real Chrome (HUSHTAB_E2E_HEADLESS=1 for headless)
+HUSHTAB_E2E=1 node --test test/e2e        # every allowed command against real Chrome
 HUSHTAB_E2E=1 HUSHTAB_E2E_URL=http://localhost:8931 HUSHTAB_TOKEN=... node --test test/e2e/remote.test.js   # against a running server
 ```

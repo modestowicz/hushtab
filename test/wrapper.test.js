@@ -3,7 +3,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { prepare, brand } = require('../lib/wrapper');
+const { prepare, brand, brandHelp } = require('../lib/wrapper');
 
 test('open is headed Chrome with a persistent profile', () => {
   const r = prepare(['open', 'https://example.com'], { PLAYWRIGHT_MCP_DEVICE: 'iphone 15' });
@@ -15,11 +15,27 @@ test('open is headed Chrome with a persistent profile', () => {
   assert.strictEqual(r.env.PLAYWRIGHT_MCP_DEVICE, undefined);
 });
 
-test('open --headless is stripped and turns headless on', () => {
-  const r = prepare(['-s=x', 'open', '--headless'], {});
-  assert.ok(!('error' in r));
-  assert.deepStrictEqual(r.argv, ['-s=x', 'open']);
-  assert.strictEqual(r.env.PLAYWRIGHT_MCP_HEADLESS, 'true');
+test('open rejects --headless wherever it stands', () => {
+  for (const argv of [['-s=x', 'open', '--headless'], ['open', 'https://example.com', '--headless'], ['open', '--headless', 'https://example.com'],
+    ['--headless', 'open'], ['--headless', 'open', 'https://example.com'], ['open', '--headless=true']]) {
+    const r = prepare(argv, {});
+    assert.ok('error' in r && r.error.includes('--headless is not supported'), argv.join(' '));
+  }
+});
+
+test('headless env is overridden to headed for every command', () => {
+  for (const argv of [['open'], ['snapshot']]) {
+    const r = prepare(argv, { PLAYWRIGHT_MCP_HEADLESS: 'true' });
+    assert.ok(!('error' in r));
+    assert.strictEqual(r.env.PLAYWRIGHT_MCP_HEADLESS, 'false');
+  }
+});
+
+test('open help has no --headed or --headless', () => {
+  const help = { global: '', commands: { open: { help: 'open [url]\n  --headed                    run headed\n  --browser x\n  --profile p' } } };
+  brandHelp(help);
+  assert.doesNotMatch(help.commands.open.help, /--headed|--headless|--browser/);
+  assert.match(help.commands.open.help, /--profile/);
 });
 
 test('open rejects --browser, --mobile and --device', () => {
@@ -55,4 +71,26 @@ test('install-browser installs only chrome', () => {
 test('brand renames the command but not its output directory', () => {
   assert.strictEqual(brand('  playwright-cli open [params]'), '  hushtab-cli open [params]');
   assert.strictEqual(brand('[Snapshot](.playwright-cli/page.yml)'), '[Snapshot](.playwright-cli/page.yml)');
+});
+
+test('snapshot --full is stripped for the client and returned as a flag', () => {
+  const r = prepare(['-s=x', 'snapshot', '--full', 'e5'], {});
+  assert.ok(!('error' in r));
+  assert.deepStrictEqual(r.argv, ['-s=x', 'snapshot', 'e5']);
+  assert.strictEqual(r.full, true);
+  const plain = prepare(['snapshot'], {});
+  assert.ok(!('error' in plain) && !plain.full);
+  // Other commands keep the flag, so the client rejects it.
+  const other = prepare(['click', '--full', 'e1'], {});
+  assert.ok(!('error' in other) && other.argv.includes('--full') && !other.full);
+});
+
+test('open and goto wait for the compact view and pass on only the session', () => {
+  for (const [argv, wait, session] of /** @type {const} */ ([[['open', 'https://a.b'], true, undefined], [['-s', 'x', 'goto', 'https://a.b'], true, 'x'],
+    [['--session=y', 'open'], true, 'y'], [['snapshot'], false, undefined], [['-s=x', 'click', 'e1'], false, 'x']])) {
+    const r = prepare([...argv], {});
+    assert.ok(!('error' in r));
+    assert.strictEqual(r.wait, wait, argv.join(' '));
+    assert.strictEqual(r.session, session, argv.join(' '));
+  }
 });

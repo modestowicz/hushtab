@@ -1,7 +1,7 @@
 // @ts-check
 'use strict';
 
-// Live check of every allowed command against Google Chrome. Needs Chrome and a display (or HUSHTAB_E2E_HEADLESS=1).
+// Live check of every allowed command against Google Chrome. Needs Chrome and a display (Xvfb on Linux without one).
 // Run: HUSHTAB_E2E=1 node --test test/e2e/commands.test.js
 // Chrome's sandbox needs user namespaces; without them also set PLAYWRIGHT_MCP_SANDBOX=false.
 
@@ -20,8 +20,8 @@ const page = `<title>Fixture</title><h1>Fixture</h1>
 <form><input aria-label="Name"><select aria-label="Color"><option>red</option><option>blue</option></select>
 <label><input type="checkbox"> Agree</label><input type="file" aria-label="File"></form>
 <button onclick="alert('hi')">Alert</button>
-<div draggable="true" ondragstart="event.dataTransfer.setData('text', 'x')">Drag me</div>
-<div ondragover="event.preventDefault()" ondrop="event.preventDefault(); this.textContent = 'Dropped'">Drop here</div>
+<div style="cursor:pointer" draggable="true" ondragstart="event.dataTransfer.setData('text', 'x')">Drag me</div>
+<div style="cursor:pointer" ondragover="event.preventDefault()" ondrop="event.preventDefault(); this.textContent = 'Dropped'">Drop here</div>
 <iframe srcdoc="<button>Inner</button>"></iframe>
 <script>fetch('/api')</script>`;
 
@@ -43,7 +43,6 @@ test('allowed commands work under Patchright', { skip: !process.env.HUSHTAB_E2E,
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'hushtab-e2e-'));
   fs.writeFileSync(path.join(cwd, 'upload.txt'), 'upload');
 
-  const headless = process.env.HUSHTAB_E2E_HEADLESS ? ['--headless'] : [];
   /** @param {string[]} args */
   // Async: the fixture server runs in this process and must keep answering.
   const run = (...args) => new Promise(resolve => {
@@ -78,7 +77,7 @@ test('allowed commands work under Patchright', { skip: !process.env.HUSHTAB_E2E,
 
   try {
     // Markdown inline in place of the YAML file link, and the temp .yml file is gone.
-    await check(['open', url, ...headless], /Page Title: Fixture[\s\S]*### Page content\n[\s\S]*# Fixture e\d+/);
+    await check(['open', url], /Page Title: Fixture[\s\S]*### Page content\n[\s\S]*# Fixture e\d+/);
     await t.test('no snapshot files left', () => assert.deepStrictEqual(fs.readdirSync(path.join(cwd, '.playwright-cli')).filter(f => f.endsWith('.yml')), []));
     out = (await run('snapshot')).out;
     await step(['fill', ref(out, 'textbox "Name"'), 'Ada'], /fill/);
@@ -167,7 +166,7 @@ test('allowed commands work under Patchright', { skip: !process.env.HUSHTAB_E2E,
     await step(['config-print'], /chrome/);
     await step(['list'], /e2e/);
     await check(['delete-data'], /./); // also stops the browser
-    await check(['open', url, ...headless], /Fixture/);
+    await check(['open', url], /Fixture/);
     await check(['close'], /./);
     // close-all and kill-all are not run: they stop every session and daemon on the machine.
   } finally {
