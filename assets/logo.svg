@@ -1,15 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Hushtab logo">
-  <!-- mid-tone colors, readable on light and dark backgrounds whatever the OS color scheme -->
-  <style>
-    .line { fill: none; stroke: #8b949e; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
-    .mark { fill: #14b8a6; }
-    .cross { stroke: #14b8a6; stroke-width: 4; stroke-linecap: round; }
-  </style>
-  <!-- browser window with one tab, with a new-tab button beside it -->
-  <path class="line" d="M4 56 V10 a4 4 0 0 1 4 -4 H26.4 a4 4 0 0 1 3.8 3 L32.8 17.6 q0.7 2.4 3.2 2.4 H56 a4 4 0 0 1 4 4 V56 a4 4 0 0 1 -4 4 H8 a4 4 0 0 1 -4 -4 Z"/>
-  <!-- new-tab button -->
-  <path class="cross" d="M47 6 V14 M43 10 H51"/>
-  <!-- muted speaker -->
-  <path class="mark" d="M14 35 H20 L29 28 V52 L20 45 H14 Z"/>
-  <path class="cross" d="M36 34 L47 46 M47 34 L36 46"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14b8a6"/>
+      <stop offset="1" stop-color="#4f46e5"/>
+    </linearGradient>
+  </defs>
+  <!-- solid tile, readable on light and dark backgrounds whatever the OS color scheme -->
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <!-- browser window split into two halves of a broken chain link -->
+  <g fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 14 H16 a6 6 0 0 0 -6 6 V44 a6 6 0 0 0 6 6 H26 M10 24 H24"/>
+    <path d="M38 14 H48 a6 6 0 0 1 6 6 V44 a6 6 0 0 1 -6 6 H38 M40 24 H54"/>
+  </g>
+  <!-- AI sparkle in the break -->
+  <path fill="#fff" d="M32 25 Q33.05 30.95 39 32 Q33.05 33.05 32 39 Q30.95 33.05 25 32 Q30.95 30.95 32 25Z"/>
 </svg>
