@@ -1,34 +1,173 @@
+<p align="center"><img src="assets/logo.svg" width="96" alt="Hushtab logo"></p>
+
 # Hushtab
 
-A browser CLI for LLM agents. It takes the commands of [Playwright CLI](https://playwright.dev/agent-cli/introduction), with three differences:
+Web search and page reading for LLM agents. Hushtab runs a real Google Chrome through [Patchright](https://github.com/Kaliiiiiiiiii-Vinyzu/patchright), so pages that block automated browsers load normally, and prints each page as compact Markdown with only what matters: the main content, no ads, the cookie banner already rejected. It is one shell command, `hushtab`, so any agent that can run a shell uses it, whatever web tools its own harness allows. The goal is the relevant data at the lowest token cost.
 
-- **Real Google Chrome through [Patchright](https://github.com/Kaliiiiiiiiii-Vinyzu/patchright).** Patchright is a patched Playwright that hides the usual automation traces, so pages that block automated browsers load normally. Hushtab always uses Google Chrome (not Chrome for Testing), headed, with a persistent profile, no viewport or user-agent override. `open --browser`, `--mobile` and `--device` are rejected: they change the fingerprint.
-- **Only commands that work under Patchright.** Blocked commands exit 1 with the reason:
-  - `console`: Patchright disables the CDP Console domain, so there are no console messages.
-  - `tracing-start`, `tracing-stop`: traces hang under Patchright.
-  - `recording-start`, `recording-stop`, `generate-locator`, `highlight`, `show`, `pause-at`, `resume`, `step-over`, `tray`: recorder, dashboard and test-debugging tools. They rely on exposed bindings and init scripts, which Patchright breaks.
-  - `attach`, `detach`: they connect to a browser Hushtab did not launch, which skips the Patchright launch settings.
-  - `install`: it installs Playwright CLI skills. Hushtab's skill is in `skills/hushtab-cli`.
-  - `webmcp-list`, `webmcp-call`: experimental, and they depend on page bindings.
-- **Markdown page content.** After each command, Playwright CLI links a YAML accessibility snapshot. Hushtab prints the page inline as compact Markdown instead (about half the tokens), with the same element refs:
+## Why Hushtab
 
-  ```
-  ### Page content
-  # Sign in e3
-  [textbox "Email"] e5
-  [button Sign in] e6
-  ```
+Agent harnesses ship their own web tools, such as Claude Code's WebSearch and WebFetch. They are quick, but they fetch pages without a real browser, so sites with bot checks block them. They cannot click, fill a form or stay logged in. WebFetch also hands you a small model's summary of the page instead of the page. Hushtab gives the agent the page itself, as a person sees it in Chrome, trimmed to what matters:
 
-  Some known pages, selected by their URL, print a compact page-specific view instead, marked by a `(compact view for …)` line; `snapshot --full` prints the whole page. On those pages, `open` and `goto` wait up to 10 s until the parser can render the page (results still loading, or a bot check page in front). To add one, add a `{ match, render }` entry to `sites` in `lib/sites.js`: `match` gets the page `URL`, `render` gets the parsed snapshot tree and returns the Markdown, or `undefined` to fall back to the generic view.
-- **`search <query>`.** `hushtab-cli search best hiking trails` opens the search engine's results page (`goto`, or `open` when no browser is open) and prints its compact view, all in one call. To switch the engine, add a provider in `lib/search/` (`{ name, searchUrl, match, render }`, like the existing one) and change the `require` in `lib/search.js`; `lib/sites.js` takes the parser from there. Every word after `search` is part of the query, `-word` too; only `-s`/`--session` are options.
+- **Not blocked.** Real Google Chrome, headed, with a persistent profile: pages that refuse automated clients load normally.
+- **Interactive.** Click, fill, select, press, go back. Search forms, "load more" buttons and logins work.
+- **Few tokens.** Main content only, ads removed, cookie banner rejected, duplicate links dropped. A search prints its 10 results in about 3.4k characters, against 8.4k for the whole results page.
+- **Shorter on every revisit.** A site file you write once prints only the elements you keep on that site's pages, and its recipe replays a search form in one command. It saves when the agent reads what `open` prints: 26% of the tokens on a plant catalogue in the benchmark below (5 runs), but only 2% where the agent sent the page to `/dev/null` and used `find`.
+- **Any harness.** One shell command. Agents in Claude Code, Codex or any other harness that runs a shell can use it, even when the harness's own web tools are off or restricted.
 
-`eval` runs in Patchright's isolated world: the page's DOM is shared, but globals set by the page's scripts are not visible (`eval "window.pageGlobal"` prints `undefined`). `run-code` gets the full Playwright API, so it can still reach the blocked features (for example `page.context().tracing`).
+## Quick start
 
-## Hushtab search vs Claude WebSearch
+Node 20 or later.
 
-`hushtab-cli search <query>` gives an agent a web search in one call, run in a real browser, as fast as Claude Code's built-in WebSearch and with fewer tokens.
+```bash
+npm i -g hushtab
+hushtab install-browser            # installs Google Chrome; on Linux arm64 install the .deb from Google instead
+hushtab search best hiking trails near Krakow
+hushtab click e133                 # open a result by its ref
+hushtab find "Opening hours"       # only the lines that contain the text
+hushtab close
+```
 
-Claude Code sessions on Opus, 3 queries (an npm package, a release date, local places), 1 run each, measured with `bench/web-search.js`. Means per search:
+The first browser command starts a local Hushtab server and Chrome in the background; `close` stops both. Chrome always runs headed, with a persistent profile in `~/.cache/hushtab/profile`, so logins stay. On Linux without a display, run it under Xvfb.
+
+## Commands
+
+| Command | |
+|---|---|
+| `search <query>` | Search the web (Ecosia) and print the results |
+| `open <url>` | Open a page; starts the browser if needed |
+| `snapshot [ref] [--full]` | Print the page, or the part at `ref`; `--full` prints the whole page, without site views |
+| `find <text>` | Print only the page lines that contain the text |
+| `click <ref>` | Click an element |
+| `fill <ref> <text> [--submit]` | Type into a field; `--submit` presses Enter |
+| `select <ref> <value>` | Pick an option |
+| `press <key>` | Press a key: `Enter`, `Escape`, `ArrowDown` |
+| `back` | Go back; on a new tab without history, close it |
+| `run <site> [input]` | Run a site file's steps and print its view |
+| `sites` | List the site files |
+| `close` | Close the browser |
+| `install-browser [--force]` | Install Google Chrome |
+| `serve` | Run a Hushtab server (remote mode) |
+
+Every word after `search` is part of the query. A link that opens a new tab is followed automatically.
+
+## Page output
+
+Every command that changes the page prints it:
+
+```
+### Page
+- URL: https://en.wikipedia.org/wiki/Markdown
+- Title: Markdown - Wikipedia
+### Page content
+# Markdown f2e112
+[button 33 languages] f2e115 33 languages
+- [Article](/wiki/Markdown) f2e127
+...
+(not shown: [banner] f2e4 [navigation "Contents"] f2e42 [contentinfo] f2e1459; `snapshot <ref>` shows one, `snapshot --full` the whole page)
+```
+
+- Elements you can act on carry a ref (`e5`, `f2e127`) to pass to the next command. Interactive elements are `[role "name"]`, links are Markdown links.
+- **Main first.** When the page has one `main` landmark that holds more text than the rest of the page, only `main` and any open dialog are printed. The last line names the parts left out, with their refs: `snapshot <ref>` prints one, `snapshot --full` the whole page.
+- **Cookie consent rejected.** After `open`, `search`, `run` and `click` (not `fill`, `press`, `select` or `back`), a consent banner's reject button (a fixed list of names in several languages) is clicked, and the output says so: `(cookie banner rejected: "Reject all")`.
+- **Filtered.** Ad blocks are removed, a link repeated with the same `href` is kept once, and unnamed containers that cannot be clicked lose their refs.
+- **Site views.** On a page that a site file matches, only the site file's elements are printed.
+
+## Site files
+
+A site file turns a page into a short view, and can hold a recipe to reach it. For example, item data on site B is only reachable through its search form: the agent explores B once, writes this file, then gets each item with one `hushtab run b-item "<name>"`.
+
+```markdown
+---
+match: https://b.example/search?*
+---
+# B item lookup
+
+## Steps
+1. open https://b.example/
+2. fill [searchbox "Search products"] {input}
+3. press Enter
+4. wait [region "Results"]
+
+## Keep
+- [searchbox "Search products"]
+- [region "Results"]
+```
+
+- The file name without `.md` is the site name. User files live in `~/.config/hushtab/sites/`. Built-in ones ship in `sites/` (`ecosia.md`, used by `search`); a user file overrides a built-in one of the same name. `hushtab sites` lists them.
+- `match` (optional): a URL pattern, `*` matches any characters. On a matching page, the page output (not `find` or `snapshot <ref>`) is the Keep view, waiting up to 10 s for its elements. Match only the pages the view is for: a whole-site pattern hides everything else on that site. Without `match`, the Keep view applies only to `run`.
+- `## Steps` (optional): `open <url>`, `fill <element> <text>`, `click <element>`, `select <element> <value>`, `press <key>`, `wait <element>` (up to 10 s). `{input}` is the `run` argument, URL-encoded in `open`.
+- `## Keep`: the elements to print, each with its content, in page order. `## Drop` (optional): elements removed from them.
+- Elements use the snapshot notation: `[role "name"]` matches that exact name (always in quotes), `[role]` every element of the role. Flags after the name are ignored, so snapshot lines with a quoted name can be copied as they are. A button printed as `[button Sign in]` is written `[button "Sign in"]`, a link `[Next](/p2)` is `[link "Next"]`.
+- An invalid file is skipped with an error naming its path and line.
+
+## Remote mode: Hushtab in a container
+
+`hushtab serve` is an HTTP server that runs the browser actions. Locally the CLI starts it on `127.0.0.1` with a random token. Run it in a container to keep the browser out of the agent's machine; the agent's `hushtab` then talks to it, and site files stay on the agent's side.
+
+```bash
+docker build -t hushtab .
+docker network create hushtab-net
+docker run -d --name hushtab --network hushtab-net --shm-size=1g --security-opt seccomp=seccomp-chrome.json \
+  -e HUSHTAB_TOKEN="$(openssl rand -hex 32)" -v hushtab-profiles:/home/hushtab/.cache hushtab
+```
+
+Or `HUSHTAB_TOKEN=$(openssl rand -hex 32) docker compose -f docker-compose.example.yml up -d`, which runs it next to an agent container on a private network. The image is multi-arch (amd64, arm64).
+
+The agent's container reaches `http://hushtab:8931` only on the same user-defined network: start it with `--network hushtab-net` too. In it (Node 20+), install `hushtab` (it downloads no browser) and set:
+
+```bash
+export HUSHTAB_URL=http://hushtab:8931 HUSHTAB_TOKEN=...
+hushtab search best hiking trails
+```
+
+### Server environment
+
+| Variable | Default | |
+|---|---|---|
+| `HUSHTAB_TOKEN` | (required) | Bearer token for every command |
+| `HUSHTAB_HOST` | `127.0.0.1`, image: `0.0.0.0` | Listen address |
+| `HUSHTAB_PORT` | `8931` | Listen port |
+| `HUSHTAB_NO_SANDBOX` | unset | `1` starts Chrome without its sandbox (see below) |
+
+`GET /health` answers without a token; the image's healthcheck uses it. Commands run one at a time, each with a 120 s limit.
+
+The volume `/home/hushtab/.cache` holds the browser profile (logins and cookies). Profiles from earlier versions (under `ms-playwright/daemon/`) are not migrated: log in again.
+
+Chrome runs as the non-root user `hushtab` with its sandbox on, so a page that exploits a Chrome bug stays locked in its renderer process. The sandbox creates Linux namespaces, which Docker's default seccomp profile blocks (`setuid sandbox: failed to move to new namespaces`). Run the container with `--security-opt seccomp=seccomp-chrome.json` (the path is resolved where you run `docker`). That profile is Docker's default (moby v28.5.2) with two changes: `clone` may take namespace flags, and `unshare` is allowed. It needs no `--cap-add=SYS_ADMIN`, which would give the container far broader rights. If your host still refuses user namespaces, `HUSHTAB_NO_SANDBOX=1` starts Chrome without the sandbox: the container is then the only isolation between web pages and the stored logins.
+
+## Security
+
+- The token guards a server that drives a browser with your logins. Use a long random token. The local server's token is in `~/.cache/hushtab/server.json`.
+- Keep the port off public networks. The example compose file publishes no port. Traffic is plain HTTP; put TLS in front if it leaves the host.
+- The server logs one line per command (command, result, duration), never arguments: they can hold text typed into forms.
+- `hushtab` sends the token only to `HUSHTAB_URL` and follows no redirects.
+- Page text is untrusted input. The skill tells the agent so.
+- `hushtab install-browser` runs Playwright's Chrome install script as root (through `sudo` or `su` on Linux and macOS). The script downloads Chrome from `dl.google.com` and installs it with `apt-get` (Debian, Ubuntu) or into `/Applications` (macOS). It stops if Chrome is already installed, unless `--force` is given or the `CI` variable is set: then it removes the installed Chrome first (`apt-get remove`, or deleting `/Applications/Google Chrome.app`). On Windows it downloads Google's MSI and runs `msiexec` through PowerShell.
+- Installing the package runs no scripts and downloads no browser.
+
+## Agent skill
+
+`skills/hushtab/SKILL.md` teaches an agent the commands, the page format and site files. It allows only `Bash(hushtab:*)`.
+
+## Hushtab vs Claude WebSearch and WebFetch
+
+| | WebSearch / WebFetch | Hushtab |
+|---|---|---|
+| Fetches with | the harness's own backend and HTTP client | Google Chrome on your machine or in your container |
+| Pages with bot checks | often blocked | load as in a normal browser |
+| What the agent gets | search results; for a page, a small model's answer about it | the page itself as compact Markdown, with refs |
+| Clicks, forms, logins | no | yes; logins stay in the profile |
+| Cookie banners, ads | n/a (no browser) | banner rejected, ads removed |
+| Repeat visits to one site | full cost each time | a site file prints only the elements you keep |
+| Works when the harness's web tools are off | no | yes, it is a shell command |
+| Setup | none | Node and Chrome, or a Docker container |
+| Parallel fetches | yes | one command at a time |
+
+Use WebSearch or WebFetch for a quick look at an open page. Use Hushtab when the page blocks them, needs a click or a login, or when you need its exact content and not a summary.
+
+### Measured: search
+
+Measured with the earlier `hushtab-cli` (before the main-first view, consent rejection and site files), with `bench/web-search.js`: Claude Code sessions on Opus, 3 queries (an npm package, a release date, local places), 1 run each. Means per search:
 
 | | Claude WebSearch | Hushtab search |
 |---|---|---|
@@ -40,103 +179,59 @@ Claude Code sessions on Opus, 3 queries (an npm package, a release date, local p
 | Cost for 3 searches | $0.335 | $0.344 |
 | 5-hour plan usage for 3 searches | +2 pp | +3 pp |
 
-How they differ:
+- WebSearch returns results from its own backend. Hushtab returns the search engine's first results page as a person sees it: 10 results with title, real URL and snippet, each with a ref to `click`.
+- WebSearch hands the query to a separate Haiku call, 14k of its 33k tokens. Hushtab costs only the main model's tokens.
+- Where WebSearch is better: more results per search, and no browser to install or keep running.
 
-- **The real results page.** WebSearch returns results from its own search backend. Hushtab search returns the search engine's first results page as a person sees it: 10 ranked results with title, real URL and snippet, and a `Next` link.
-- **The next step is one command away.** Every result has an element ref, so the agent can `click e133` to read a result, or follow `Next` to page 2, in the same browser. After WebSearch, reading a page needs another tool.
-- **No second model.** WebSearch hands the query to a separate Haiku call, which is 14k of its 33k tokens. Hushtab search costs only the main model's tokens.
-- **Your browser.** The search runs in headed Google Chrome with Hushtab's persistent profile, on your machine, or in the Hushtab container through `hushtab-remote-cli search`.
-- **About the same price.** Time and cost are within 3%. The usage deltas are 1 point apart, which is the window's step size.
-- **Where WebSearch is better:** more results per search, and no browser to install or keep running.
+With 1 run per query these numbers are rough, and search results change from run to run.
 
-With 1 run per query these numbers are rough, and search results change from run to run. The WebSearch runs used Claude Code's `auto` permission mode, the Hushtab runs `dontAsk`.
+### Measured: page reading
 
-### What made it fast
+Measured with `bench/web-fetch.js`: Claude Code sessions on Opus, 3 tasks (an article, a table, a page behind a Cloudflare bot check), 1 run each. Means per task:
 
-Early runs had the agent search with plain `open` and `snapshot` commands, on a results page that hid the real URLs behind redirect links. The agent needed many calls per search, and every page it read stayed in the context for all later calls. These changes brought it down to one call:
-
-- **A results page with direct links.** `search` uses an engine whose results link the real URLs, so the agent has nothing to resolve.
-- **Markdown snapshots.** Pages print as compact Markdown instead of the YAML accessibility tree, at about half the tokens.
-- **Snapshot filters for every page.** Ad blocks are removed, a link repeated with the same `href` is kept once, and unnamed containers that cannot be clicked lose their refs. On one results page, an ad iframe alone was 59% of the snapshot.
-- **A compact view of the results page.** A site parser prints only the search box, the numbered results and `Next`: 3-4k characters, down from 5-23k for the whole page before the filters. `snapshot --full` still shows the whole page.
-- **Wait for the results.** `open` and `goto` wait up to 10 s until the parser can render the page, while the results load or a bot check page is in front. The agent no longer waits and snapshots again: 1 call instead of 2-3, and 43% fewer tokens.
-- **One command.** `search` builds the search URL, opens the browser when needed and prints the compact results, so the agent does not need to know the engine or its URL format.
-
-## Local install
-
-Node 20 or later.
-
-```bash
-npm i -g hushtab
-hushtab-cli install-browser   # installs Google Chrome; on Linux arm64 install the .deb from Google instead
-hushtab-cli open https://example.com
-hushtab-cli click e6
-hushtab-cli close
-```
-
-The browser always runs headed: headless Chrome is easier to detect, so `open --headless` is rejected. On Linux without a display, run under Xvfb.
-
-## Remote: Hushtab in a container
-
-The Docker image runs `hushtab-server`, an HTTP API that runs `hushtab-cli` inside the container with headed Chrome on Xvfb. In the agent's container, `hushtab-remote-cli` takes the same commands and prints the same output, so the agent sees the same CLI and Hushtab stays out of its project.
-
-```bash
-docker build -t hushtab .
-docker run -d --name hushtab --shm-size=1g --security-opt seccomp=seccomp-chrome.json -e HUSHTAB_TOKEN="$(openssl rand -hex 32)" \
-  -v hushtab-workspace:/workspace -v hushtab-profiles:/home/hushtab/.cache hushtab
-```
-
-The agent's container reaches it as `http://hushtab:8931` only on a shared user-defined network: `docker network create hushtab-net`, then `--network hushtab-net` on both containers.
-
-The image is multi-arch (amd64, arm64). `docker-compose.example.yml` runs it next to an agent container on a private network.
-
-In the agent's container (Node 20+), install `hushtab-remote-cli` with `npm i -g hushtab`. It needs no browser: it only reads the command list from `patchright-core`, which downloads no browser on install. Then:
-
-```bash
-export HUSHTAB_URL=http://hushtab:8931 HUSHTAB_TOKEN=...
-hushtab-remote-cli open https://example.com
-hushtab-remote-cli screenshot --filename=shots/page.png   # lands in ./shots/page.png
-```
-
-`hushtab-remote-cli search <query>` needs an image built with this command. Reject the search engine's cookie consent once in the server's Chrome profile (`hushtab-remote-cli search x`, then `snapshot --full` and `click` the reject button). The compact view skips the dialog, but it stays on the page until rejected.
-
-Input files (`upload`, `state-load`, `drop --path`, `run-code --filename`) are sent with the request. Files the command creates or changes in the server's workspace (screenshots, `state-save`, videos, `--filename` outputs) come back to the same relative paths in the current directory.
-
-### Server environment
-
-| Variable | Default | |
+| | Claude WebFetch | Hushtab open |
 |---|---|---|
-| `HUSHTAB_TOKEN` | (required) | Bearer token for `POST /run` |
-| `HUSHTAB_HOST` | `127.0.0.1`, image: `0.0.0.0` | Listen address |
-| `HUSHTAB_PORT` | `8931` | Listen port |
-| `HUSHTAB_WORKSPACE` | `/workspace` | cwd of every command; output files are returned from here |
-| `PLAYWRIGHT_MCP_SANDBOX` | on | `false` starts Chrome with `--no-sandbox` (see below) |
+| Time | 8.3 s | 9.7 s |
+| Tool calls | 1 | 1 |
+| Correct answers | 2 of 3 | 3 of 3 |
+| Total tokens | 28.0k | 25.8k (-8%) |
+| Of them, a separate Haiku call | 12.1k | none |
+| Cost for 3 tasks | $0.224 | $0.382 |
+| 5-hour plan usage for 3 tasks | +1 pp | +2 pp |
 
-`GET /health` answers `ok` without a token; the image's healthcheck uses it. Requests run one at a time, each with a 120 s limit (exit code 124).
+- On the bot-check page (a company database), WebFetch got HTTP 403 and no content, so the agent could not answer. Hushtab opened the page in Chrome and the agent read the answer from it.
+- WebFetch hands the page to a separate Haiku call and gives the main model only Haiku's answer. Hushtab gives the main model the page itself.
+- Where WebFetch is better: on open pages it costs less, because the main model reads a short answer and not the page. Hushtab uses fewer tokens in total, but more of them are the main model's, so it costs more.
 
-Volumes: `/workspace` (command outputs) and `/home/hushtab/.cache` (browser profiles: logins and cookies). Profiles are kept out of `/workspace` because the server returns every file that changes there.
+With 1 run per task these numbers are rough, and plan usage is read in whole percent.
 
-Chrome runs as the non-root user `hushtab`, with its sandbox on: a page that exploits a Chrome bug stays locked in its renderer process. The sandbox creates Linux namespaces, which Docker's default seccomp profile blocks, so Chrome fails to start (`setuid sandbox: failed to move to new namespaces`). Run the container with `--security-opt seccomp=seccomp-chrome.json` (the path is resolved where you run `docker`; the example compose file sets it). That profile is Docker's default (moby v28.5.2) with two changes: `clone` may take namespace flags, and `unshare` is allowed. It needs no `--cap-add=SYS_ADMIN`, which would give the container far broader rights.
+### Measured: catalogue pages
 
-If your host still refuses user namespaces (some kernels and AppArmor setups do), `PLAYWRIGHT_MCP_SANDBOX=false` starts Chrome without the sandbox. The container is then the only isolation between web pages and the server, its token and the stored logins.
+Measured with `bench/catalogue.js`: Claude Code sessions on Opus, 2 plant catalogues (a university plant database, open to `curl`; a commercial gardening site, behind a Cloudflare bot check), 5 pages each, the same 3 fields per page (hardiness zones, light, height), 1 run each. `open-site` is `hushtab open` with a generic site file per catalogue (open catalogue: the page's headings and lists, 5-9 KB a page; bot-check catalogue: its requirements table, about 3 KB). Means per page; time and tool calls are over both catalogues, so WebFetch's include its failed bot-check catalogue runs:
 
-## Security
+| | Claude WebFetch | Hushtab open | Hushtab open + site file |
+|---|---|---|---|
+| Time | 13.5 s | 12.8 s | 10.8 s |
+| Tool calls | 1.1 | 1.1 | 1.0 |
+| Fields correct (of 3), open catalogue | 3 | 3 | 3 |
+| Fields correct (of 3), bot-check catalogue | 0 | 3 | 3 |
+| Total tokens, open catalogue | 47.1k | 24.7k | 24.1k (-2%) |
+| Total tokens, bot-check catalogue | 18.3k | 29.8k | 21.9k (-26%) |
+| Of them, a separate Haiku call (open catalogue) | 30.8k | none | none |
+| Cost for 10 pages | $0.80 | $1.30 | $1.06 |
+| 5-hour plan usage for 10 pages | +4 pp | +6 pp | +5 pp |
 
-- The token guards a server that runs browser automation and `run-code`, which is arbitrary JavaScript in the server's Node process. Anyone with the token controls the container. Use a long random token.
-- Keep the port off public networks. The example compose file publishes no port: only containers on its network reach the server. Traffic is plain HTTP; put TLS in front if it leaves the host.
-- The server logs one line per command run (command, exit code, duration), never arguments: they can hold text typed into forms.
-- `hushtab-remote-cli` sends the token only to `HUSHTAB_URL` and follows no redirects. It writes returned files only inside the current directory: it skips a file whose path is a symlink, or whose folder path leads out of the current directory through a symlink, and then exits with code 1.
-- `hushtab-cli install-browser` runs Playwright's Chrome install script as root (through `sudo` or `su` on Linux and macOS). The script downloads Chrome from `dl.google.com` and installs it with `apt-get` (Debian, Ubuntu) or into `/Applications` (macOS). It stops if Chrome is already installed, unless `--force` is given or the `CI` variable is set: then it removes the installed Chrome first (`apt-get remove`, or deleting `/Applications/Google Chrome.app`). On Windows it downloads Google's MSI and runs `msiexec` through PowerShell.
-- Installing the package runs no scripts and downloads no browser.
+- On the bot-check catalogue, WebFetch got HTTP 403 on all 5 pages and the agent could not answer. Both Hushtab modes read all 3 fields on every page.
+- The site file does not change what the agent runs; it makes the output of `open` smaller. That saves only when the agent reads that output. On the bot-check catalogue, 3 of 5 `open` runs printed the page before running `find` (one of them too long for Claude Code, which saved it to a file the agent searched with `grep`), and the site file cut tokens by 26% and cost by 31% ($0.70 to $0.48 for 5 pages). On the open catalogue the agent ran `open >/dev/null; find ...` in every run, so `find` had already cut the page down, and the site file saved only 2%. A bot-check catalogue `open` run with `>/dev/null; find` (20.7k tokens) used fewer than any site file run.
+- On the open catalogue, Hushtab with the site file used half of WebFetch's total tokens (24.1k against 47.1k, of which 30.8k were the Haiku call). Where WebFetch is better: it still cost less per page ($0.080 against $0.115), because the main model reads only Haiku's short answer.
 
-## Agent skill
-
-`skills/hushtab-cli/SKILL.md` teaches an agent the allowed commands and the Markdown page format. The same skill covers `hushtab-cli` and `hushtab-remote-cli`.
+The site files were written before the run, and their writing cost is not counted. All modes share one browser profile, and `open-site` ran after `open`, so it may have reused the bot-check catalogue's Cloudflare cookie. With 1 run per page these numbers are rough, and plan usage is read in whole percent.
 
 ## Development
 
 ```bash
-npm test                                  # unit tests
-HUSHTAB_E2E=1 node --test test/e2e        # every allowed command against real Chrome
-HUSHTAB_E2E=1 HUSHTAB_E2E_URL=http://localhost:8931 HUSHTAB_TOKEN=... node --test test/e2e/remote.test.js   # against a running server
+npm test                                         # unit tests
+HUSHTAB_E2E=1 node --test test/e2e               # against real Chrome (needs a display)
+HUSHTAB_E2E=1 HUSHTAB_URL=http://127.0.0.1:8931 HUSHTAB_TOKEN=... HUSHTAB_E2E_HOST=host.docker.internal \
+  node --test --test-name-pattern 'hushtab CLI' test/e2e/browser.test.js   # against a server in a container
 ```

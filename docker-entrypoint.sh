@@ -11,4 +11,7 @@ until [ -S "/tmp/.X11-unix/X${DISPLAY#:}" ]; do
   [ "$i" -le 50 ] || { echo "Xvfb did not start on $DISPLAY" >&2; exit 1; }
   sleep 0.1
 done
-exec hushtab-server
+# Chrome leaves its profile lock behind, naming this container's hostname; a recreated container has another
+# hostname, and Chrome then refuses the profile as in use on another computer. One server per profile volume.
+rm -f "$HOME/.cache/hushtab/profile/Singleton"*
+exec hushtab serve

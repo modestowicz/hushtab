@@ -4,6 +4,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { parseRun, modeStats, report } = require('../bench/web-search');
 
@@ -85,4 +86,89 @@ test('report shows plugin counts and query labels', () => {
   assert.match(md, /^- Plugins: 2 third-party, 4 built-in$/m);
   assert.match(md, /^- Queries \(1 repeat each\): `q1 \(npm package\)`$/m);
   assert.match(md, /\| search \| q1 \(npm package\) \|/);
+});
+
+const claude = require('../bench/claude');
+const fetchBench = require('../bench/web-fetch');
+const t1 = fetchBench.TASKS[0];
+
+test('web-fetch scorer needs JSON that matches every regex of the task', () => {
+  assert.deepStrictEqual(fetchBench.scorer('{"answer": "John Gruber, 2004"}', t1), { correct: true });
+  assert.deepStrictEqual(fetchBench.scorer('{"answer": "John Gruber, 2006"}', t1), { correct: false });
+  assert.deepStrictEqual(fetchBench.scorer('John Gruber created it in 2004.', t1), { correct: false, failed: 'answer not JSON' });
+  assert.deepStrictEqual(fetchBench.scorer('Here:\n```json\n{"answer": "Gruber (with Swartz) in 2004"}\n```', t1), { correct: true });
+});
+
+test('web-fetch report shows the title, task labels and correct answers', () => {
+  const run = { ...claude.scored(claude.parseRun(lines), fetchBench.scorer, t1), task: t1.label, wallMs: 1 };
+  const md = fetchBench.report({ date: 'd', model: 'opus', version: null, plugins: null, mcpServers: [], tasks: [t1.label], repeats: 1,
+    modes: { open: { permissionMode: 'dontAsk', stats: fetchBench.modeStats([run], null, null), runs: [run] } } });
+  assert.match(md, /^# Web fetch benchmark$/m);
+  assert.match(md, /^- Tasks \(1 repeat each\): `t1 \(article\)`$/m);
+  assert.match(md, /^\| Correct answers \(of runs\) \| 0 \|$/m);
+  assert.match(md, /\| open \| t1 \(article\) \|.*\| no \|/);
+  assert.ok(!md.includes(t1.url));
+});
+
+test('a failed session scores nothing, even when its error text holds an answer', () => {
+  const errored = lines.map(l => l && JSON.parse(l).type === 'result' ? JSON.stringify({ ...JSON.parse(l), is_error: true, subtype: 'error_max_turns', result: '{"answer": "Gruber 2004"}' }) : l);
+  const r = claude.scored(claude.parseRun(errored), fetchBench.scorer, t1);
+  assert.strictEqual(r.correct, false);
+  assert.strictEqual(r.failed, 'error: error_max_turns');
+});
+
+const catalogue = require('../bench/catalogue');
+const { parseSite, matchUrl } = require('../lib/sites');
+const [ncsu1, ncsu2] = catalogue.TASKS;
+
+test('catalogue scorer counts the fields that match the page values', () => {
+  assert.deepStrictEqual(catalogue.scorer('{"hardiness": "5a-9b", "light": "Full sun to partial shade", "height": "1 ft. 0 in. - 2 ft. 0 in."}', ncsu1), { fields: 3 });
+  assert.deepStrictEqual(catalogue.scorer('{"hardiness": "5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b", "light": "Partial shade", "height": "1-3 ft"}', ncsu1), { fields: 1 });
+  assert.deepStrictEqual(catalogue.scorer('{"hardiness": "4-8", "light": "full sun", "height": "4 in - 2.5 ft"}', ncsu2), { fields: 1 });
+  assert.deepStrictEqual(catalogue.scorer('{"hardiness": "6-10", "light": "sun", "height": "3 ft"}', ncsu1), { fields: 0 });
+  assert.deepStrictEqual(catalogue.scorer('Zones 5 to 9, full sun, 1-2 ft.', ncsu1), { fields: 0, failed: 'answer not JSON' });
+  assert.deepStrictEqual(catalogue.scorer('{"hardiness": "5-9", "light": "Full sun", "height": null}', ncsu1), { fields: 2 });
+  assert.deepStrictEqual(catalogue.scorer('{"hardiness": "5-8 (AHS heat zone 9)", "light": "x", "height": "12-24 in"}', ncsu1), { fields: 1 });
+  assert.deepStrictEqual(catalogue.scorer('{"hardiness": "Zones 5a through 9b", "light": "x", "height": "30-60 cm"}', ncsu1), { fields: 2 });
+  assert.deepStrictEqual(catalogue.scorer('{"hardiness": "x", "light": "x", "height": "1 m tall, spreads 2 ft"}', ncsu1), { fields: 0 });
+  assert.deepStrictEqual(catalogue.scorer('Here:\n```json\n{"hardiness": "5 - 9", "light": "Full Sun", "height": "1\' - 2\' (30cm - 60cm)"}\n```', ncsu1), { fields: 3 });
+});
+
+test('catalogue site files install only into a folder without them, and are removed afterwards', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bench-sites-'));
+  try {
+    catalogue.checkNoSites(dir);
+    catalogue.installSites(dir);
+    assert.deepStrictEqual(fs.readdirSync(dir).sort(), [...catalogue.siteFiles].sort());
+    assert.throws(() => catalogue.checkNoSites(dir), /site files for the bench pages/);
+    catalogue.removeSites();
+    assert.deepStrictEqual(fs.readdirSync(dir), []);
+
+    const own = path.join(dir, catalogue.siteFiles[0]);
+    fs.writeFileSync(own, 'mine');
+    assert.throws(() => catalogue.installSites(dir), /not overwriting/);
+    catalogue.removeSites();
+    assert.deepStrictEqual(fs.readdirSync(dir), [catalogue.siteFiles[0]]);
+    assert.strictEqual(fs.readFileSync(own, 'utf8'), 'mine');
+    fs.rmSync(own);
+
+    fs.writeFileSync(path.join(dir, 'plants.md'), '---\nmatch: https://www.gardenia.net/*\n---\n# Plants\n\n## Keep\n- [table]\n');
+    assert.throws(() => catalogue.checkNoSites(dir), /plants\.md/);
+    assert.throws(() => catalogue.installSites(dir), /plants\.md/);
+    assert.deepStrictEqual(fs.readdirSync(dir), ['plants.md']);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('catalogue site files parse and match their catalogue pages', () => {
+  assert.strictEqual(catalogue.siteFiles.length, 2);
+  for (const f of catalogue.siteFiles) {
+    const file = path.join(catalogue.sitesDir, f);
+    const site = parseSite(fs.readFileSync(file, 'utf8'), file);
+    const host = f.includes('ncsu') ? 'plants.ces.ncsu.edu' : 'www.gardenia.net';
+    const pages = catalogue.TASKS.filter(t => new URL(t.url).host === host);
+    assert.strictEqual(pages.length, 5);
+    for (const t of pages) assert.ok(matchUrl(/** @type {string} */ (site.match), t.url), t.url);
+  }
 });

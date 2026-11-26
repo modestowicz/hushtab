@@ -1,0 +1,253 @@
+[
+ {
+  "role": "generic",
+  "ref": "f4e2",
+  "children": [
+   {
+    "role": "paragraph",
+    "ref": "f4e3",
+    "children": [
+     {
+      "role": "generic",
+      "ref": "f4e4",
+      "children": [
+       "Customer name:",
+       {
+        "role": "textbox",
+        "name": "Customer name:",
+        "ref": "f4e5",
+        "text": "Ada"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "role": "paragraph",
+    "ref": "f4e6",
+    "children": [
+     {
+      "role": "generic",
+      "ref": "f4e7",
+      "children": [
+       "Telephone:",
+       {
+        "role": "textbox",
+        "name": "Telephone:",
+        "active": true,
+        "ref": "f4e8"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "role": "paragraph",
+    "ref": "f4e9",
+    "children": [
+     {
+      "role": "generic",
+      "ref": "f4e10",
+      "children": [
+       "E-mail address:",
+       {
+        "role": "textbox",
+        "name": "E-mail address:",
+        "ref": "f4e11"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "role": "group",
+    "name": "Pizza Size",
+    "ref": "f4e12",
+    "children": [
+     {
+      "role": "paragraph",
+      "ref": "f4e14",
+      "children": [
+       {
+        "role": "generic",
+        "ref": "f4e15",
+        "children": [
+         {
+          "role": "radio",
+          "name": "Small",
+          "ref": "f4e16"
+         },
+         "Small"
+        ]
+       }
+      ]
+     },
+     {
+      "role": "paragraph",
+      "ref": "f4e17",
+      "children": [
+       {
+        "role": "generic",
+        "ref": "f4e18",
+        "children": [
+         {
+          "role": "radio",
+          "name": "Medium",
+          "ref": "f4e19"
+         },
+         "Medium"
+        ]
+       }
+      ]
+     },
+     {
+      "role": "paragraph",
+      "ref": "f4e20",
+      "children": [
+       {
+        "role": "generic",
+        "ref": "f4e21",
+        "children": [
+         {
+          "role": "radio",
+          "name": "Large",
+          "checked": true,
+          "ref": "f4e22"
+         },
+         "Large"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "role": "group",
+    "name": "Pizza Toppings",
+    "ref": "f4e23",
+    "children": [
+     {
+      "role": "paragraph",
+      "ref": "f4e25",
+      "children": [
+       {
+        "role": "generic",
+        "ref": "f4e26",
+        "children": [
+         {
+          "role": "checkbox",
+          "name": "Bacon",
+          "ref": "f4e27"
+         },
+         "Bacon"
+        ]
+       }
+      ]
+     },
+     {
+      "role": "paragraph",
+      "ref": "f4e28",
+      "children": [
+       {
+        "role": "generic",
+        "ref": "f4e29",
+        "children": [
+         {
+          "role": "checkbox",
+          "name": "Extra Cheese",
+          "ref": "f4e30"
+         },
+         "Extra Cheese"
+        ]
+       }
+      ]
+     },
+     {
+      "role": "paragraph",
+      "ref": "f4e31",
+      "children": [
+       {
+        "role": "generic",
+        "ref": "f4e32",
+        "children": [
+         {
+          "role": "checkbox",
+          "name": "Onion",
+          "checked": true,
+          "ref": "f4e33"
+         },
+         "Onion"
+        ]
+       }
+      ]
+     },
+     {
+      "role": "paragraph",
+      "ref": "f4e34",
+      "children": [
+       {
+        "role": "generic",
+        "ref": "f4e35",
+        "children": [
+         {
+          "role": "checkbox",
+          "name": "Mushroom",
+          "ref": "f4e36"
+         },
+         "Mushroom"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "role": "paragraph",
+    "ref": "f4e37",
+    "children": [
+     {
+      "role": "generic",
+      "ref": "f4e38",
+      "children": [
+       "Preferred delivery time:",
+       {
+        "role": "textbox",
+        "name": "Preferred delivery time:",
+        "ref": "f4e39"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "role": "paragraph",
+    "ref": "f4e40",
+    "children": [
+     {
+      "role": "generic",
+      "ref": "f4e41",
+      "children": [
+       "Delivery instructions:",
+       {
+        "role": "textbox",
+        "name": "Delivery instructions:",
+        "ref": "f4e42"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "role": "paragraph",
+    "ref": "f4e43",
+    "children": [
+     {
+      "role": "button",
+      "name": "Submit order",
+      "ref": "f4e44"
+     }
+    ]
+   }
+  ]
+ }
+]

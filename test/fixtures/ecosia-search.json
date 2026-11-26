@@ -1,0 +1,1794 @@
+[
+ {
+  "role": "generic",
+  "ref": "f3e3",
+  "children": [
+   {
+    "role": "link",
+    "name": "Skip to main content",
+    "cursor": "pointer",
+    "ref": "f3e4",
+    "url": "#main"
+   },
+   {
+    "role": "banner",
+    "name": "Main header",
+    "ref": "f3e8",
+    "children": [
+     {
+      "role": "generic",
+      "ref": "f3e9",
+      "children": [
+       {
+        "role": "link",
+        "name": "Ecosia Homepage",
+        "cursor": "pointer",
+        "ref": "f3e11",
+        "url": "/"
+       },
+       {
+        "role": "search",
+        "ref": "f3e14",
+        "children": [
+         {
+          "role": "generic",
+          "ref": "f3e16",
+          "children": [
+           {
+            "role": "generic",
+            "ref": "f3e17",
+            "children": [
+             {
+              "role": "combobox",
+              "name": "Search the web",
+              "ref": "f3e18",
+              "text": "best hiking trails near Kraków"
+             },
+             {
+              "role": "button",
+              "name": "Clear",
+              "cursor": "pointer",
+              "ref": "f3e19"
+             }
+            ]
+           },
+           {
+            "role": "button",
+            "name": "Search",
+            "cursor": "pointer",
+            "ref": "f3e23"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "role": "navigation",
+        "ref": "f3e28",
+        "children": [
+         {
+          "role": "heading",
+          "name": "Navigation menu",
+          "level": 2,
+          "ref": "f3e29"
+         },
+         {
+          "role": "button",
+          "name": "Show navigation menu",
+          "cursor": "pointer",
+          "ref": "f3e31",
+          "children": [
+           {
+            "role": "generic",
+            "ref": "f3e37",
+            "children": [
+             {
+              "role": "generic",
+              "ref": "f3e39",
+              "text": "0"
+             },
+             {
+              "role": "generic",
+              "ref": "f3e40",
+              "text": "1"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "role": "navigation",
+      "name": "Search menu",
+      "ref": "f3e46",
+      "children": [
+       {
+        "role": "generic",
+        "ref": "f3e47",
+        "children": [
+         {
+          "role": "menubar",
+          "ref": "f3e48",
+          "children": [
+           {
+            "role": "menuitem",
+            "name": "Web",
+            "cursor": "pointer",
+            "ref": "f3e49"
+           },
+           {
+            "role": "menuitem",
+            "name": "AI Chat",
+            "cursor": "pointer",
+            "ref": "f3e54"
+           },
+           {
+            "role": "menuitem",
+            "name": "Images",
+            "cursor": "pointer",
+            "ref": "f3e59"
+           },
+           {
+            "role": "menuitem",
+            "name": "Videos",
+            "cursor": "pointer",
+            "ref": "f3e65"
+           },
+           {
+            "role": "menuitem",
+            "name": "News",
+            "cursor": "pointer",
+            "ref": "f3e70"
+           }
+          ]
+         },
+         {
+          "role": "button",
+          "name": "More",
+          "cursor": "pointer",
+          "ref": "f3e80"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "role": "menubar",
+    "name": "Filters",
+    "ref": "f3e86",
+    "children": [
+     {
+      "role": "menuitem",
+      "name": "Search region",
+      "cursor": "pointer",
+      "ref": "f3e88",
+      "children": [
+       {
+        "role": "generic",
+        "ref": "f3e89",
+        "text": "Search region: Poland"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "role": "main",
+    "ref": "f3e94",
+    "children": [
+     {
+      "role": "generic",
+      "ref": "f3e95",
+      "children": [
+       {
+        "role": "heading",
+        "name": "Search",
+        "level": 1,
+        "ref": "f3e96"
+       },
+       {
+        "role": "generic",
+        "ref": "f3e97",
+        "children": [
+         {
+          "role": "generic",
+          "ref": "f3e98",
+          "children": [
+           {
+            "role": "generic",
+            "ref": "f3e99",
+            "children": [
+             {
+              "role": "iframe",
+              "ref": "f3e102",
+              "children": [
+               {
+                "role": "generic",
+                "ref": "f9e1",
+                "children": [
+                 {
+                  "role": "region",
+                  "name": "Ads by Google",
+                  "ref": "f9e2",
+                  "children": [
+                   {
+                    "role": "generic",
+                    "ref": "f9e7",
+                    "children": [
+                     {
+                      "role": "generic",
+                      "ref": "f9e8",
+                      "text": "Sponsored"
+                     },
+                     {
+                      "role": "generic",
+                      "ref": "f9e13",
+                      "children": [
+                       {
+                        "role": "link",
+                        "cursor": "pointer",
+                        "ref": "f9e14",
+                        "url": "https://syndicatedsearch.goog/aclk?sa=L&pf=1&ai=redacted&ase=2&gclid=redacted&category=acrcp_v1_32&sig=redacted&adurl=https://www.tripadvisor.com/Attraction_Products-g274772-t11902-zfg12022-Krakow_Lesser_Poland_Province_Southern_Poland.html%3Fm%3D11607%26supac%3D2060740055%26supbk%3D0%26supkl%3Dkl%26supcm%3D10567617825%26supag%3D104408356237%26supti%3Ddsa-925095450900%26supai%3D535855873111%26supdv%3Dc%26supnt%3Ds%26suplp%3D1011615%26supli%3D1011367%26gad_source%3D5%26gad_campaignid%3D10567617825%26gclid%3Dredacted&q=&nb=1&rurl=https%3A%2F%2Fwww.ecosia.org%2Fsearch%3Fq%3Dbest%2Bhiking%2Btrails%2Bnear%2BKrak%25C3%25B3w%26__cf_chl_tk%3Dredacted"
+                       },
+                       {
+                        "role": "generic",
+                        "ref": "f9e17",
+                        "children": [
+                         {
+                          "role": "link",
+                          "name": "Tripadvisor",
+                          "cursor": "pointer",
+                          "ref": "f9e18",
+                          "url": "https://syndicatedsearch.goog/aclk?sa=L&pf=1&ai=redacted&ase=2&gclid=redacted&category=acrcp_v1_32&sig=redacted&adurl=https://www.tripadvisor.com/Attraction_Products-g274772-t11902-zfg12022-Krakow_Lesser_Poland_Province_Southern_Poland.html%3Fm%3D11607%26supac%3D2060740055%26supbk%3D0%26supkl%3Dkl%26supcm%3D10567617825%26supag%3D104408356237%26supti%3Ddsa-925095450900%26supai%3D535855873111%26supdv%3Dc%26supnt%3Ds%26suplp%3D1011615%26supli%3D1011367%26gad_source%3D5%26gad_campaignid%3D10567617825%26gclid%3Dredacted&q=&nb=1&rurl=https%3A%2F%2Fwww.ecosia.org%2Fsearch%3Fq%3Dbest%2Bhiking%2Btrails%2Bnear%2BKrak%25C3%25B3w%26__cf_chl_tk%3Dredacted"
+                         },
+                         {
+                          "role": "generic",
+                          "ref": "f9e19",
+                          "children": [
+                           {
+                            "role": "link",
+                            "name": "https://www.tripadvisor.com/",
+                            "cursor": "pointer",
+                            "ref": "f9e20",
+                            "url": "https://syndicatedsearch.goog/aclk?sa=L&pf=1&ai=redacted&ase=2&gclid=redacted&category=acrcp_v1_32&sig=redacted&adurl=https://www.tripadvisor.com/Attraction_Products-g274772-t11902-zfg12022-Krakow_Lesser_Poland_Province_Southern_Poland.html%3Fm%3D11607%26supac%3D2060740055%26supbk%3D0%26supkl%3Dkl%26supcm%3D10567617825%26supag%3D104408356237%26supti%3Ddsa-925095450900%26supai%3D535855873111%26supdv%3Dc%26supnt%3Ds%26suplp%3D1011615%26supli%3D1011367%26gad_source%3D5%26gad_campaignid%3D10567617825%26gclid%3Dredacted&q=&nb=1&rurl=https%3A%2F%2Fwww.ecosia.org%2Fsearch%3Fq%3Dbest%2Bhiking%2Btrails%2Bnear%2BKrak%25C3%25B3w%26__cf_chl_tk%3Dredacted"
+                           },
+                           {
+                            "role": "link",
+                            "cursor": "pointer",
+                            "ref": "f9e23",
+                            "url": "https://adssettings.google.com/whythisad?source=afs_3p&reasons=AWJ47B1L6IoTVdJ4VeW7U4I-b5g7L0_5MXFOOLupmR4vMwIZ69p0fbOZzL5K_omy_DsAorLoPDuMXXE0WDt_x3ErB-ri-E5U0hmDa_Xa-mpyheaz-07f652Fuc2WPLdwZQyXBL_Eyv2EXh7p3ZtaqJRj8Vn1Tpkhw1wWMhrjxzI3C1LlVIhkyKjcP3OFNJH1KRRgbkgGxeMFChy2NWhC8izyaEsP9Z_L2YBYEoNhkI-GWevYoEvFFFZPxUR0ihB9OpFvg8qfJ0tkuOXXkFCmtH99pSIU&hl=en&opi=122715837"
+                           }
+                          ]
+                         }
+                        ]
+                       }
+                      ]
+                     },
+                     {
+                      "role": "link",
+                      "name": "Hiking Tours in Krakow - Tripadvisor",
+                      "cursor": "pointer",
+                      "ref": "f9e25",
+                      "url": "https://syndicatedsearch.goog/aclk?sa=L&pf=1&ai=redacted&ase=2&gclid=redacted&category=acrcp_v1_32&sig=redacted&adurl=https://www.tripadvisor.com/Attraction_Products-g274772-t11902-zfg12022-Krakow_Lesser_Poland_Province_Southern_Poland.html%3Fm%3D11607%26supac%3D2060740055%26supbk%3D0%26supkl%3Dkl%26supcm%3D10567617825%26supag%3D104408356237%26supti%3Ddsa-925095450900%26supai%3D535855873111%26supdv%3Dc%26supnt%3Ds%26suplp%3D1011615%26supli%3D1011367%26gad_source%3D5%26gad_campaignid%3D10567617825%26gclid%3Dredacted&q=&nb=0&rurl=https%3A%2F%2Fwww.ecosia.org%2Fsearch%3Fq%3Dbest%2Bhiking%2Btrails%2Bnear%2BKrak%25C3%25B3w%26__cf_chl_tk%3Dredacted"
+                     },
+                     {
+                      "role": "generic",
+                      "ref": "f9e28",
+                      "children": [
+                       {
+                        "role": "generic",
+                        "ref": "f9e29",
+                        "text": "Tours, Tickets, Trips & More. Book Now - Selling Fast. Free Cancellation Policy. Compare Prices & Save Money with Tripadvisor® (World's Largest Travel Website). Easy price comparison."
+                       },
+                       {
+                        "role": "generic",
+                        "ref": "f9e36",
+                        "children": [
+                         {
+                          "role": "generic",
+                          "ref": "f9e37",
+                          "text": "Deal:"
+                         },
+                         {
+                          "role": "link",
+                          "name": "Up to 30% off - Check hotel deals",
+                          "cursor": "pointer",
+                          "ref": "f9e40",
+                          "url": "https://syndicatedsearch.goog/aclk?sa=L&pf=1&ai=redacted&ase=2&gclid=redacted&category=acrcp_v1_32&sig=redacted&adurl=https://www.tripadvisor.com/%3Fm%3D%7Bmcid%7D%26supfl%3Dpex%26supsc%3Ds%26supag%3D104408356237%26supai%3D535855873111%26supap%3D%26supdv%3Dc%26supnt%3Ds%26supti%3Ddsa-925095450900%26suplp%3D1011615%26supli%3D1011367%26supfi%3D%26m%3D11607%26supac%3D2060740055%26supbk%3D0%26supkl%3Dkl%26supcm%3D10567617825%26supag%3D104408356237%26supti%3Ddsa-925095450900%26supai%3D535855873111%26supdv%3Dc%26supnt%3Ds%26suplp%3D1011615%26supli%3D1011367%26gad_source%3D5%26gad_campaignid%3D10567617825%26gclid%3Dredacted&nb=13&rurl=https%3A%2F%2Fwww.ecosia.org%2Fsearch%3Fq%3Dbest%2Bhiking%2Btrails%2Bnear%2BKrak%25C3%25B3w%26__cf_chl_tk%3Dredacted"
+                         }
+                        ]
+                       },
+                       {
+                        "role": "generic",
+                        "ref": "f9e42",
+                        "children": [
+                         {
+                          "role": "link",
+                          "name": "Top 25 Things to Do",
+                          "cursor": "pointer",
+                          "ref": "f9e44",
+                          "url": "https://syndicatedsearch.goog/aclk?sa=L&pf=1&ai=redacted&ase=2&gclid=redacted&category=acrcp_v1_32&sig=redacted&adurl=https://www.tripadvisor.com/TravelersChoice-ThingsToDo%3Fsupct%3D584575%26supfl%3Dsl%26supfi%3D%26m%3D11607%26supac%3D2060740055%26supbk%3D0%26supkl%3Dkl%26supcm%3D10567617825%26supag%3D104408356237%26supti%3Ddsa-925095450900%26supai%3D535855873111%26supdv%3Dc%26supnt%3Ds%26suplp%3D1011615%26supli%3D1011367%26gad_source%3D5%26gad_campaignid%3D10567617825%26gclid%3Dredacted&nb=6&rurl=https%3A%2F%2Fwww.ecosia.org%2Fsearch%3Fq%3Dbest%2Bhiking%2Btrails%2Bnear%2BKrak%25C3%25B3w%26__cf_chl_tk%3Dredacted"
+                         },
+                         {
+                          "role": "generic",
+                          "ref": "f9e45",
+                          "children": [
+                           {
+                            "role": "generic",
+                            "ref": "f9e46",
+                            "text": "·"
+                           },
+                           {
+                            "role": "link",
+                            "name": "Discover Things To Do",
+                            "cursor": "pointer",
+                            "ref": "f9e47",
+                            "url": "https://syndicatedsearch.goog/aclk?sa=L&pf=1&ai=redacted&ase=2&gclid=redacted&category=acrcp_v1_32&sig=redacted&adurl=https://tripadvisor.com/Attractions%3F%26supfl%3Dsl%26supct%3D2001804%26supfi%3D%26m%3D11607%26supac%3D2060740055%26supbk%3D0%26supkl%3Dkl%26supcm%3D10567617825%26supag%3D104408356237%26supti%3Ddsa-925095450900%26supai%3D535855873111%26supdv%3Dc%26supnt%3Ds%26suplp%3D1011615%26supli%3D1011367%26gad_source%3D5%26gad_campaignid%3D10567617825%26gclid%3Dredacted&nb=6&rurl=https%3A%2F%2Fwww.ecosia.org%2Fsearch%3Fq%3Dbest%2Bhiking%2Btrails%2Bnear%2BKrak%25C3%25B3w%26__cf_chl_tk%3Dredacted"
+                           }
+                          ]
+                         },
+                         {
+                          "role": "generic",
+                          "ref": "f9e48",
+                          "children": [
+                           {
+                            "role": "generic",
+                            "ref": "f9e49",
+                            "text": "·"
+                           },
+                           {
+                            "role": "link",
+                            "name": "Award-Winning B&Bs & Inns",
+                            "cursor": "pointer",
+                            "ref": "f9e50",
+                            "url": "https://syndicatedsearch.goog/aclk?sa=L&pf=1&ai=redacted&ase=2&gclid=redacted&category=acrcp_v1_32&sig=redacted&adurl=https://www.tripadvisor.com/TravelersChoice-Hotels-cInnsBB%3Fsupct%3D585801%26supfl%3Dsl%26supfi%3D%26m%3D11607%26supac%3D2060740055%26supbk%3D0%26supkl%3Dkl%26supcm%3D10567617825%26supag%3D104408356237%26supti%3Ddsa-925095450900%26supai%3D535855873111%26supdv%3Dc%26supnt%3Ds%26suplp%3D1011615%26supli%3D1011367%26gad_source%3D5%26gad_campaignid%3D10567617825%26gclid%3Dredacted&nb=6&rurl=https%3A%2F%2Fwww.ecosia.org%2Fsearch%3Fq%3Dbest%2Bhiking%2Btrails%2Bnear%2BKrak%25C3%25B3w%26__cf_chl_tk%3Dredacted"
+                           }
+                          ]
+                         }
+                        ]
+                       }
+                      ]
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "role": "iframe"
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "role": "generic",
+              "ref": "f3e105",
+              "children": [
+               {
+                "role": "generic",
+                "ref": "f3e109",
+                "children": [
+                 {
+                  "role": "heading",
+                  "name": "Places of interest",
+                  "level": 2,
+                  "ref": "f3e110"
+                 },
+                 {
+                  "role": "generic",
+                  "ref": "f3e111",
+                  "children": [
+                   {
+                    "role": "generic",
+                    "ref": "f3e112",
+                    "children": [
+                     {
+                      "role": "link",
+                      "name": "Open map on Google Maps",
+                      "url": "https://www.google.com/maps/search/best%20hiking%20trails%20near%20Krak%C3%B3w/@50.033170199999994,19.975788899999998,14z",
+                      "children": [
+                       {
+                        "role": "img",
+                        "name": "Open map on Google Maps",
+                        "cursor": "pointer",
+                        "ref": "f3e114"
+                       }
+                      ]
+                     }
+                    ]
+                   },
+                   {
+                    "role": "generic",
+                    "ref": "f3e130",
+                    "children": [
+                     {
+                      "role": "heading",
+                      "level": 2,
+                      "ariaHidden": true,
+                      "ref": "f3e131",
+                      "text": "Places of interest"
+                     },
+                     {
+                      "role": "link",
+                      "name": "Wawel Royal Castle-State Art Collection Rating: 4.7 out of 5 (169,436 reviews) 09:00–17:00 (Tuesday) Tourist attraction · Castle · Museum",
+                      "cursor": "pointer",
+                      "ref": "f3e132",
+                      "url": "https://www.google.com/maps?cid=12446225081720350104",
+                      "children": [
+                       {
+                        "role": "generic",
+                        "ref": "f3e136",
+                        "children": [
+                         {
+                          "role": "generic",
+                          "ref": "f3e137",
+                          "text": ". Wawel Royal Castle-State Art Collection"
+                         },
+                         {
+                          "role": "generic",
+                          "name": "Rating: 4.7 out of 5 (169,436 reviews)",
+                          "ref": "f3e138",
+                          "text": "169,436 reviews"
+                         },
+                         {
+                          "role": "generic",
+                          "ref": "f3e152",
+                          "text": "09:00–17:00 (Tuesday)"
+                         },
+                         {
+                          "role": "generic",
+                          "ref": "f3e153",
+                          "text": "Tourist attraction · Castle · Museum"
+                         }
+                        ]
+                       }
+                      ]
+                     },
+                     {
+                      "role": "separator",
+                      "ariaHidden": true,
+                      "ref": "f3e154"
+                     },
+                     {
+                      "role": "link",
+                      "name": "Rynek Główny Rating: 4.8 out of 5 (190,802 reviews) Plaza · Tourist attraction",
+                      "cursor": "pointer",
+                      "ref": "f3e155",
+                      "url": "https://www.google.com/maps?cid=14107513768635600179",
+                      "children": [
+                       {
+                        "role": "generic",
+                        "ref": "f3e159",
+                        "children": [
+                         {
+                          "role": "generic",
+                          "ref": "f3e160",
+                          "text": ". Rynek Główny"
+                         },
+                         {
+                          "role": "generic",
+                          "name": "Rating: 4.8 out of 5 (190,802 reviews)",
+                          "ref": "f3e161",
+                          "text": "190,802 reviews"
+                         },
+                         {
+                          "role": "generic",
+                          "ref": "f3e175",
+                          "text": "Plaza · Tourist attraction"
+                         }
+                        ]
+                       }
+                      ]
+                     },
+                     {
+                      "role": "separator",
+                      "ariaHidden": true,
+                      "ref": "f3e176"
+                     },
+                     {
+                      "role": "link",
+                      "name": "Wieliczka Salt Mine Rating: 4.6 out of 5 (41,381 reviews) 09:00–17:00 (Tuesday) Tourist attraction · Historical landmark · Mine · Museum",
+                      "cursor": "pointer",
+                      "ref": "f3e177",
+                      "url": "https://www.google.com/maps?cid=10891192289792865301",
+                      "children": [
+                       {
+                        "role": "generic",
+                        "ref": "f3e181",
+                        "children": [
+                         {
+                          "role": "generic",
+                          "ref": "f3e182",
+                          "text": ". Wieliczka Salt Mine"
+                         },
+                         {
+                          "role": "generic",
+                          "name": "Rating: 4.6 out of 5 (41,381 reviews)",
+                          "ref": "f3e183",
+                          "text": "41,381 reviews"
+                         },
+                         {
+                          "role": "generic",
+                          "ref": "f3e197",
+                          "text": "09:00–17:00 (Tuesday)"
+                         },
+                         {
+                          "role": "generic",
+                          "ref": "f3e198",
+                          "text": "Tourist attraction · Historical landmark · Mine · Museum"
+                         }
+                        ]
+                       }
+                      ]
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "role": "generic",
+                "ref": "f3e199",
+                "children": [
+                 {
+                  "role": "generic",
+                  "ref": "f3e200",
+                  "text": "Powered by Ecosia"
+                 },
+                 {
+                  "role": "generic",
+                  "ref": "f3e202",
+                  "children": [
+                   {
+                    "role": "generic",
+                    "ref": "f3e203",
+                    "text": "Is this helpful?"
+                   },
+                   {
+                    "role": "button",
+                    "name": "Yes, this is helpful",
+                    "cursor": "pointer",
+                    "ref": "f3e204"
+                   },
+                   {
+                    "role": "button",
+                    "name": "No, this is not helpful",
+                    "cursor": "pointer",
+                    "ref": "f3e208"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "role": "article",
+              "name": "Hiking in Kraków: 5 Spectacular Trails - GetYourGuide",
+              "ref": "f3e213",
+              "children": [
+               {
+                "role": "generic",
+                "ref": "f3e214",
+                "children": [
+                 {
+                  "role": "generic",
+                  "ref": "f3e215",
+                  "children": [
+                   {
+                    "role": "generic",
+                    "ref": "f3e218",
+                    "children": [
+                     {
+                      "role": "button",
+                      "cursor": "pointer",
+                      "ref": "f3e222"
+                     },
+                     {
+                      "role": "link",
+                      "name": "https://www.getyourguide.com › explorer › krakow-ttd40 › hikes-in-krakow ›",
+                      "cursor": "pointer",
+                      "ref": "f3e227",
+                      "url": "https://www.getyourguide.com/explorer/krakow-ttd40/hikes-in-krakow/"
+                     }
+                    ]
+                   },
+                   {
+                    "role": "link",
+                    "cursor": "pointer",
+                    "ref": "f3e230",
+                    "url": "https://www.getyourguide.com/explorer/krakow-ttd40/hikes-in-krakow/",
+                    "children": [
+                     {
+                      "role": "heading",
+                      "name": "Hiking in Kraków: 5 Spectacular Trails - GetYourGuide",
+                      "level": 2,
+                      "ref": "f3e231"
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "role": "paragraph",
+                  "ref": "f3e235",
+                  "text": "5 must-try hiking trails in Kraków · 1. Palenica Białczańska · 2. Ojców National Park Short Loop · 3. Siklawica Waterfall · 4. Tyniec Monastery Trail · 5. Babia Góra."
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "role": "article",
+              "name": "Best trails in Kraków - AllTrails",
+              "ref": "f3e238",
+              "children": [
+               {
+                "role": "generic",
+                "ref": "f3e239",
+                "children": [
+                 {
+                  "role": "generic",
+                  "ref": "f3e240",
+                  "children": [
+                   {
+                    "role": "generic",
+                    "ref": "f3e243",
+                    "children": [
+                     {
+                      "role": "generic",
+                      "ref": "f3e244",
+                      "children": [
+                       {
+                        "role": "generic",
+                        "ref": "f3e245",
+                        "text": "AllTrails"
+                       },
+                       {
+                        "role": "button",
+                        "cursor": "pointer",
+                        "ref": "f3e249"
+                       }
+                      ]
+                     },
+                     {
+                      "role": "link",
+                      "name": "https://www.alltrails.com › poland › lesser-poland-malopolskie › krakow",
+                      "cursor": "pointer",
+                      "ref": "f3e254",
+                      "url": "https://www.alltrails.com/poland/lesser-poland-malopolskie/krakow"
+                     }
+                    ]
+                   },
+                   {
+                    "role": "link",
+                    "cursor": "pointer",
+                    "ref": "f3e257",
+                    "url": "https://www.alltrails.com/poland/lesser-poland-malopolskie/krakow",
+                    "children": [
+                     {
+                      "role": "heading",
+                      "name": "Best trails in Kraków - AllTrails",
+                      "level": 2,
+                      "ref": "f3e258"
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "role": "paragraph",
+                  "ref": "f3e262",
+                  "text": "Top trails · #1 - Old Town and Vistulan Boulevards · #2 - Zakrzówek Reservoir Loop · #3 - Kraków Podgórze - Tyniec · #4 - Lesser Poland Way of St. Jacob Stage 9: ..."
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "role": "article",
+              "name": "Hiking near Kraków - Beskid Wyspowy Mountains",
+              "ref": "f3e265",
+              "children": [
+               {
+                "role": "generic",
+                "ref": "f3e266",
+                "children": [
+                 {
+                  "role": "generic",
+                  "ref": "f3e267",
+                  "children": [
+                   {
+                    "role": "generic",
+                    "ref": "f3e270",
+                    "children": [
+                     {
+                      "role": "button",
+                      "cursor": "pointer",
+                      "ref": "f3e274"
+                     },
+                     {
+                      "role": "link",
+                      "name": "https://overhere.eu › blog › not-so-obvious-must-see-when-youre-in-cracow ›",
+                      "cursor": "pointer",
+                      "ref": "f3e279",
+                      "url": "https://overhere.eu/blog/not-so-obvious-must-see-when-youre-in-cracow/"
+                     }
+                    ]
+                   },
+                   {
+                    "role": "link",
+                    "cursor": "pointer",
+                    "ref": "f3e282",
+                    "url": "https://overhere.eu/blog/not-so-obvious-must-see-when-youre-in-cracow/",
+                    "children": [
+                     {
+                      "role": "heading",
+                      "name": "Hiking near Kraków - Beskid Wyspowy Mountains",
+                      "level": 2,
+                      "ref": "f3e283"
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "role": "paragraph",
+                  "ref": "f3e287",
+                  "text": "Other great hikes near Kraków ... There are quite a lot of mountains near Kraków and you may be interested in the below beautiful areas: ⛰️ Gorce National Park ..."
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "role": "article",
+              "name": "Hidden gems for hiking near Kraków? - Reddit",
+              "ref": "f3e290",
+              "children": [
+               {
+                "role": "generic",
+                "ref": "f3e291",
+                "children": [
+                 {
+                  "role": "generic",
+                  "ref": "f3e292",
+                  "children": [
+                   {
+                    "role": "generic",
+                    "ref": "f3e295",
+                    "children": [
+                     {
+                      "role": "generic",
+                      "ref": "f3e296",
+                      "children": [
+                       {
+                        "role": "generic",
+                        "ref": "f3e297",
+                        "text": "Reddit"
+                       },
+                       {
+                        "role": "button",
+                        "cursor": "pointer",
+                        "ref": "f3e301"
+                       }
+                      ]
+                     },
+                     {
+                      "role": "link",
+                      "name": "https://www.reddit.com › r › hiking › comments › 1wbgq2d › hidden_gems_for_hiking_near_krak%C3%B3w ›",
+                      "cursor": "pointer",
+                      "ref": "f3e306",
+                      "url": "https://www.reddit.com/r/hiking/comments/1wbgq2d/hidden_gems_for_hiking_near_krak%C3%B3w/"
+                     }
+                    ]
+                   },
+                   {
+                    "role": "link",
+                    "cursor": "pointer",
+                    "ref": "f3e309",
+                    "url": "https://www.reddit.com/r/hiking/comments/1wbgq2d/hidden_gems_for_hiking_near_krak%C3%B3w/",
+                    "children": [
+                     {
+                      "role": "heading",
+                      "name": "Hidden gems for hiking near Kraków? - Reddit",
+                      "level": 2,
+                      "ref": "f3e310"
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "role": "paragraph",
+                  "ref": "f3e314",
+                  "text": "9 wrz 2026 ... Babia Góra and Luboń Wielki are great options. Luboń is easily reachable by train to Rabka Zdrój. Babia is harder to reach, car is best option ..."
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "role": "article",
+              "name": "THE BEST Krakow Hiking Trails (2026) - Tripadvisor",
+              "ref": "f3e317",
+              "children": [
+               {
+                "role": "generic",
+                "ref": "f3e318",
+                "children": [
+                 {
+                  "role": "generic",
+                  "ref": "f3e319",
+                  "children": [
+                   {
+                    "role": "generic",
+                    "ref": "f3e322",
+                    "children": [
+                     {
+                      "role": "generic",
+                      "ref": "f3e323",
+                      "children": [
+                       {
+                        "role": "generic",
+                        "ref": "f3e324",
+                        "text": "TripAdvisor"
+                       },
+                       {
+                        "role": "button",
+                        "cursor": "pointer",
+                        "ref": "f3e328"
+                       }
+                      ]
+                     },
+                     {
+                      "role": "link",
+                      "name": "https://www.tripadvisor.com › Attractions-g274772-Activities-c61-t87-Krakow_Lesser_Poland_Province_Southern_Poland.html",
+                      "cursor": "pointer",
+                      "ref": "f3e333",
+                      "url": "https://www.tripadvisor.com/Attractions-g274772-Activities-c61-t87-Krakow_Lesser_Poland_Province_Southern_Poland.html"
+                     }
+                    ]
+                   },
+                   {
+                    "role": "link",
+                    "cursor": "pointer",
+                    "ref": "f3e336",
+                    "url": "https://www.tripadvisor.com/Attractions-g274772-Activities-c61-t87-Krakow_Lesser_Poland_Province_Southern_Poland.html",
+                    "children": [
+                     {
+                      "role": "heading",
+                      "name": "THE BEST Krakow Hiking Trails (2026) - Tripadvisor",
+                      "level": 2,
+                      "ref": "f3e337"
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "role": "paragraph",
+                  "ref": "f3e341",
+                  "text": "Hiking Trails in Krakow · 1. Royal Way (Droga Krolewska) · 2. Bielany-Tyniec Landscape Park · 3. Saint Stanislaus Route · 4. Szyk&blask. Historic Walking Areas ..."
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "role": "article",
+              "name": "Hiking trails in Małopolska - VisitMalopolska",
+              "ref": "f3e344",
+              "children": [
+               {
+                "role": "generic",
+                "ref": "f3e345",
+                "children": [
+                 {
+                  "role": "generic",
+                  "ref": "f3e346",
+                  "children": [
+                   {
+                    "role": "generic",
+                    "ref": "f3e349",
+                    "children": [
+                     {
+                      "role": "button",
+                      "cursor": "pointer",
+                      "ref": "f3e353"
+                     },
+                     {
+                      "role": "link",
+                      "name": "https://visitmalopolska.pl › en_GB › wedrujac",
+                      "cursor": "pointer",
+                      "ref": "f3e358",
+                      "url": "https://visitmalopolska.pl/en_GB/wedrujac"
+                     }
+                    ]
+                   },
+                   {
+                    "role": "link",
+                    "cursor": "pointer",
+                    "ref": "f3e361",
+                    "url": "https://visitmalopolska.pl/en_GB/wedrujac",
+                    "children": [
+                     {
+                      "role": "heading",
+                      "name": "Hiking trails in Małopolska - VisitMalopolska",
+                      "level": 2,
+                      "ref": "f3e362"
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "role": "paragraph",
+                  "ref": "f3e366",
+                  "text": "The first mountain range south of Kraków is the picturesque Beskid Wyspowy whose peaks isolated like islands (hence the name) are an excellent destination for ..."
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "role": "article",
+              "name": "4 amazing day hikes in the Tatra Mountains in Poland",
+              "ref": "f3e369",
+              "children": [
+               {
+                "role": "generic",
+                "ref": "f3e370",
+                "children": [
+                 {
+                  "role": "generic",
+                  "ref": "f3e371",
+                  "children": [
+                   {
+                    "role": "generic",
+                    "ref": "f3e374",
+                    "children": [
+                     {
+                      "role": "button",
+                      "cursor": "pointer",
+                      "ref": "f3e378"
+                     },
+                     {
+                      "role": "link",
+                      "name": "https://www.bunchofbackpackers.com › day-hikes-tatra-mountains-poland ›",
+                      "cursor": "pointer",
+                      "ref": "f3e383",
+                      "url": "https://www.bunchofbackpackers.com/day-hikes-tatra-mountains-poland/"
+                     }
+                    ]
+                   },
+                   {
+                    "role": "link",
+                    "cursor": "pointer",
+                    "ref": "f3e386",
+                    "url": "https://www.bunchofbackpackers.com/day-hikes-tatra-mountains-poland/",
+                    "children": [
+                     {
+                      "role": "heading",
+                      "name": "4 amazing day hikes in the Tatra Mountains in Poland",
+                      "level": 2,
+                      "ref": "f3e387"
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "role": "paragraph",
+                  "ref": "f3e391",
+                  "text": "9 wrz 2024 ... From Kasprowy Wierch you take the yellow, black and blue trail, which takes you past the Zielony Staw Gąsienicow (the green pond), over a high ..."
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "role": "article",
+              "name": "The best walks and hikes around Kraków | Komoot",
+              "ref": "f3e394",
+              "children": [
+               {
+                "role": "generic",
+                "ref": "f3e395",
+                "children": [
+                 {
+                  "role": "generic",
+                  "ref": "f3e396",
+                  "children": [
+                   {
+                    "role": "generic",
+                    "ref": "f3e399",
+                    "children": [
+                     {
+                      "role": "generic",
+                      "ref": "f3e400",
+                      "children": [
+                       {
+                        "role": "generic",
+                        "ref": "f3e401",
+                        "text": "Komoot"
+                       },
+                       {
+                        "role": "button",
+                        "cursor": "pointer",
+                        "ref": "f3e405"
+                       }
+                      ]
+                     },
+                     {
+                      "role": "link",
+                      "name": "https://www.komoot.com › guide › 2633747 › hiking-around-krakow",
+                      "cursor": "pointer",
+                      "ref": "f3e410",
+                      "url": "https://www.komoot.com/guide/2633747/hiking-around-krakow"
+                     }
+                    ]
+                   },
+                   {
+                    "role": "link",
+                    "cursor": "pointer",
+                    "ref": "f3e413",
+                    "url": "https://www.komoot.com/guide/2633747/hiking-around-krakow",
+                    "children": [
+                     {
+                      "role": "heading",
+                      "name": "The best walks and hikes around Kraków | Komoot",
+                      "level": 2,
+                      "ref": "f3e414"
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "role": "paragraph",
+                  "ref": "f3e418",
+                  "text": "Browse the best walks around Kraków and see interactive maps of the top 10 hiking trails and routes."
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "role": "article",
+              "name": "Hiking - Krakow. Trekking and Backpacking trips",
+              "ref": "f3e421",
+              "children": [
+               {
+                "role": "generic",
+                "ref": "f3e422",
+                "children": [
+                 {
+                  "role": "generic",
+                  "ref": "f3e423",
+                  "children": [
+                   {
+                    "role": "generic",
+                    "ref": "f3e426",
+                    "children": [
+                     {
+                      "role": "button",
+                      "cursor": "pointer",
+                      "ref": "f3e430"
+                     },
+                     {
+                      "role": "link",
+                      "name": "https://www.explore-share.com › hiking-trips › poland › krakow ›",
+                      "cursor": "pointer",
+                      "ref": "f3e435",
+                      "url": "https://www.explore-share.com/hiking-trips/poland/krakow/"
+                     }
+                    ]
+                   },
+                   {
+                    "role": "link",
+                    "cursor": "pointer",
+                    "ref": "f3e438",
+                    "url": "https://www.explore-share.com/hiking-trips/poland/krakow/",
+                    "children": [
+                     {
+                      "role": "heading",
+                      "name": "Hiking - Krakow. Trekking and Backpacking trips",
+                      "level": 2,
+                      "ref": "f3e439"
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "role": "paragraph",
+                  "ref": "f3e443",
+                  "text": "Situated in southern Poland, not far from the mighty High Tatras mountains, Krakow is the perfect starting point for all sorts of hiking adventures."
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "role": "article",
+              "name": "The Best Hiking Trails in Kraków | Wikiloc",
+              "ref": "f3e446",
+              "children": [
+               {
+                "role": "generic",
+                "ref": "f3e447",
+                "children": [
+                 {
+                  "role": "generic",
+                  "ref": "f3e448",
+                  "children": [
+                   {
+                    "role": "generic",
+                    "ref": "f3e451",
+                    "children": [
+                     {
+                      "role": "button",
+                      "cursor": "pointer",
+                      "ref": "f3e455"
+                     },
+                     {
+                      "role": "link",
+                      "name": "https://www.wikiloc.com › trails › hiking › poland › lesser-poland-voivodeship › krakow",
+                      "cursor": "pointer",
+                      "ref": "f3e460",
+                      "url": "https://www.wikiloc.com/trails/hiking/poland/lesser-poland-voivodeship/krakow"
+                     }
+                    ]
+                   },
+                   {
+                    "role": "link",
+                    "cursor": "pointer",
+                    "ref": "f3e463",
+                    "url": "https://www.wikiloc.com/trails/hiking/poland/lesser-poland-voivodeship/krakow",
+                    "children": [
+                     {
+                      "role": "heading",
+                      "name": "The Best Hiking Trails in Kraków | Wikiloc",
+                      "level": 2,
+                      "ref": "f3e464"
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "role": "paragraph",
+                  "ref": "f3e468",
+                  "text": "Popular Hiking trails within the community · 160604 Camino de Santiago. Via Regia. Krakow - Grodzisko · 20210803 Kracov (Cracovia ciutat) Śródmieście - Kleparz."
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "role": "iframe",
+              "ref": "f3e472",
+              "children": [
+               {
+                "role": "generic",
+                "ref": "f7e1",
+                "children": [
+                 {
+                  "role": "region",
+                  "name": "Ads by Google",
+                  "ref": "f7e2",
+                  "children": [
+                   {
+                    "role": "generic",
+                    "ref": "f7e6",
+                    "children": [
+                     {
+                      "role": "generic",
+                      "ref": "f7e7",
+                      "text": "Sponsored"
+                     },
+                     {
+                      "role": "generic",
+                      "ref": "f7e12",
+                      "children": [
+                       {
+                        "role": "link",
+                        "cursor": "pointer",
+                        "ref": "f7e13",
+                        "url": "https://syndicatedsearch.goog/aclk?sa=L&pf=1&ai=redacted&ase=2&gclid=redacted&category=acrcp_v1_32&sig=redacted&adurl=https://www.tripadvisor.com/Attraction_Products-g274772-t11902-zfg12022-Krakow_Lesser_Poland_Province_Southern_Poland.html%3Fm%3D11607%26supac%3D2060740055%26supbk%3D0%26supkl%3Dkl%26supcm%3D10567617825%26supag%3D104408356237%26supti%3Ddsa-925095450900%26supai%3D535855873111%26supdv%3Dc%26supnt%3Ds%26suplp%3D1011615%26supli%3D1011367%26gad_source%3D5%26gad_campaignid%3D10567617825%26gclid%3Dredacted&q=&nb=1&rurl=https%3A%2F%2Fwww.ecosia.org%2Fsearch%3Fq%3Dbest%2Bhiking%2Btrails%2Bnear%2BKrak%25C3%25B3w%26__cf_chl_tk%3Dredacted"
+                       },
+                       {
+                        "role": "generic",
+                        "ref": "f7e15",
+                        "children": [
+                         {
+                          "role": "link",
+                          "name": "Tripadvisor",
+                          "cursor": "pointer",
+                          "ref": "f7e16",
+                          "url": "https://syndicatedsearch.goog/aclk?sa=L&pf=1&ai=redacted&ase=2&gclid=redacted&category=acrcp_v1_32&sig=redacted&adurl=https://www.tripadvisor.com/Attraction_Products-g274772-t11902-zfg12022-Krakow_Lesser_Poland_Province_Southern_Poland.html%3Fm%3D11607%26supac%3D2060740055%26supbk%3D0%26supkl%3Dkl%26supcm%3D10567617825%26supag%3D104408356237%26supti%3Ddsa-925095450900%26supai%3D535855873111%26supdv%3Dc%26supnt%3Ds%26suplp%3D1011615%26supli%3D1011367%26gad_source%3D5%26gad_campaignid%3D10567617825%26gclid%3Dredacted&q=&nb=1&rurl=https%3A%2F%2Fwww.ecosia.org%2Fsearch%3Fq%3Dbest%2Bhiking%2Btrails%2Bnear%2BKrak%25C3%25B3w%26__cf_chl_tk%3Dredacted"
+                         },
+                         {
+                          "role": "generic",
+                          "ref": "f7e17",
+                          "children": [
+                           {
+                            "role": "link",
+                            "name": "https://www.tripadvisor.com/",
+                            "cursor": "pointer",
+                            "ref": "f7e18",
+                            "url": "https://syndicatedsearch.goog/aclk?sa=L&pf=1&ai=redacted&ase=2&gclid=redacted&category=acrcp_v1_32&sig=redacted&adurl=https://www.tripadvisor.com/Attraction_Products-g274772-t11902-zfg12022-Krakow_Lesser_Poland_Province_Southern_Poland.html%3Fm%3D11607%26supac%3D2060740055%26supbk%3D0%26supkl%3Dkl%26supcm%3D10567617825%26supag%3D104408356237%26supti%3Ddsa-925095450900%26supai%3D535855873111%26supdv%3Dc%26supnt%3Ds%26suplp%3D1011615%26supli%3D1011367%26gad_source%3D5%26gad_campaignid%3D10567617825%26gclid%3Dredacted&q=&nb=1&rurl=https%3A%2F%2Fwww.ecosia.org%2Fsearch%3Fq%3Dbest%2Bhiking%2Btrails%2Bnear%2BKrak%25C3%25B3w%26__cf_chl_tk%3Dredacted"
+                           },
+                           {
+                            "role": "link",
+                            "cursor": "pointer",
+                            "ref": "f7e21",
+                            "url": "https://adssettings.google.com/whythisad?source=afs_3p&reasons=AWJ47B1L6IoTVdJ4VeW7U4I-b5g7L0_5MXFOOLupmR4vMwIZ69p0fbOZzL5K_omy_DsAorLoPDuMXXE0WDt_x3ErB-ri-E5U0hmDa_Xa-mpyheaz-07f652Fuc2WPLdwZQyXBL_Eyv2EXh7p3ZtaqJRj8Vn1Tpkhw1wWMhrjxzI3C1LlVIhkyKjcP3OFNJH1KRRgbkgGxeMFChy2NWhC8izyaEsP9Z_L2YBYEoNhkI-GWevYoEvFFFZPxUR0ihB9OpFvg8qfJ0tkuOXXkFCmtH99pSIU&hl=en&opi=122715837"
+                           }
+                          ]
+                         }
+                        ]
+                       }
+                      ]
+                     },
+                     {
+                      "role": "link",
+                      "name": "Hiking Tours in Krakow - Tripadvisor",
+                      "cursor": "pointer",
+                      "ref": "f7e23",
+                      "url": "https://syndicatedsearch.goog/aclk?sa=L&pf=1&ai=redacted&ase=2&gclid=redacted&category=acrcp_v1_32&sig=redacted&adurl=https://www.tripadvisor.com/Attraction_Products-g274772-t11902-zfg12022-Krakow_Lesser_Poland_Province_Southern_Poland.html%3Fm%3D11607%26supac%3D2060740055%26supbk%3D0%26supkl%3Dkl%26supcm%3D10567617825%26supag%3D104408356237%26supti%3Ddsa-925095450900%26supai%3D535855873111%26supdv%3Dc%26supnt%3Ds%26suplp%3D1011615%26supli%3D1011367%26gad_source%3D5%26gad_campaignid%3D10567617825%26gclid%3Dredacted&q=&nb=0&rurl=https%3A%2F%2Fwww.ecosia.org%2Fsearch%3Fq%3Dbest%2Bhiking%2Btrails%2Bnear%2BKrak%25C3%25B3w%26__cf_chl_tk%3Dredacted"
+                     },
+                     {
+                      "role": "generic",
+                      "ref": "f7e26",
+                      "children": [
+                       {
+                        "role": "generic",
+                        "ref": "f7e27",
+                        "text": "Tours, Tickets, Trips & More. Book Now - Selling Fast. Free Cancellation Policy. Compare Prices & Save Money with Tripadvisor® (World's Largest Travel Website). Easy price comparison."
+                       },
+                       {
+                        "role": "generic",
+                        "ref": "f7e34",
+                        "children": [
+                         {
+                          "role": "generic",
+                          "ref": "f7e35",
+                          "text": "Deal:"
+                         },
+                         {
+                          "role": "link",
+                          "name": "Up to 30% off - Check hotel deals",
+                          "cursor": "pointer",
+                          "ref": "f7e38",
+                          "url": "https://syndicatedsearch.goog/aclk?sa=L&pf=1&ai=redacted&ase=2&gclid=redacted&category=acrcp_v1_32&sig=redacted&adurl=https://www.tripadvisor.com/%3Fm%3D%7Bmcid%7D%26supfl%3Dpex%26supsc%3Ds%26supag%3D104408356237%26supai%3D535855873111%26supap%3D%26supdv%3Dc%26supnt%3Ds%26supti%3Ddsa-925095450900%26suplp%3D1011615%26supli%3D1011367%26supfi%3D%26m%3D11607%26supac%3D2060740055%26supbk%3D0%26supkl%3Dkl%26supcm%3D10567617825%26supag%3D104408356237%26supti%3Ddsa-925095450900%26supai%3D535855873111%26supdv%3Dc%26supnt%3Ds%26suplp%3D1011615%26supli%3D1011367%26gad_source%3D5%26gad_campaignid%3D10567617825%26gclid%3Dredacted&nb=13&rurl=https%3A%2F%2Fwww.ecosia.org%2Fsearch%3Fq%3Dbest%2Bhiking%2Btrails%2Bnear%2BKrak%25C3%25B3w%26__cf_chl_tk%3Dredacted"
+                         }
+                        ]
+                       },
+                       {
+                        "role": "generic",
+                        "ref": "f7e40",
+                        "children": [
+                         {
+                          "role": "link",
+                          "name": "Top 25 Things to Do",
+                          "cursor": "pointer",
+                          "ref": "f7e42",
+                          "url": "https://syndicatedsearch.goog/aclk?sa=L&pf=1&ai=redacted&ase=2&gclid=redacted&category=acrcp_v1_32&sig=redacted&adurl=https://www.tripadvisor.com/TravelersChoice-ThingsToDo%3Fsupct%3D584575%26supfl%3Dsl%26supfi%3D%26m%3D11607%26supac%3D2060740055%26supbk%3D0%26supkl%3Dkl%26supcm%3D10567617825%26supag%3D104408356237%26supti%3Ddsa-925095450900%26supai%3D535855873111%26supdv%3Dc%26supnt%3Ds%26suplp%3D1011615%26supli%3D1011367%26gad_source%3D5%26gad_campaignid%3D10567617825%26gclid%3Dredacted&nb=6&rurl=https%3A%2F%2Fwww.ecosia.org%2Fsearch%3Fq%3Dbest%2Bhiking%2Btrails%2Bnear%2BKrak%25C3%25B3w%26__cf_chl_tk%3Dredacted"
+                         },
+                         {
+                          "role": "generic",
+                          "ref": "f7e43",
+                          "children": [
+                           {
+                            "role": "generic",
+                            "ref": "f7e44",
+                            "text": "·"
+                           },
+                           {
+                            "role": "link",
+                            "name": "Discover Things To Do",
+                            "cursor": "pointer",
+                            "ref": "f7e45",
+                            "url": "https://syndicatedsearch.goog/aclk?sa=L&pf=1&ai=redacted&ase=2&gclid=redacted&category=acrcp_v1_32&sig=redacted&adurl=https://tripadvisor.com/Attractions%3F%26supfl%3Dsl%26supct%3D2001804%26supfi%3D%26m%3D11607%26supac%3D2060740055%26supbk%3D0%26supkl%3Dkl%26supcm%3D10567617825%26supag%3D104408356237%26supti%3Ddsa-925095450900%26supai%3D535855873111%26supdv%3Dc%26supnt%3Ds%26suplp%3D1011615%26supli%3D1011367%26gad_source%3D5%26gad_campaignid%3D10567617825%26gclid%3Dredacted&nb=6&rurl=https%3A%2F%2Fwww.ecosia.org%2Fsearch%3Fq%3Dbest%2Bhiking%2Btrails%2Bnear%2BKrak%25C3%25B3w%26__cf_chl_tk%3Dredacted"
+                           }
+                          ]
+                         },
+                         {
+                          "role": "generic",
+                          "ref": "f7e46",
+                          "children": [
+                           {
+                            "role": "generic",
+                            "ref": "f7e47",
+                            "text": "·"
+                           },
+                           {
+                            "role": "link",
+                            "name": "Award-Winning B&Bs & Inns",
+                            "cursor": "pointer",
+                            "ref": "f7e48",
+                            "url": "https://syndicatedsearch.goog/aclk?sa=L&pf=1&ai=redacted&ase=2&gclid=redacted&category=acrcp_v1_32&sig=redacted&adurl=https://www.tripadvisor.com/TravelersChoice-Hotels-cInnsBB%3Fsupct%3D585801%26supfl%3Dsl%26supfi%3D%26m%3D11607%26supac%3D2060740055%26supbk%3D0%26supkl%3Dkl%26supcm%3D10567617825%26supag%3D104408356237%26supti%3Ddsa-925095450900%26supai%3D535855873111%26supdv%3Dc%26supnt%3Ds%26suplp%3D1011615%26supli%3D1011367%26gad_source%3D5%26gad_campaignid%3D10567617825%26gclid%3Dredacted&nb=6&rurl=https%3A%2F%2Fwww.ecosia.org%2Fsearch%3Fq%3Dbest%2Bhiking%2Btrails%2Bnear%2BKrak%25C3%25B3w%26__cf_chl_tk%3Dredacted"
+                           }
+                          ]
+                         }
+                        ]
+                       }
+                      ]
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "role": "iframe"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "role": "generic",
+            "ref": "f3e473",
+            "children": [
+             {
+              "role": "heading",
+              "name": "Searches related to best hiking trails near Kraków",
+              "level": 3,
+              "ref": "f3e474"
+             },
+             {
+              "role": "generic",
+              "ref": "f3e475",
+              "children": [
+               {
+                "role": "link",
+                "name": "hiking near kraków",
+                "cursor": "pointer",
+                "ref": "f3e476",
+                "url": "/search?q=hiking%20near%20krak%C3%B3w",
+                "children": [
+                 {
+                  "role": "strong",
+                  "ref": "f3e479",
+                  "text": "hiking near kraków"
+                 }
+                ]
+               },
+               {
+                "role": "link",
+                "name": "best walks in kraków",
+                "cursor": "pointer",
+                "ref": "f3e483",
+                "url": "/search?q=best%20walks%20in%20krak%C3%B3w",
+                "children": [
+                 {
+                  "role": "strong",
+                  "ref": "f3e486",
+                  "text": "best walks in kraków"
+                 }
+                ]
+               },
+               {
+                "role": "link",
+                "name": "hiking near krakow reddit",
+                "cursor": "pointer",
+                "ref": "f3e490",
+                "url": "/search?q=hiking%20near%20krakow%20reddit",
+                "children": [
+                 {
+                  "role": "strong",
+                  "ref": "f3e493",
+                  "text": "hiking near krakow reddit"
+                 }
+                ]
+               },
+               {
+                "role": "link",
+                "name": "mountains near krakow",
+                "cursor": "pointer",
+                "ref": "f3e497",
+                "url": "/search?q=mountains%20near%20krakow",
+                "children": [
+                 {
+                  "role": "strong",
+                  "ref": "f3e500",
+                  "text": "mountains near krakow"
+                 }
+                ]
+               },
+               {
+                "role": "link",
+                "name": "ojców national park: short loop",
+                "cursor": "pointer",
+                "ref": "f3e504",
+                "url": "/search?q=ojc%C3%B3w%20national%20park%3A%20short%20loop",
+                "children": [
+                 {
+                  "role": "strong",
+                  "ref": "f3e507",
+                  "text": "ojców national park: short loop"
+                 }
+                ]
+               },
+               {
+                "role": "link",
+                "name": "nature near krakow",
+                "cursor": "pointer",
+                "ref": "f3e511",
+                "url": "/search?q=nature%20near%20krakow",
+                "children": [
+                 {
+                  "role": "strong",
+                  "ref": "f3e514",
+                  "text": "nature near krakow"
+                 }
+                ]
+               },
+               {
+                "role": "link",
+                "name": "zakopane hiking",
+                "cursor": "pointer",
+                "ref": "f3e518",
+                "url": "/search?q=zakopane%20hiking",
+                "children": [
+                 {
+                  "role": "strong",
+                  "ref": "f3e521",
+                  "text": "zakopane hiking"
+                 }
+                ]
+               },
+               {
+                "role": "link",
+                "name": "ojców national park",
+                "cursor": "pointer",
+                "ref": "f3e525",
+                "url": "/search?q=ojc%C3%B3w%20national%20park",
+                "children": [
+                 {
+                  "role": "strong",
+                  "ref": "f3e528",
+                  "text": "ojców national park"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "role": "link",
+          "name": "Next",
+          "cursor": "pointer",
+          "ref": "f3e534",
+          "url": "/search?q=best%20hiking%20trails%20near%20Krak%C3%B3w&p=1"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "role": "contentinfo",
+    "ref": "f3e540",
+    "children": [
+     {
+      "role": "generic",
+      "ref": "f3e542",
+      "children": [
+       {
+        "role": "generic",
+        "ref": "f3e543",
+        "children": [
+         {
+          "role": "link",
+          "name": "Want to know how we spend our profits? See financial reports",
+          "cursor": "pointer",
+          "ref": "f3e544",
+          "url": "https://ecosia.co/finreportsen",
+          "children": [
+           {
+            "role": "generic",
+            "ref": "f3e546",
+            "children": [
+             {
+              "role": "generic",
+              "ref": "f3e547",
+              "text": "Want to know how we spend our profits?"
+             },
+             {
+              "role": "button",
+              "name": "See financial reports",
+              "ref": "f3e548"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "role": "link",
+          "name": "Check out the latest updates about our planting projects See tree updates",
+          "cursor": "pointer",
+          "ref": "f3e549",
+          "url": "https://blog.ecosia.org/tag/tree-update",
+          "children": [
+           {
+            "role": "generic",
+            "ref": "f3e551",
+            "children": [
+             {
+              "role": "generic",
+              "ref": "f3e552",
+              "text": "Check out the latest updates about our planting projects"
+             },
+             {
+              "role": "button",
+              "name": "See tree updates",
+              "ref": "f3e553"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "role": "img",
+        "name": "background_image",
+        "ref": "f3e555"
+       }
+      ]
+     },
+     {
+      "role": "generic",
+      "ref": "f3e556",
+      "children": [
+       {
+        "role": "generic",
+        "ref": "f3e557",
+        "children": [
+         {
+          "role": "heading",
+          "name": "Support Links",
+          "level": 2,
+          "ref": "f3e558"
+         },
+         {
+          "role": "list",
+          "ref": "f3e559",
+          "children": [
+           {
+            "role": "listitem",
+            "ref": "f3e560",
+            "children": [
+             {
+              "role": "link",
+              "name": "Privacy",
+              "cursor": "pointer",
+              "ref": "f3e561",
+              "url": "https://www.ecosia.org/privacy"
+             }
+            ]
+           },
+           {
+            "role": "listitem",
+            "ref": "f3e562",
+            "children": [
+             {
+              "role": "link",
+              "name": "Imprint",
+              "cursor": "pointer",
+              "ref": "f3e563",
+              "url": "https://www.ecosia.org/imprint"
+             }
+            ]
+           },
+           {
+            "role": "listitem",
+            "ref": "f3e564",
+            "children": [
+             {
+              "role": "link",
+              "name": "Help and Legal",
+              "cursor": "pointer",
+              "ref": "f3e565",
+              "url": "https://support.ecosia.org/"
+             }
+            ]
+           },
+           {
+            "role": "listitem",
+            "ref": "f3e566",
+            "children": [
+             {
+              "role": "link",
+              "name": "Transparency information (MStV)",
+              "cursor": "pointer",
+              "ref": "f3e567",
+              "url": "https://support.ecosia.org/article/579-search-results-providers#How-are-search-results-ranked-by-our-partners-Bing-Google-EUSP-FqOW9"
+             }
+            ]
+           },
+           {
+            "role": "listitem",
+            "ref": "f3e568",
+            "children": [
+             {
+              "role": "link",
+              "name": "Empowering Consumers Directive",
+              "cursor": "pointer",
+              "ref": "f3e569",
+              "url": "https://support.ecosia.org/article/1217-eu2024-825"
+             }
+            ]
+           },
+           {
+            "role": "listitem",
+            "ref": "f3e570",
+            "children": [
+             {
+              "role": "link",
+              "name": "Settings",
+              "cursor": "pointer",
+              "ref": "f3e571",
+              "url": "https://www.ecosia.org/settings"
+             }
+            ]
+           },
+           {
+            "role": "listitem",
+            "ref": "f3e572",
+            "children": [
+             {
+              "role": "button",
+              "name": "Cookie preferences",
+              "cursor": "pointer",
+              "ref": "f3e573"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "role": "generic",
+        "ref": "f3e574",
+        "children": [
+         {
+          "role": "generic",
+          "ref": "f3e575",
+          "children": [
+           {
+            "role": "heading",
+            "name": "Social Media Links",
+            "level": 2,
+            "ref": "f3e576"
+           },
+           {
+            "role": "list",
+            "ref": "f3e577",
+            "children": [
+             {
+              "role": "listitem",
+              "ref": "f3e578",
+              "children": [
+               {
+                "role": "link",
+                "name": "Instagram",
+                "cursor": "pointer",
+                "ref": "f3e579",
+                "url": "https://www.instagram.com/ecosia"
+               }
+              ]
+             },
+             {
+              "role": "listitem",
+              "ref": "f3e583",
+              "children": [
+               {
+                "role": "link",
+                "name": "YouTube",
+                "cursor": "pointer",
+                "ref": "f3e584",
+                "url": "https://www.youtube.com/user/EcosiaORG"
+               }
+              ]
+             },
+             {
+              "role": "listitem",
+              "ref": "f3e588",
+              "children": [
+               {
+                "role": "link",
+                "name": "TikTok",
+                "cursor": "pointer",
+                "ref": "f3e589",
+                "url": "https://www.tiktok.com/@ecosia"
+               }
+              ]
+             },
+             {
+              "role": "listitem",
+              "ref": "f3e593",
+              "children": [
+               {
+                "role": "link",
+                "name": "Facebook",
+                "cursor": "pointer",
+                "ref": "f3e594",
+                "url": "https://www.facebook.com/ecosia"
+               }
+              ]
+             },
+             {
+              "role": "listitem",
+              "ref": "f3e598",
+              "children": [
+               {
+                "role": "link",
+                "name": "LinkedIn",
+                "cursor": "pointer",
+                "ref": "f3e599",
+                "url": "https://www.linkedin.com/company/ecosia"
+               }
+              ]
+             },
+             {
+              "role": "listitem",
+              "ref": "f3e603",
+              "children": [
+               {
+                "role": "link",
+                "name": "Mastodon",
+                "cursor": "pointer",
+                "ref": "f3e604",
+                "url": "https://mastodon.social/@ecosia"
+               }
+              ]
+             },
+             {
+              "role": "listitem",
+              "ref": "f3e608",
+              "children": [
+               {
+                "role": "link",
+                "name": "Ecosia Blog",
+                "cursor": "pointer",
+                "ref": "f3e609",
+                "url": "https://blog.ecosia.org"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "role": "button",
+          "name": "Feedback",
+          "cursor": "pointer",
+          "ref": "f3e614"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]
