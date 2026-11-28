@@ -11,6 +11,6 @@
   "engines": { "node": ">=20" },
   "bin": { "hushtab": "bin/hushtab.js" },
   "files": ["bin", "lib", "sites", "skills"],
-  "scripts": { "test": "node --test", "prepublishOnly": "npm test" },
+  "scripts": { "test": "node --test test/*.test.js", "prepublishOnly": "npm test" },
   "dependencies": { "patchright-core": "1.64.3" }
 }
