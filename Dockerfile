@@ -1,5 +1,6 @@
 # Hushtab server for remote mode: `hushtab serve` with headed Google Chrome on Xvfb.
 FROM node:22-bookworm-slim
+LABEL org.opencontainers.image.source=https://github.com/modestowicz/hushtab
 
 # Patchright's Chrome installer supports only amd64, so install Google's .deb for this arch (amd64 or arm64).
 RUN apt-get update \
@@ -11,7 +12,8 @@ RUN apt-get update \
 
 WORKDIR /opt/hushtab
 COPY package.json package-lock.json ./
-RUN npm ci --omit=dev
+# The browser driver, patchright-core, is the only dev dependency (an optional peer for npm users).
+RUN npm ci
 COPY bin bin
 COPY lib lib
 COPY sites sites

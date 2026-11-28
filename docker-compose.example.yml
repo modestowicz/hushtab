@@ -2,17 +2,17 @@
 # Run: HUSHTAB_TOKEN=$(openssl rand -hex 32) docker compose -f docker-compose.example.yml up -d
 services:
   hushtab:
-    build: .
+    image: ghcr.io/modestowicz/hushtab:0.1.0 # or `build: .` from a clone of the repo
     environment:
       HUSHTAB_TOKEN: ${HUSHTAB_TOKEN:?set HUSHTAB_TOKEN}
     volumes:
       - hushtab-profiles:/home/hushtab/.cache
     shm_size: 1gb # Chrome needs more than Docker's default 64 MB /dev/shm
     security_opt:
-      - seccomp=seccomp-chrome.json # lets Chrome's sandbox create namespaces; see README
+      - seccomp=seccomp-chrome.json # download it next to this file and run compose from here; lets Chrome's sandbox create namespaces, see README
 
   agent:
-    image: node:22-bookworm-slim # your agent's image; it needs `hushtab` installed from this repo (npm i -g <path or git URL>) and HUSHTAB_URL set
+    image: node:22-bookworm-slim # your agent's image; install the client in it with `npm i -g hushtab`
     command: sleep infinity
     environment:
       HUSHTAB_URL: http://hushtab:8931

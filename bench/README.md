@@ -85,7 +85,7 @@ The model is Opus. Every session runs with `--permission-mode dontAsk`, so the a
 ### Requirements
 
 - `claude` on `PATH`, logged in to the plan whose usage you want to measure.
-- For the `hushtab` modes: Google Chrome (`hushtab install-browser`) and a display. On Linux without one, run Xvfb and set `DISPLAY`.
+- For the `hushtab` modes: Google Chrome installed and a display. On Linux without one, run Xvfb and set `DISPLAY`.
 
 Do not use Claude anywhere else on the account during the run: other usage counts in the plan usage delta.
 

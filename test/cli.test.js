@@ -33,6 +33,7 @@ test('parseArgs: flags per command, arity, rest of the line as text', () => {
   assert.match(/** @type {any} */ (parseArgs(['click', 'e1', 'e2'])).error, /wrong number/);
   assert.match(/** @type {any} */ (parseArgs(['eval', 'x'])).error, /unknown command eval/);
   assert.match(/** @type {any} */ (parseArgs(['--json', 'open', 'x'])).error, /unknown command --json/);
+  assert.match(/** @type {any} */ (parseArgs(['install-browser'])).error, /unknown command install-browser/);
 });
 
 test('hushtab --help lists search; an empty search, an unknown site or command and a missing input exit 1', () => {
@@ -44,6 +45,13 @@ test('hushtab --help lists search; an empty search, an unknown site or command a
   assert.throws(() => execFileSync(process.execPath, [cli, 'run', 'nosuch', 'x'], { stdio: 'pipe', env }), /** @param {any} e */ e => e.status === 1 && /no site file nosuch: `hushtab sites` lists them/.test(e.stderr));
   assert.throws(() => execFileSync(process.execPath, [cli, 'run', 'ecosia', ' '], { stdio: 'pipe', env }), /** @param {any} e */ e => e.status === 1 && /^hushtab: ecosia needs an input: hushtab run ecosia <input>\n$/.test(e.stderr));
   assert.throws(() => execFileSync(process.execPath, [cli, 'eval', '1'], { stdio: 'pipe' }), /** @param {any} e */ e => e.status === 1 && /unknown command eval[\s\S]*Usage: hushtab/.test(e.stderr));
+});
+
+test('hushtab skill prints SKILL.md without a server or the browser driver', () => {
+  const env = { ...process.env, HUSHTAB_URL: '', HUSHTAB_TOKEN: '', FAKE_DRIVER: 'missing' };
+  const out = execFileSync(process.execPath, ['-r', path.join(__dirname, 'fixtures', 'fake-driver.js'), cli, 'skill'], { encoding: 'utf-8', env });
+  assert.match(out, /^---\nname: hushtab\n/);
+  assert.equal(out, fs.readFileSync(path.join(__dirname, '../skills/hushtab/SKILL.md'), 'utf-8'));
 });
 
 test('remote mode needs a token and reports an unreachable server in one line', () => {
@@ -58,4 +66,49 @@ test('remote mode needs a token and reports an unreachable server in one line', 
   const unreachable = run({ HUSHTAB_URL: 'http://127.0.0.1:9', HUSHTAB_TOKEN: 'x' });
   assert.strictEqual(unreachable?.status, 1);
   assert.match(unreachable?.stderr ?? '', /^hushtab: cannot reach http:\/\/127\.0\.0\.1:9: [^\n]+\n$/);
+});
+
+test('a local server without Chrome gives an install hint; a remote one passes the error on', async () => {
+  const { execFile } = require('child_process');
+  const http = require('http');
+  const stub = http.createServer((req, res) => {
+    res.writeHead(200, { 'content-type': 'application/json' });
+    res.end(req.url === '/health' ? 'ok' : JSON.stringify({ ok: false, error: "browserType.launchPersistentContext: Chromium distribution 'chrome' is not found at /opt/google/chrome/chrome" }));
+  });
+  await new Promise(resolve => stub.listen(0, '127.0.0.1', () => resolve(undefined)));
+  const port = /** @type {import('net').AddressInfo} */ (stub.address()).port;
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'hushtab-cli-'));
+  fs.mkdirSync(path.join(home, '.cache', 'hushtab'), { recursive: true });
+  // This process's pid keeps the state file live for the CLI.
+  fs.writeFileSync(path.join(home, '.cache', 'hushtab', 'server.json'), JSON.stringify({ port, token: 't', pid: process.pid }));
+  /** @param {Record<string, string>} env @returns {Promise<string>} */
+  const stderr = env => new Promise(resolve => execFile(process.execPath, [cli, 'open', 'https://example.com/'], { env: { ...process.env, HOME: home, HUSHTAB_URL: '', HUSHTAB_TOKEN: '', ...env } }, (_, __, err) => resolve(err)));
+  try {
+    assert.match(await stderr({}), /^hushtab: Google Chrome is not installed here\. Install it from https:\/\/www\.google\.com\/chrome\//);
+    assert.match(await stderr({ HUSHTAB_URL: `http://127.0.0.1:${port}`, HUSHTAB_TOKEN: 't' }), /^hushtab: browserType\.launchPersistentContext: Chromium distribution/);
+  } finally {
+    stub.close();
+    fs.rmSync(home, { recursive: true });
+  }
+});
+
+test('a missing or other patchright-core stops local mode and serve before a server starts; remote mode needs none', () => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'hushtab-cli-'));
+  /** @param {string[]} args @param {Record<string, string>} env */
+  const run = (args, env) => {
+    try {
+      execFileSync(process.execPath, ['-r', path.join(__dirname, 'fixtures', 'fake-driver.js'), cli, ...args], { stdio: 'pipe', encoding: 'utf-8', env: { ...process.env, HOME: home, HUSHTAB_URL: '', HUSHTAB_TOKEN: '', ...env } });
+    } catch (e) {
+      return e.stderr;
+    }
+  };
+  try {
+    for (const args of [['open', 'https://example.com/'], ['serve']])
+      assert.match(run(args, { FAKE_DRIVER: 'missing', HUSHTAB_TOKEN: args[0] === 'serve' ? 't' : '' }), /^hushtab: patchright-core \(the browser driver\) is not installed\. Install patchright-core@1\.64\.3 next to hushtab \(`npm i -g patchright-core@1\.64\.3` for a global install\)/, args[0]);
+    assert.match(run(['open', 'https://example.com/'], { FAKE_DRIVER: 'old' }), /^hushtab: patchright-core 1\.0\.0 is installed, but hushtab needs 1\.64\.3\./);
+    assert.ok(!fs.existsSync(path.join(home, '.cache', 'hushtab', 'server.json')), 'no local server started');
+    assert.match(run(['open', 'https://example.com/'], { FAKE_DRIVER: 'missing', HUSHTAB_URL: 'http://127.0.0.1:9', HUSHTAB_TOKEN: 't' }), /^hushtab: cannot reach/);
+  } finally {
+    fs.rmSync(home, { recursive: true });
+  }
 });

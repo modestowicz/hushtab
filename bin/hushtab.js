@@ -15,6 +15,20 @@ const { findReject } = require('../lib/consent');
 
 const { stateFile } = require('../lib/server');
 
+/**
+ * The browser driver is an optional peer dependency: client-only installs leave it out, and a global
+ * hushtab upgrade keeps the old one. Checked before a browser is needed, so no server starts without it.
+ */
+function checkDriver() {
+  const pin = require('../package.json').peerDependencies['patchright-core'];
+  let version;
+  try {
+    version = require('patchright-core/package.json').version;
+  } catch {}
+  if (version !== pin)
+    throw new CliError(`${version ? `patchright-core ${version} is installed, but hushtab needs ${pin}` : 'patchright-core (the browser driver) is not installed'}. Install patchright-core@${pin} next to hushtab (\`npm i -g patchright-core@${pin}\` for a global install) to run the browser here, or set HUSHTAB_URL to use a Hushtab server.`);
+}
+
 const usage = `Usage: hushtab <command> [args]
 
   search <query>             search the web and print the results
@@ -28,8 +42,8 @@ const usage = `Usage: hushtab <command> [args]
   back                       go back; on a new tab without history, close it
   run <site> [input]         run a site file's steps, e.g. a search form, and print its view
   sites                      list the site files
+  skill                      print the agent skill (SKILL.md)
   close                      close the browser
-  install-browser [--force]  install Google Chrome
   serve                      run a Hushtab server (HUSHTAB_TOKEN, HUSHTAB_HOST, HUSHTAB_PORT)
 
 Remote: set HUSHTAB_URL and HUSHTAB_TOKEN to use a Hushtab server instead of a local browser.`;
@@ -47,8 +61,8 @@ const spec = /** @type {Record<string, { args: [number, number], flags?: string[
   back: { args: [0, 0] },
   run: { args: [1, Infinity], rest: 1 },
   sites: { args: [0, 0] },
+  skill: { args: [0, 0] },
   close: { args: [0, 0] },
-  'install-browser': { args: [0, 0], flags: ['--force'] },
   serve: { args: [0, 0], flags: ['--local'] },
 });
 
@@ -140,6 +154,7 @@ async function connect(start) {
     return { ...state, remote: false };
   if (!start)
     return;
+  checkDriver();
   const unlock = takeStartLock();
   try {
     if (unlock)
@@ -187,8 +202,8 @@ async function call(server, name, args) {
     throw new CliError(`server reply is not JSON: is ${server.base} a Hushtab server?`);
   }
   if (!result.ok) {
-    if (!server.remote && /^Chromium distribution 'chrome' is not found/.test(result.error ?? ''))
-      throw new CliError('Chrome is not installed here. Run `hushtab install-browser`, or set HUSHTAB_URL to use a Hushtab server.');
+    if (!server.remote && /Chromium distribution 'chrome' is not found/.test(result.error ?? ''))
+      throw new CliError('Google Chrome is not installed here. Install it from https://www.google.com/chrome/ (on Linux, Google\'s .deb or .rpm), or set HUSHTAB_URL to use a Hushtab server.');
     throw new CliError(result.error ?? 'unknown server error');
   }
   return result;
@@ -304,12 +319,8 @@ async function main(parsed) {
 
   if (command === 'serve')
     return serve(flags.has('--local'));
-  if (command === 'install-browser') {
-    // Playwright's Chrome install script, the same one `npx playwright install chrome` runs.
-    const cli = path.join(path.dirname(require.resolve('patchright-core/package.json')), 'cli.js');
-    const child = spawn(process.execPath, [cli, 'install', 'chrome', ...flags.has('--force') ? ['--force'] : []], { stdio: 'inherit' });
-    return new Promise(resolve => child.on('close', code => resolve(process.exitCode = code ?? 1)));
-  }
+  if (command === 'skill')
+    return console.log(fs.readFileSync(path.join(__dirname, '../skills/hushtab/SKILL.md'), 'utf-8').trimEnd());
 
   const { sites, errors } = loadSites();
   for (const e of errors)
@@ -369,6 +380,7 @@ function serve(local) {
   const { HUSHTAB_TOKEN, HUSHTAB_PORT = '8931', HUSHTAB_HOST = '127.0.0.1' } = process.env;
   if (!HUSHTAB_TOKEN)
     throw new CliError('HUSHTAB_TOKEN is required');
+  checkDriver();
   const server = createServer({ token: HUSHTAB_TOKEN });
   // `docker stop` sends SIGTERM.
   const stop = () => server.closeBrowser().finally(() => process.exit(0));

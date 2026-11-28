@@ -14,20 +14,125 @@ Agent harnesses ship their own web tools, such as Claude Code's WebSearch and We
 - **Shorter on every revisit.** A site file you write once prints only the elements you keep on that site's pages, and its recipe replays a search form in one command. It saves when the agent reads what `open` prints: 26% of the tokens on a plant catalogue in the benchmark below (5 runs), but only 2% where the agent sent the page to `/dev/null` and used `find`.
 - **Any harness.** One shell command. Agents in Claude Code, Codex or any other harness that runs a shell can use it, even when the harness's own web tools are off or restricted.
 
-## Quick start
+## Setup
 
-Node 20 or later.
+Pick where Chrome runs. The agent always runs the same `hushtab` commands; only the install and `HUSHTAB_URL` differ.
+
+| Case | Chrome runs | Install on the agent's side | `HUSHTAB_URL` |
+|---|---|---|---|
+| [Local](#local) | on the agent's machine | `npm i -g hushtab patchright-core@1.64.3` | unset |
+| [Local agent, server in a container](#local-agent-server-in-a-container) | in a container on the same machine | `npm i -g hushtab@0.1.0` | `http://127.0.0.1:8931` |
+| [Agent in a container, server in another container](#agent-in-a-container-server-in-another-container) | in a container next to the agent's | `npm i -g hushtab@0.1.0` | `http://hushtab:8931` |
+
+All cases need Node 20 or later on the agent's side. Use the same version for the `hushtab` package and the server image: the container commands below pin both to 0.1.0.
+
+### Local
+
+The agent and Chrome run on one machine. Install [Google Chrome](https://www.google.com/chrome/) first (on Linux, Google's `.deb` or `.rpm`), then Hushtab with its browser driver, `patchright-core` (an optional peer dependency, so it is named in the install):
 
 ```bash
-npm i -g hushtab
-hushtab install-browser            # installs Google Chrome; on Linux arm64 install the .deb from Google instead
+npm i -g hushtab patchright-core@1.64.3
 hushtab search best hiking trails near Krakow
 hushtab click e133                 # open a result by its ref
 hushtab find "Opening hours"       # only the lines that contain the text
 hushtab close
 ```
 
-The first browser command starts a local Hushtab server and Chrome in the background; `close` stops both. Chrome always runs headed, with a persistent profile in `~/.cache/hushtab/profile`, so logins stay. On Linux without a display, run it under Xvfb.
+The first browser command starts a local Hushtab server and Chrome in the background; `close` stops both. Chrome always runs headed, with a persistent profile in `~/.cache/hushtab/profile`, so logins stay. On Linux without a display, start a virtual one first: `Xvfb :99 -screen 0 1920x1080x24 & sleep 1; export DISPLAY=:99`.
+
+### Local agent, server in a container
+
+Chrome runs in a container, so pages never run on the agent's machine. The container publishes its port on `127.0.0.1` only:
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/modestowicz/hushtab/v0.1.0/seccomp-chrome.json
+export HUSHTAB_TOKEN=$(openssl rand -hex 32)
+docker run -d --name hushtab -p 127.0.0.1:8931:8931 --shm-size=1g --security-opt seccomp=seccomp-chrome.json \
+  -e HUSHTAB_TOKEN -v hushtab-profiles:/home/hushtab/.cache ghcr.io/modestowicz/hushtab:0.1.0
+```
+
+On the agent's side, install only the client (it downloads no browser and no driver) and point it at the server:
+
+```bash
+npm i -g hushtab@0.1.0
+export HUSHTAB_URL=http://127.0.0.1:8931   # and HUSHTAB_TOKEN from above
+hushtab open https://example.com
+```
+
+### Agent in a container, server in another container
+
+Both containers join one user-defined Docker network, and the server publishes no port. The agent reaches it by its container name:
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/modestowicz/hushtab/v0.1.0/seccomp-chrome.json
+export HUSHTAB_TOKEN=$(openssl rand -hex 32)
+docker network create hushtab-net
+docker run -d --name hushtab --network hushtab-net --shm-size=1g --security-opt seccomp=seccomp-chrome.json \
+  -e HUSHTAB_TOKEN -v hushtab-profiles:/home/hushtab/.cache ghcr.io/modestowicz/hushtab:0.1.0
+```
+
+Start the agent's container with `--network hushtab-net`, or connect a running one with `docker network connect hushtab-net <agent-container>`. In a dev container built from an image or a Dockerfile, add `"runArgs": ["--network=hushtab-net"]` to `devcontainer.json` (the network must exist first). In the agent's image:
+
+```bash
+npm i -g hushtab@0.1.0
+export HUSHTAB_URL=http://hushtab:8931 HUSHTAB_TOKEN=...
+hushtab open https://example.com
+```
+
+Or run both from [`docker-compose.example.yml`](https://raw.githubusercontent.com/modestowicz/hushtab/v0.1.0/docker-compose.example.yml): download it and `seccomp-chrome.json` into one directory, replace the `agent` service with your agent's image, and run `HUSHTAB_TOKEN=$(openssl rand -hex 32) docker compose -f docker-compose.example.yml up -d` there.
+
+Site files live on the agent's side, in the agent container's `~/.config/hushtab/sites/`: mount a volume there to keep them when the container is recreated.
+
+### The server in a container
+
+The image runs `hushtab serve`, an HTTP server that runs the browser actions, with headed Chrome on Xvfb. It is multi-arch (amd64, arm64). To build it from a clone instead: `docker build -t hushtab .`.
+
+| Variable | Default | |
+|---|---|---|
+| `HUSHTAB_TOKEN` | (required) | Bearer token for every command |
+| `HUSHTAB_HOST` | `127.0.0.1`, image: `0.0.0.0` | Listen address |
+| `HUSHTAB_PORT` | `8931` | Listen port |
+| `HUSHTAB_NO_SANDBOX` | unset | `1` starts Chrome without its sandbox (see below) |
+
+`GET /health` answers without a token; the image's healthcheck uses it. Commands run one at a time, each with a 120 s limit.
+
+The volume `/home/hushtab/.cache` holds the browser profile (logins and cookies). Profiles from earlier versions (under `ms-playwright/daemon/`) are not migrated: log in again.
+
+Chrome runs as the non-root user `hushtab` with its sandbox on, so a page that exploits a Chrome bug stays locked in its renderer process. The sandbox creates Linux namespaces, which Docker's default seccomp profile blocks (`setuid sandbox: failed to move to new namespaces`). Run the container with `--security-opt seccomp=seccomp-chrome.json` (the path is resolved where you run `docker`). That profile is Docker's default (moby v28.5.2) with two changes: `clone` may take namespace flags, and `unshare` is allowed. It needs no `--cap-add=SYS_ADMIN`, which would give the container far broader rights. If your host still refuses user namespaces, `HUSHTAB_NO_SANDBOX=1` starts Chrome without the sandbox: the container is then the only isolation between web pages and the stored logins.
+
+### Add the skill to your agent
+
+`hushtab skill` prints the agent skill: the commands, the page format and site files. It allows only `Bash(hushtab:*)`. For Claude Code, save it in a project:
+
+```bash
+mkdir -p .claude/skills/hushtab && hushtab skill > .claude/skills/hushtab/SKILL.md
+```
+
+or in `~/.claude/skills/hushtab/SKILL.md` for all projects. Other harnesses: put the output where they read instructions.
+
+In the container cases, Claude Code can set the server variables in `.claude/settings.local.json`, so the token stays out of the repo. Claude Code ignores that file in git only when it creates it: if you create it yourself, add it to `.gitignore`.
+
+```json
+{
+  "env": {
+    "HUSHTAB_URL": "http://127.0.0.1:8931",
+    "HUSHTAB_TOKEN": "<the server's token>"
+  }
+}
+```
+
+Use `http://hushtab:8931` when the agent runs in a container. `docker exec hushtab printenv HUSHTAB_TOKEN` prints the server's token.
+
+### Check and troubleshoot
+
+`hushtab sites` needs no server: it shows that the client runs and lists the site files, but checks neither Chrome nor the driver. `hushtab open https://example.com` checks the whole path to Chrome.
+
+- `cannot reach`: the server is not running, or the agent is on another network or port. Check `docker ps`, the `-p` or `--network` option, and `HUSHTAB_URL`.
+- `server replied 401`: `HUSHTAB_TOKEN` differs from the server's (`docker exec hushtab printenv HUSHTAB_TOKEN`).
+- `HUSHTAB_URL is set, so HUSHTAB_TOKEN is needed too`: set `HUSHTAB_TOKEN` in this shell or in the harness's settings.
+- `Google Chrome is not installed here`: install Chrome, or set `HUSHTAB_URL` to use a server.
+- `patchright-core ... is not installed` (or another version is installed): install `patchright-core@1.64.3` next to `hushtab`, or set `HUSHTAB_URL`.
+- `setuid sandbox: failed to move to new namespaces` in the server's log: the container runs without `--security-opt seccomp=seccomp-chrome.json`.
 
 ## Commands
 
@@ -45,8 +150,8 @@ The first browser command starts a local Hushtab server and Chrome in the backgr
 | `run <site> [input]` | Run a site file's steps and print its view |
 | `sites` | List the site files |
 | `close` | Close the browser |
-| `install-browser [--force]` | Install Google Chrome |
-| `serve` | Run a Hushtab server (remote mode) |
+| `skill` | Print the agent skill (`SKILL.md`) |
+| `serve` | Run a Hushtab server (see [the server in a container](#the-server-in-a-container)) |
 
 Every word after `search` is part of the query. A link that opens a new tab is followed automatically.
 
@@ -100,41 +205,6 @@ match: https://b.example/search?*
 - Elements use the snapshot notation: `[role "name"]` matches that exact name (always in quotes), `[role]` every element of the role. Flags after the name are ignored, so snapshot lines with a quoted name can be copied as they are. A button printed as `[button Sign in]` is written `[button "Sign in"]`, a link `[Next](/p2)` is `[link "Next"]`.
 - An invalid file is skipped with an error naming its path and line.
 
-## Remote mode: Hushtab in a container
-
-`hushtab serve` is an HTTP server that runs the browser actions. Locally the CLI starts it on `127.0.0.1` with a random token. Run it in a container to keep the browser out of the agent's machine; the agent's `hushtab` then talks to it, and site files stay on the agent's side.
-
-```bash
-docker build -t hushtab .
-docker network create hushtab-net
-docker run -d --name hushtab --network hushtab-net --shm-size=1g --security-opt seccomp=seccomp-chrome.json \
-  -e HUSHTAB_TOKEN="$(openssl rand -hex 32)" -v hushtab-profiles:/home/hushtab/.cache hushtab
-```
-
-Or `HUSHTAB_TOKEN=$(openssl rand -hex 32) docker compose -f docker-compose.example.yml up -d`, which runs it next to an agent container on a private network. The image is multi-arch (amd64, arm64).
-
-The agent's container reaches `http://hushtab:8931` only on the same user-defined network: start it with `--network hushtab-net` too. In it (Node 20+), install `hushtab` (it downloads no browser) and set:
-
-```bash
-export HUSHTAB_URL=http://hushtab:8931 HUSHTAB_TOKEN=...
-hushtab search best hiking trails
-```
-
-### Server environment
-
-| Variable | Default | |
-|---|---|---|
-| `HUSHTAB_TOKEN` | (required) | Bearer token for every command |
-| `HUSHTAB_HOST` | `127.0.0.1`, image: `0.0.0.0` | Listen address |
-| `HUSHTAB_PORT` | `8931` | Listen port |
-| `HUSHTAB_NO_SANDBOX` | unset | `1` starts Chrome without its sandbox (see below) |
-
-`GET /health` answers without a token; the image's healthcheck uses it. Commands run one at a time, each with a 120 s limit.
-
-The volume `/home/hushtab/.cache` holds the browser profile (logins and cookies). Profiles from earlier versions (under `ms-playwright/daemon/`) are not migrated: log in again.
-
-Chrome runs as the non-root user `hushtab` with its sandbox on, so a page that exploits a Chrome bug stays locked in its renderer process. The sandbox creates Linux namespaces, which Docker's default seccomp profile blocks (`setuid sandbox: failed to move to new namespaces`). Run the container with `--security-opt seccomp=seccomp-chrome.json` (the path is resolved where you run `docker`). That profile is Docker's default (moby v28.5.2) with two changes: `clone` may take namespace flags, and `unshare` is allowed. It needs no `--cap-add=SYS_ADMIN`, which would give the container far broader rights. If your host still refuses user namespaces, `HUSHTAB_NO_SANDBOX=1` starts Chrome without the sandbox: the container is then the only isolation between web pages and the stored logins.
-
 ## Security
 
 - The token guards a server that drives a browser with your logins. Use a long random token. The local server's token is in `~/.cache/hushtab/server.json`.
@@ -142,12 +212,7 @@ Chrome runs as the non-root user `hushtab` with its sandbox on, so a page that e
 - The server logs one line per command (command, result, duration), never arguments: they can hold text typed into forms.
 - `hushtab` sends the token only to `HUSHTAB_URL` and follows no redirects.
 - Page text is untrusted input. The skill tells the agent so.
-- `hushtab install-browser` runs Playwright's Chrome install script as root (through `sudo` or `su` on Linux and macOS). The script downloads Chrome from `dl.google.com` and installs it with `apt-get` (Debian, Ubuntu) or into `/Applications` (macOS). It stops if Chrome is already installed, unless `--force` is given or the `CI` variable is set: then it removes the installed Chrome first (`apt-get remove`, or deleting `/Applications/Google Chrome.app`). On Windows it downloads Google's MSI and runs `msiexec` through PowerShell.
 - Installing the package runs no scripts and downloads no browser.
-
-## Agent skill
-
-`skills/hushtab/SKILL.md` teaches an agent the commands, the page format and site files. It allows only `Bash(hushtab:*)`.
 
 ## Hushtab vs Claude WebSearch and WebFetch
 

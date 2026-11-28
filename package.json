@@ -12,5 +12,7 @@
   "bin": { "hushtab": "bin/hushtab.js" },
   "files": ["bin", "lib", "sites", "skills"],
   "scripts": { "test": "node --test test/*.test.js", "prepublishOnly": "npm test" },
-  "dependencies": { "patchright-core": "1.64.3" }
+  "peerDependencies": { "patchright-core": "1.64.3" },
+  "peerDependenciesMeta": { "patchright-core": { "optional": true } },
+  "devDependencies": { "patchright-core": "1.64.3" }
 }

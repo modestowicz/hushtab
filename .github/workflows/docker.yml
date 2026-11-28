@@ -1,0 +1,55 @@
+# Builds the server image for amd64 and arm64 and pushes it to GHCR on a version tag.
+name: docker
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"] # releases only, so a prerelease never moves :latest
+  workflow_dispatch: # builds without pushing, to check the image
+
+permissions:
+  contents: read
+  packages: write
+
+# Two quick tag pushes must not race and leave :latest on the older version.
+concurrency:
+  group: docker-image
+  cancel-in-progress: false
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read version
+        id: version
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
+      # A manual run builds from a branch and pushes nothing, so only a tag is checked against package.json.
+      - name: Check tag matches package.json
+        if: github.ref_type == 'tag'
+        run: |
+          if [ "${GITHUB_REF_NAME#v}" != "${{ steps.version.outputs.version }}" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match package.json version ${{ steps.version.outputs.version }}"
+            exit 1
+          fi
+
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: ${{ github.ref_type == 'tag' }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          tags: |
+            ghcr.io/modestowicz/hushtab:${{ steps.version.outputs.version }}
+            ghcr.io/modestowicz/hushtab:latest
+          labels: org.opencontainers.image.source=https://github.com/modestowicz/hushtab
