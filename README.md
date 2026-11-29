@@ -294,9 +294,4 @@ The site files were written before the run, and their writing cost is not counte
 
 ## Development
 
-```bash
-npm test                                         # unit tests
-HUSHTAB_E2E=1 node --test test/e2e               # against real Chrome (needs a display)
-HUSHTAB_E2E=1 HUSHTAB_URL=http://127.0.0.1:8931 HUSHTAB_TOKEN=... HUSHTAB_E2E_HOST=host.docker.internal \
-  node --test --test-name-pattern 'hushtab CLI' test/e2e/browser.test.js   # against a server in a container
-```
+Tests, benchmarks and releases are described in [`CONTRIBUTING.md`](CONTRIBUTING.md).
