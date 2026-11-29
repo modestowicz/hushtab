@@ -18,7 +18,7 @@ A release is one version for both the npm package and the server image. The imag
 
 1. Replace the old version with the new one in `README.md` and `docker-compose.example.yml`, then commit. `grep -rn 0.1.0 README.md docker-compose.example.yml` finds every place that pins the version.
 2. Run `npm version <x.y.z>`. It sets the version in `package.json` and `package-lock.json`, commits, and creates the tag `v<x.y.z>`.
-3. Run `npm publish`. Its `prepublishOnly` script runs the unit tests first.
+3. Run `npm publish --dry-run` and check the tarball contents: `LICENSE`, `README.md`, `package.json` and the folders in `files` of `package.json`, nothing else. Then run `npm publish`. Its `prepublishOnly` script runs the unit tests first. Check that `npm view hushtab dist-tags` shows the new version as `latest`; the registry can take a minute to show it.
 4. Run `git push origin main --follow-tags`. The tag starts the `docker` workflow.
 5. Check the run at https://github.com/modestowicz/hushtab/actions, then run `docker logout ghcr.io && docker pull ghcr.io/modestowicz/hushtab:<x.y.z>`.
 
