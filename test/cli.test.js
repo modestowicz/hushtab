@@ -19,6 +19,13 @@ test('parseArgs joins the search words into the query, dashes included', () => {
   assert.deepStrictEqual(parseArgs(['search', 'what', 'does', 'git', '-h', 'do']), { command: 'search', args: ['what does git -h do'], flags: new Set() });
 });
 
+test('parseArgs: images joins the query words; -h alone is help', () => {
+  assert.deepStrictEqual(parseArgs(['images', 'red', '-fox', '--x']), { command: 'images', args: ['red -fox --x'], flags: new Set() });
+  assert.deepStrictEqual(parseArgs(['images', '-h']), { help: true });
+  assert.deepStrictEqual(parseArgs(['images', 'what', '-h', 'is']), { command: 'images', args: ['what -h is'], flags: new Set() });
+  assert.match(/** @type {any} */ (parseArgs(['images'])).error, /wrong number of arguments for images/);
+});
+
 test('parseArgs: flags per command, arity, rest of the line as text', () => {
   assert.deepStrictEqual(parseArgs(['fill', 'e5', 'Ada', 'Lovelace', '--submit']), { command: 'fill', args: ['e5', 'Ada Lovelace'], flags: new Set(['--submit']) });
   assert.deepStrictEqual(parseArgs(['snapshot', 'e3', '--full']), { command: 'snapshot', args: ['e3'], flags: new Set(['--full']) });
@@ -42,6 +49,7 @@ test('hushtab --help lists search; an empty search, an unknown site or command a
   // A temporary home: site files in the real ~/.config/hushtab/sites would change the output.
   const env = { ...process.env, HOME: fs.mkdtempSync(path.join(os.tmpdir(), 'hushtab-cli-')), HUSHTAB_URL: 'http://127.0.0.1:9', HUSHTAB_TOKEN: 'x' };
   assert.throws(() => execFileSync(process.execPath, [cli, 'search', ' '], { stdio: 'pipe', env }), /** @param {any} e */ e => e.status === 1 && /^hushtab: search needs a query\n$/.test(e.stderr));
+  assert.throws(() => execFileSync(process.execPath, [cli, 'images', ' '], { stdio: 'pipe', env }), /** @param {any} e */ e => e.status === 1 && /^hushtab: images needs a query\n$/.test(e.stderr));
   assert.throws(() => execFileSync(process.execPath, [cli, 'run', 'nosuch', 'x'], { stdio: 'pipe', env }), /** @param {any} e */ e => e.status === 1 && /no site file nosuch: `hushtab sites` lists them/.test(e.stderr));
   assert.throws(() => execFileSync(process.execPath, [cli, 'run', 'ecosia', ' '], { stdio: 'pipe', env }), /** @param {any} e */ e => e.status === 1 && /^hushtab: ecosia needs an input: hushtab run ecosia <input>\n$/.test(e.stderr));
   assert.throws(() => execFileSync(process.execPath, [cli, 'eval', '1'], { stdio: 'pipe' }), /** @param {any} e */ e => e.status === 1 && /unknown command eval[\s\S]*Usage: hushtab/.test(e.stderr));

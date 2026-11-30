@@ -12,6 +12,7 @@ const { snapshotToMarkdown, keepView, findElements, toNodes } = require('../lib/
 const { waitForParser, TIMEOUT_MS } = require('../lib/settle');
 const { loadSites, siteFor, isElement, matchUrl } = require('../lib/sites');
 const { findReject } = require('../lib/consent');
+const { imageResults } = require('../lib/images');
 
 const { stateFile } = require('../lib/server');
 
@@ -32,6 +33,7 @@ function checkDriver() {
 const usage = `Usage: hushtab <command> [args]
 
   search <query>             search the web and print the results
+  images <query>             search for images and print the first 10
   open <url>                 open a page (starts the browser if needed)
   snapshot [ref] [--full]    print the page, or the part at ref; --full prints the whole page, without site views
   find <text>                print only the page lines that contain the text
@@ -51,6 +53,7 @@ Remote: set HUSHTAB_URL and HUSHTAB_TOKEN to use a Hushtab server instead of a l
 /** Positional arity [min, max] and allowed flags. `rest`: the index of the text argument that takes the rest of the line. */
 const spec = /** @type {Record<string, { args: [number, number], flags?: string[], rest?: number }>} */ ({
   search: { args: [1, Infinity], rest: 0 },
+  images: { args: [1, Infinity], rest: 0 },
   open: { args: [1, 1] },
   snapshot: { args: [0, 1], flags: ['--full'] },
   find: { args: [1, Infinity], rest: 0 },
@@ -327,10 +330,10 @@ async function main(parsed) {
     console.error(`hushtab: ${e} (file skipped)`);
   if (command === 'sites')
     return console.log(sites.map(s => `${s.name}  ${s.match ?? '(no match)'}  ${s.steps.length ? 'steps' : 'no steps'}  ${s.file}`).join('\n'));
-  if (command === 'search' && !args[0].trim())
-    throw new CliError('search needs a query');
-  // `search` is the built-in Ecosia recipe, or a user file that overrides it.
-  const siteName = command === 'search' ? 'ecosia' : command === 'run' ? args[0] : undefined;
+  if ((command === 'search' || command === 'images') && !args[0].trim())
+    throw new CliError(`${command} needs a query`);
+  // `search` and `images` are the built-in Ecosia recipes, or user files that override them.
+  const siteName = command === 'search' ? 'ecosia' : command === 'images' ? 'ecosia-images' : command === 'run' ? args[0] : undefined;
   const site = siteName ? sites.find(s => s.name === siteName) : undefined;
   if (siteName && !site)
     throw new CliError(`no site file ${siteName}: \`hushtab sites\` lists them`);
@@ -344,7 +347,7 @@ async function main(parsed) {
 
   let result;
   if (site) {
-    result = await runSite(server, site, command === 'search' ? args[0] : args[1] ?? '');
+    result = await runSite(server, site, command === 'run' ? args[1] ?? '' : args[0]);
   } else {
     /** @type {[string, (string | boolean)[]]} */
     const [name, callArgs] =
@@ -362,6 +365,18 @@ async function main(parsed) {
   });
   if (failed)
     process.exitCode = 1;
+  if (command === 'images' && !failed) {
+    // An older server has no `thumbs` (400): the results print without thumbnails. Other failures say so on stderr.
+    const { thumbs } = /** @type {{ thumbs?: Record<string, string> }} */ (await call(server, 'thumbs', []).catch(e => {
+      if (!/^server replied 400:/.test(e.message))
+        console.error(`hushtab: thumbnails left out: ${e.message}`);
+      return {};
+    }));
+    const results = imageResults(result.tree, thumbs);
+    // No results (changed markup, a user file for another site): the page as it is, so the agent can go on.
+    if (results)
+      return console.log(header + '### Page content\n' + results);
+  }
   if (command === 'find') {
     const text = args[0].toLowerCase();
     const lines = page.split('\n').filter(l => l.toLowerCase().includes(text));

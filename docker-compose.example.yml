@@ -2,7 +2,7 @@
 # Run: HUSHTAB_TOKEN=$(openssl rand -hex 32) docker compose -f docker-compose.example.yml up -d
 services:
   hushtab:
-    image: ghcr.io/modestowicz/hushtab:0.1.0 # or `build: .` from a clone of the repo
+    image: ghcr.io/modestowicz/hushtab:0.2.0 # or `build: .` from a clone of the repo
     environment:
       HUSHTAB_TOKEN: ${HUSHTAB_TOKEN:?set HUSHTAB_TOKEN}
     volumes:

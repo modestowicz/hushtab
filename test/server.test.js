@@ -24,6 +24,7 @@ function stubBrowser() {
     return { url: 'https://example.com/', title: 'Example', tree: [{ role: 'heading', name: name }] };
   };
   const browser = Object.fromEntries(['open', 'click', 'fill', 'select', 'press', 'back', 'snapshot'].map(n => [n, action(n)]));
+  browser.thumbs = async () => (calls.push(['thumbs']), { thumbs: { 'https://example.com/a.jpg': 'https://example.com/a-small.jpg' } });
   let dead = false;
   browser.close = async () => { closed++; };
   browser.closed = () => dead;
@@ -83,6 +84,14 @@ test('bad bodies are refused', async t => {
     assert.strictEqual((await post(body)).status, 400, JSON.stringify(body));
   assert.strictEqual((await post({ name: 'open', args: ['x'.repeat(1024 * 1024)] })).status, 413);
   assert.deepStrictEqual(calls, []);
+});
+
+test('thumbs returns the image map and takes no arguments', async t => {
+  const { post, calls } = await start(t);
+  assert.strictEqual((await post({ name: 'thumbs', args: ['x'] })).status, 400);
+  assert.deepStrictEqual(calls, [], 'a refused request never reaches the browser');
+  assert.deepStrictEqual((await post({ name: 'thumbs' })).body, { ok: true, thumbs: { 'https://example.com/a.jpg': 'https://example.com/a-small.jpg' } });
+  assert.deepStrictEqual(calls, [['thumbs']]);
 });
 
 test('commands run one at a time', async t => {

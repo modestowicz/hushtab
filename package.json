@@ -1,7 +1,7 @@
 {
   "name": "hushtab",
   "version": "0.1.0",
-  "description": "Web search and page reading for LLM agents, in real Google Chrome, with compact Markdown output",
+  "description": "Web search, image search and page reading for LLM agents, in real Google Chrome, with compact Markdown output",
   "keywords": ["playwright", "patchright", "chrome", "browser-automation", "cli", "llm", "agent"],
   "homepage": "https://github.com/modestowicz/hushtab#readme",
   "bugs": { "url": "https://github.com/modestowicz/hushtab/issues" },

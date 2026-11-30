@@ -21,7 +21,8 @@ const home = `<title>Fixture</title><h1>Fixture</h1>
 <form action="/result"><input name="q" aria-label="Query"></form>
 <select aria-label="Color" onchange="document.querySelector('#out').textContent = 'Picked ' + this.value"><option>red</option><option>blue</option></select>
 <input aria-label="Keys" onkeydown="if (event.key === 'Escape') document.querySelector('#out').textContent = 'Escaped'">
-<p id="out">Nothing</p>`;
+<p id="out">Nothing</p>
+<a href="/full.png"><img src="/thumb.png" alt="Pic"></a> <a href="/inline.png"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Inline"></a>`;
 
 /**
  * Ref of the first node with this role and name.
@@ -119,6 +120,8 @@ test('browser actions work under Patchright', { skip: !process.env.HUSHTAB_E2E, 
 
   await assert.rejects(browser.click('e999'), /ref e999 not found: run snapshot for current refs/);
   assert.strictEqual((await browser.snapshot()).url, `${base}/`);
+  assert.match(text((await browser.snapshot()).tree), /"url":"\/full.png"/, 'the tree has the raw href');
+  assert.deepStrictEqual(await browser.thumbs(), { thumbs: { '/full.png': `${base}/thumb.png` } }, 'keyed by the raw href; data: images are left out');
 });
 
 test('the hushtab CLI drives the browser through a server', { skip: !process.env.HUSHTAB_E2E, timeout: 300_000 }, async t => {
@@ -158,7 +161,7 @@ test('the hushtab CLI drives the browser through a server', { skip: !process.env
   fs.mkdirSync(sites, { recursive: true });
   fs.writeFileSync(path.join(sites, 'fixture.md'), `---\nmatch: ${base}/result?*\n---\n# Fixture search\n\n## Steps\n1. open ${base}/\n2. fill [textbox "Query"] {input}\n3. press Enter\n4. wait [main]\n\n## Keep\n- [main]\n`);
   fs.writeFileSync(path.join(sites, 'broken.md'), `# Broken\n## Steps\n1. open ${base}/\n2. click [button "Nope"]\n## Keep\n- [main]\n`);
-  assert.match(await hushtab('sites'), new RegExp(`^broken {2}\\(no match\\) {2}steps {2}.*broken\\.md\nfixture {2}${base}/result\\?\\* {2}steps {2}.*fixture\\.md\necosia `));
+  assert.match(await hushtab('sites'), new RegExp(`^broken {2}\\(no match\\) {2}steps {2}.*broken\\.md\nfixture {2}${base}/result\\?\\* {2}steps {2}.*fixture\\.md\necosia-images .*\necosia `));
   out = await hushtab('run', 'fixture', 'red', 'shoes');
   assert.match(out, /- Title: Result\n### Page content\n\(Fixture search view; `snapshot --full` shows the whole page\)\n# Result red shoes (?:f\d+)?e\d+\n$/);
   assert.match(await hushtab('snapshot', '--full'), /Footer text/);

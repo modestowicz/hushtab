@@ -2,7 +2,7 @@
 
 # Hushtab
 
-Web search and page reading for LLM agents. Hushtab runs a real Google Chrome through [Patchright](https://github.com/Kaliiiiiiiiii-Vinyzu/patchright), so pages that block automated browsers load normally, and prints each page as compact Markdown with only what matters: the main content, no ads, the cookie banner already rejected. It is one shell command, `hushtab`, so any agent that can run a shell uses it, whatever web tools its own harness allows. The goal is the relevant data at the lowest token cost.
+Web search, image search and page reading for LLM agents. Hushtab runs a real Google Chrome through [Patchright](https://github.com/Kaliiiiiiiiii-Vinyzu/patchright), so pages that block automated browsers load normally, and prints each page as compact Markdown with only what matters: the main content, no ads, the cookie banner already rejected. It is one shell command, `hushtab`, so any agent that can run a shell uses it, whatever web tools its own harness allows. The goal is the relevant data at the lowest token cost.
 
 ## Why Hushtab
 
@@ -10,7 +10,7 @@ Agent harnesses ship their own web tools, such as Claude Code's WebSearch and We
 
 - **Not blocked.** Real Google Chrome, headed, with a persistent profile: pages that refuse automated clients load normally.
 - **Interactive.** Click, fill, select, press, go back. Search forms, "load more" buttons and logins work.
-- **Few tokens.** Main content only, ads removed, cookie banner rejected, duplicate links dropped. A search prints its 10 results in about 3.4k characters, against 8.4k for the whole results page.
+- **Few tokens.** Main content only, ads removed, cookie banner rejected, duplicate links dropped. A search prints its 10 results in about 3.4k characters, against 8.4k for the whole results page. An image search prints 10 images in about 3.9k characters (one sample), each with a small thumbnail URL to look at before the full image.
 - **Shorter on every revisit.** A site file you write once prints only the elements you keep on that site's pages, and its recipe replays a search form in one command. It saves when the agent reads what `open` prints: 26% of the tokens on a plant catalogue in the benchmark below (5 runs), but only 2% where the agent sent the page to `/dev/null` and used `find`.
 - **Any harness.** One shell command. Agents in Claude Code, Codex or any other harness that runs a shell can use it, even when the harness's own web tools are off or restricted.
 
@@ -21,10 +21,10 @@ Pick where Chrome runs. The agent always runs the same `hushtab` commands; only 
 | Case | Chrome runs | Install on the agent's side | `HUSHTAB_URL` |
 |---|---|---|---|
 | [Local](#local) | on the agent's machine | `npm i -g hushtab patchright-core@1.64.3` | unset |
-| [Local agent, server in a container](#local-agent-server-in-a-container) | in a container on the same machine | `npm i -g hushtab@0.1.0` | `http://127.0.0.1:8931` |
-| [Agent in a container, server in another container](#agent-in-a-container-server-in-another-container) | in a container next to the agent's | `npm i -g hushtab@0.1.0` | `http://hushtab:8931` |
+| [Local agent, server in a container](#local-agent-server-in-a-container) | in a container on the same machine | `npm i -g hushtab@0.2.0` | `http://127.0.0.1:8931` |
+| [Agent in a container, server in another container](#agent-in-a-container-server-in-another-container) | in a container next to the agent's | `npm i -g hushtab@0.2.0` | `http://hushtab:8931` |
 
-All cases need Node 20 or later on the agent's side. Use the same version for the `hushtab` package and the server image: the container commands below pin both to 0.1.0.
+All cases need Node 20 or later on the agent's side. Use the same version for the `hushtab` package and the server image: the container commands below pin both to 0.2.0.
 
 ### Local
 
@@ -45,16 +45,16 @@ The first browser command starts a local Hushtab server and Chrome in the backgr
 Chrome runs in a container, so pages never run on the agent's machine. The container publishes its port on `127.0.0.1` only:
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/modestowicz/hushtab/v0.1.0/seccomp-chrome.json
+curl -fsSLO https://raw.githubusercontent.com/modestowicz/hushtab/v0.2.0/seccomp-chrome.json
 export HUSHTAB_TOKEN=$(openssl rand -hex 32)
 docker run -d --name hushtab -p 127.0.0.1:8931:8931 --shm-size=1g --security-opt seccomp=seccomp-chrome.json \
-  -e HUSHTAB_TOKEN -v hushtab-profiles:/home/hushtab/.cache ghcr.io/modestowicz/hushtab:0.1.0
+  -e HUSHTAB_TOKEN -v hushtab-profiles:/home/hushtab/.cache ghcr.io/modestowicz/hushtab:0.2.0
 ```
 
 On the agent's side, install only the client (it downloads no browser and no driver) and point it at the server:
 
 ```bash
-npm i -g hushtab@0.1.0
+npm i -g hushtab@0.2.0
 export HUSHTAB_URL=http://127.0.0.1:8931   # and HUSHTAB_TOKEN from above
 hushtab open https://example.com
 ```
@@ -64,22 +64,22 @@ hushtab open https://example.com
 Both containers join one user-defined Docker network, and the server publishes no port. The agent reaches it by its container name:
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/modestowicz/hushtab/v0.1.0/seccomp-chrome.json
+curl -fsSLO https://raw.githubusercontent.com/modestowicz/hushtab/v0.2.0/seccomp-chrome.json
 export HUSHTAB_TOKEN=$(openssl rand -hex 32)
 docker network create hushtab-net
 docker run -d --name hushtab --network hushtab-net --shm-size=1g --security-opt seccomp=seccomp-chrome.json \
-  -e HUSHTAB_TOKEN -v hushtab-profiles:/home/hushtab/.cache ghcr.io/modestowicz/hushtab:0.1.0
+  -e HUSHTAB_TOKEN -v hushtab-profiles:/home/hushtab/.cache ghcr.io/modestowicz/hushtab:0.2.0
 ```
 
 Start the agent's container with `--network hushtab-net`, or connect a running one with `docker network connect hushtab-net <agent-container>`. In a dev container built from an image or a Dockerfile, add `"runArgs": ["--network=hushtab-net"]` to `devcontainer.json` (the network must exist first). In the agent's image:
 
 ```bash
-npm i -g hushtab@0.1.0
+npm i -g hushtab@0.2.0
 export HUSHTAB_URL=http://hushtab:8931 HUSHTAB_TOKEN=...
 hushtab open https://example.com
 ```
 
-Or run both from [`docker-compose.example.yml`](https://raw.githubusercontent.com/modestowicz/hushtab/v0.1.0/docker-compose.example.yml): download it and `seccomp-chrome.json` into one directory, replace the `agent` service with your agent's image, and run `HUSHTAB_TOKEN=$(openssl rand -hex 32) docker compose -f docker-compose.example.yml up -d` there.
+Or run both from [`docker-compose.example.yml`](https://raw.githubusercontent.com/modestowicz/hushtab/v0.2.0/docker-compose.example.yml): download it and `seccomp-chrome.json` into one directory, replace the `agent` service with your agent's image, and run `HUSHTAB_TOKEN=$(openssl rand -hex 32) docker compose -f docker-compose.example.yml up -d` there.
 
 Site files live on the agent's side, in the agent container's `~/.config/hushtab/sites/`: mount a volume there to keep them when the container is recreated.
 
@@ -139,6 +139,7 @@ Use `http://hushtab:8931` when the agent runs in a container. `docker exec husht
 | Command | |
 |---|---|
 | `search <query>` | Search the web (Ecosia) and print the results |
+| `images <query>` | Search for images (Ecosia) and print the first 10 |
 | `open <url>` | Open a page; starts the browser if needed |
 | `snapshot [ref] [--full]` | Print the page, or the part at `ref`; `--full` prints the whole page, without site views |
 | `find <text>` | Print only the page lines that contain the text |
@@ -153,7 +154,16 @@ Use `http://hushtab:8931` when the agent runs in a container. `docker exec husht
 | `skill` | Print the agent skill (`SKILL.md`) |
 | `serve` | Run a Hushtab server (see [the server in a container](#the-server-in-a-container)) |
 
-Every word after `search` is part of the query. A link that opens a new tab is followed automatically.
+Every word after `search` or `images` is part of the query. A link that opens a new tab is followed automatically.
+
+`images` prints each result as title, size and source domain, then the full image, a small thumbnail (left out when the server cannot read it) and the source page:
+
+```
+2. 50 Fox Facts & Secrets You Want To Know - Facts.net (1600×1024, facts.net)
+   image: https://facts.net/wp-content/uploads/2025/04/32-facts-about-red-fox-1743618912.jpg
+   thumb: https://tse1.mm.bing.net/th/id/OIP.Sa1SWVNw9er4AeUTJPF3kAHaEv?r=0&pid=Api&w=200&h=200
+   page: https://facts.net/fox-facts/
+```
 
 ## Page output
 
@@ -173,7 +183,7 @@ Every command that changes the page prints it:
 
 - Elements you can act on carry a ref (`e5`, `f2e127`) to pass to the next command. Interactive elements are `[role "name"]`, links are Markdown links.
 - **Main first.** When the page has one `main` landmark that holds more text than the rest of the page, only `main` and any open dialog are printed. The last line names the parts left out, with their refs: `snapshot <ref>` prints one, `snapshot --full` the whole page.
-- **Cookie consent rejected.** After `open`, `search`, `run` and `click` (not `fill`, `press`, `select` or `back`), a consent banner's reject button (a fixed list of names in several languages) is clicked, and the output says so: `(cookie banner rejected: "Reject all")`.
+- **Cookie consent rejected.** After `open`, `search`, `images`, `run` and `click` (not `fill`, `press`, `select` or `back`), a consent banner's reject button (a fixed list of names in several languages) is clicked, and the output says so: `(cookie banner rejected: "Reject all")`.
 - **Filtered.** Ad blocks are removed, a link repeated with the same `href` is kept once, and unnamed containers that cannot be clicked lose their refs.
 - **Site views.** On a page that a site file matches, only the site file's elements are printed.
 
@@ -198,7 +208,7 @@ match: https://b.example/search?*
 - [region "Results"]
 ```
 
-- The file name without `.md` is the site name. User files live in `~/.config/hushtab/sites/`. Built-in ones ship in `sites/` (`ecosia.md`, used by `search`); a user file overrides a built-in one of the same name. `hushtab sites` lists them.
+- The file name without `.md` is the site name. User files live in `~/.config/hushtab/sites/`. Built-in ones ship in `sites/` (`ecosia.md`, used by `search`, and `ecosia-images.md`, used by `images`); a user file overrides a built-in one of the same name. `hushtab sites` lists them.
 - `match` (optional): a URL pattern, `*` matches any characters. On a matching page, the page output (not `find` or `snapshot <ref>`) is the Keep view, waiting up to 10 s for its elements. Match only the pages the view is for: a whole-site pattern hides everything else on that site. Without `match`, the Keep view applies only to `run`.
 - `## Steps` (optional): `open <url>`, `fill <element> <text>`, `click <element>`, `select <element> <value>`, `press <key>`, `wait <element>` (up to 10 s). `{input}` is the `run` argument, URL-encoded in `open`.
 - `## Keep`: the elements to print, each with its content, in page order. `## Drop` (optional): elements removed from them.
@@ -269,6 +279,27 @@ Measured with `bench/web-fetch.js`: Claude Code sessions on Opus, 3 tasks (an ar
 - Where WebFetch is better: on open pages it costs less, because the main model reads a short answer and not the page. Hushtab uses fewer tokens in total, but more of them are the main model's, so it costs more.
 
 With 1 run per task these numbers are rough, and plan usage is read in whole percent.
+
+### Measured: image search
+
+Measured with `bench/image-search.js`: Claude Code sessions on Opus, 3 queries (an animal, a landmark, a product), 1 run each. The agent had to find a photo, check that it shows the subject, and answer with the direct image URL. Means per search:
+
+| | Claude WebSearch + WebFetch | Hushtab images |
+|---|---|---|
+| Time | 30.6 s | 11.1 s |
+| Tool calls | 4 | 3 |
+| Answer is an image URL | 3 of 3 | 3 of 3 |
+| Total tokens | 165.4k | 55.0k (-67%) |
+| Of them, a separate Haiku call | 107.8k | none |
+| Cost for 3 searches | $0.416 | $0.344 (-17%) |
+| 5-hour plan usage for 3 searches | +4 pp | +3 pp |
+
+- WebSearch has no image results. The agent searched for pages, fetched 1-3 pages (Wikimedia Commons, once a dead link) to find a file URL, then fetched the image file. It never saw the image: WebFetch gave it Haiku's description.
+- Hushtab gave 10 results in one call. The agent downloaded one 200 px thumbnail, looked at it as a picture, and answered with that result's full image URL.
+- Haiku's share is cheap ($0.065 of WebSearch's $0.416), so the saving in cost is smaller than in tokens: the Opus part alone was $0.350 against Hushtab's $0.344.
+- Without the thumbnail, the image is expensive. In a first run, where the bench prompt said only "download it", the agent downloaded the full image in 2 of 3 searches, and Hushtab cost $0.418, as much as WebSearch.
+
+With 1 run per query these numbers are rough, and plan usage is read in whole percent.
 
 ### Measured: catalogue pages
 

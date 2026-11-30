@@ -90,7 +90,7 @@ test('loadSites: a user file overrides a built-in one, an invalid file is skippe
   fs.writeFileSync(path.join(user, 'broken.md'), '# Broken\n## Keep\n- nope\n');
   fs.writeFileSync(path.join(user, 'notes.txt'), 'not a site');
   const { sites, errors } = loadSites([user, builtinDir]);
-  assert.deepStrictEqual(sites.map(s => [s.name, s.title]), [['ecosia', 'My Ecosia']]);
+  assert.deepStrictEqual(sites.map(s => [s.name, s.title]), [['ecosia', 'My Ecosia'], ['ecosia-images', 'Ecosia images']]);
   assert.deepStrictEqual(errors, [`${path.join(user, 'broken.md')}:3: expected an element line \`- [role "name"]\` or \`- [role]\``]);
   assert.strictEqual(siteFor(sites, 'https://www.ecosia.org/search?q=x')?.title, 'My Ecosia', 'user files match first');
   assert.strictEqual(siteFor(loadSites([builtinDir]).sites, 'https://www.ecosia.org/search?q=x')?.title, 'Ecosia search');
@@ -134,4 +134,11 @@ test('ecosia site file: within 5% of the old JS parser, the same 10 result URLs 
   assert.match(out, /\n\[Next\]\(\/search\?q=best%20hiking%20trails%20near%20Krak%C3%B3w&p=1\) f3e534$/);
   assert.doesNotMatch(out, /syndicatedsearch|\[button/);
   assert.strictEqual(keepView([{ role: 'heading', name: 'Just a moment...', level: 1, ref: 'e1' }], site), undefined, 'a bot check page is pending');
+});
+
+test('ecosia-images site file: opens the images page and waits for results', () => {
+  const site = /** @type {import('../lib/sites').Site} */ (loadSites([builtinDir]).sites.find(s => s.name === 'ecosia-images'));
+  assert.strictEqual(site.match, 'https://www.ecosia.org/images?*');
+  assert.deepStrictEqual(site.steps.map(s => [s.op, s.arg ?? s.element?.role]), [['open', 'https://www.ecosia.org/images?q={input}'], ['wait', 'article']]);
+  assert.strictEqual(siteFor(loadSites([builtinDir]).sites, 'https://www.ecosia.org/images?q=x')?.name, 'ecosia-images');
 });

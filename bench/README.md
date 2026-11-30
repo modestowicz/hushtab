@@ -1,6 +1,6 @@
 # Benchmarks
 
-Three benchmarks compare Claude Code's built-in web tools with `hushtab`. Each runs every task as a fresh headless Claude Code session (`claude -p`), so every run gives its own time, token and cost numbers. The shared session code is in `claude.js`.
+Four benchmarks compare Claude Code's built-in web tools with `hushtab`. Each runs every task as a fresh headless Claude Code session (`claude -p`), so every run gives its own time, token and cost numbers. The shared session code is in `claude.js`.
 
 ## Web search
 
@@ -47,6 +47,26 @@ node bench/web-fetch.js --modes webfetch --repeats 3   # one mode, 3 runs per ta
 ```
 
 One full run (2 modes x 3 tasks) used about 3 points of the 5-hour window.
+
+## Image search
+
+`image-search.js` compares WebSearch and WebFetch with `hushtab images`.
+
+| Mode | Tools | Prompt line |
+|---|---|---|
+| `web` | `WebSearch`, `WebFetch` | Use the WebSearch and WebFetch tools. |
+| `images` | `Bash` and `Read`, allowed only `Bash(hushtab:*)`, `Bash(curl:*)` and `Read`, with `skills/hushtab/SKILL.md` appended to the system prompt | Use hushtab to search for images. To look at an image, download its thumbnail into the current directory with curl and Read the file. |
+
+Both modes get the same 3 queries (in `QUERIES`): find a photo of the subject, check that it shows it, and reply with a JSON object `{ "image": "<direct URL>" }`.
+
+Score: correct, when the answer parses and its URL serves `content-type: image/*` (the scorer fetches the first KB with `curl`). The report shows the correct answers per mode.
+
+```bash
+DISPLAY=:99 node bench/image-search.js                 # both modes, 1 run per query
+node bench/image-search.js --modes images --repeats 3  # one mode, 3 runs per query
+```
+
+One full run (2 modes x 3 queries) used about 7 points of the 5-hour window on 2026-11-30: 4 for `web`, 3 for `images`.
 
 ## Catalogue
 
@@ -100,7 +120,7 @@ Do not use Claude anywhere else on the account during the run: other usage count
 Measured per run:
 
 - Speed: wall time, and `duration_ms` of the `result` event.
-- The benchmark's score (items, correct or fields).
+- The benchmark's score (items, correct, image URL or fields).
 - Tokens: input, cache write, cache read and output, summed over every model of the session (WebSearch and WebFetch run a separate Haiku call), and `total_cost_usd`.
 - Tool calls and denied tool calls.
 

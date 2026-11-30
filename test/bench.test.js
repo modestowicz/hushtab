@@ -172,3 +172,16 @@ test('catalogue site files parse and match their catalogue pages', () => {
     for (const t of pages) assert.ok(matchUrl(/** @type {string} */ (site.match), t.url), t.url);
   }
 });
+
+const imageBench = require('../bench/image-search');
+
+test('image-search scorer needs a JSON object with an http(s) image URL', () => {
+  assert.deepStrictEqual(imageBench.scorer('The image is at https://x.example/a.jpg'), { correct: false, failed: 'answer has no image URL' });
+  assert.deepStrictEqual(imageBench.scorer('{"image": "data:image/png;base64,AA"}'), { correct: false, failed: 'answer has no image URL' });
+  assert.deepStrictEqual(imageBench.scorer('```json\n{"url": "https://x.example/a.jpg"}\n```'), { correct: false, failed: 'answer has no image URL' });
+});
+
+test('image-search scorer skips an object without an image key', () => {
+  // An unreachable port: the scorer gets no content type, so the answer is found but not an image.
+  assert.deepStrictEqual(imageBench.scorer('{"note": "x"} {"image": "http://127.0.0.1:9/a.jpg"}'), { correct: false });
+});
