@@ -1,6 +1,6 @@
 {
   "name": "hushtab",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Web search, image search and page reading for LLM agents, in real Google Chrome, with compact Markdown output",
   "keywords": [
     "playwright",
