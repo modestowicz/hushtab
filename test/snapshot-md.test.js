@@ -93,6 +93,45 @@ test('headings, links, buttons and images', () => {
   ), '## Title e1\n[Docs](https://example.com/docs) e2 [https://example.com] e3 [button Save] e4 ![Logo] e5');
 });
 
+test('images: URL and size from the map, refs found in page order, output without the map unchanged', () => {
+  const tree = [
+    {"role":"img","name":"Shoe","ref":"e1"},
+    {"role":"img","name":"Logo","ref":"e2"},
+    {"role":"img","name":"Gone","ref":"e3"},
+    {"role":"link","name":"Trail shoe","ref":"e4","url":"/p/1","children":[{"role":"img","name":"Trail shoe photo","ref":"e5"}]},
+    {"role":"button","ref":"e6","children":[{"role":"paragraph","children":["Buy"]},{"role":"img","name":"Cart","ref":"e7"}]},
+  ];
+  const images = { e1: { url: 'https://a.b/shoe.jpg', width: 1200, height: 800 }, e2: { url: 'https://a.b/logo.svg' }, e5: { url: 'https://a.b/t.jpg', width: 330, height: 220 }, e7: { url: 'https://a.b/c.png', width: 16, height: 16 } };
+  /** @type {string[]} */
+  const found = [];
+  assert.strictEqual(snapshotToMarkdown(tree, { found }), '![Shoe] e1 ![Logo] e2 ![Gone] e3 [Trail shoe](/p/1) e4 e5 [button Buy Cart] e6 e7');
+  assert.deepStrictEqual(found, ['e1', 'e2', 'e3', 'e5', 'e7']);
+  assert.strictEqual(snapshotToMarkdown(tree, { images }),
+    '![Shoe](https://a.b/shoe.jpg) 1200x800 e1 ![Logo](https://a.b/logo.svg) e2 ![Gone] e3 [Trail shoe](/p/1) e4 e5 ![Trail shoe photo](https://a.b/t.jpg) 330x220 ' +
+    '[button Buy Cart] e6 e7 ![Cart](https://a.b/c.png) 16x16');
+});
+
+test('images: an empty link or button is looked up as an image, its image follows without a ref', () => {
+  const tree = [
+    {"role":"img","name":"Shoe","ref":"e1"},
+    {"role":"link","ref":"e2","url":"/p/1"},
+    {"role":"link","ref":"e3","url":"/p/2"},
+    {"role":"link","ref":"e4","url":"/p/3"},
+    {"role":"button","ref":"e5"},
+    {"role":"link","name":"Boots","ref":"e6","url":"/p/4"},
+    {"role":"img","name":"Logo","ref":"e7"},
+  ];
+  const images = { e2: { url: 'https://a.b/1.jpg', width: 600, height: 600 }, e3: { url: 'https://a.b/2.jpg' }, e5: { url: 'https://a.b/5.jpg', width: 40, height: 40 } };
+  /** @type {string[]} */
+  const found = [];
+  const plain = '![Shoe] e1 [](/p/1) e2 [](/p/2) e3 [](/p/3) e4 [button ] e5 [Boots](/p/4) e6 ![Logo] e7';
+  assert.strictEqual(snapshotToMarkdown(tree), plain);
+  assert.strictEqual(snapshotToMarkdown(tree, { found }), plain);
+  assert.deepStrictEqual(found, ['e1', 'e7', 'e2', 'e3', 'e4', 'e5'], 'images first, then empty links, each in page order');
+  assert.strictEqual(snapshotToMarkdown(tree, { images }),
+    '![Shoe] e1 [](/p/1) e2 ![](https://a.b/1.jpg) 600x600 [](/p/2) e3 ![](https://a.b/2.jpg) [](/p/3) e4 [button ] e5 ![](https://a.b/5.jpg) 40x40 [Boots](/p/4) e6 ![Logo] e7');
+});
+
 test('form controls with values and flags, focus mark', () => {
   assert.strictEqual(md(
     {"role":"textbox","name":"Name","active":true,"ref":"e1","text":"Ada"},

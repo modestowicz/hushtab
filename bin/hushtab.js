@@ -45,33 +45,40 @@ const usage = `Usage: hushtab <command> [args]
   run <site> [input]         run a site file's steps, e.g. a search form, and print its view
   sites                      list the site files
   skill                      print the agent skill (SKILL.md)
+  save <url...> --dir <folder> [--max <px>]  save images to files; --max resizes to a JPEG
   close                      close the browser
   serve                      run a Hushtab server (HUSHTAB_TOKEN, HUSHTAB_HOST, HUSHTAB_PORT)
 
+  --images  with open, snapshot, find, click, fill, select, press, back, run: image URLs and sizes
+
 Remote: set HUSHTAB_URL and HUSHTAB_TOKEN to use a Hushtab server instead of a local browser.`;
 
-/** Positional arity [min, max] and allowed flags. `rest`: the index of the text argument that takes the rest of the line. */
-const spec = /** @type {Record<string, { args: [number, number], flags?: string[], rest?: number }>} */ ({
+/**
+ * Positional arity [min, max], allowed flags and options that take a value.
+ * `rest`: the index of the text argument that takes the rest of the line.
+ */
+const spec = /** @type {Record<string, { args: [number, number], flags?: string[], options?: string[], rest?: number }>} */ ({
   search: { args: [1, Infinity], rest: 0 },
   images: { args: [1, Infinity], rest: 0 },
-  open: { args: [1, 1] },
-  snapshot: { args: [0, 1], flags: ['--full'] },
-  find: { args: [1, Infinity], rest: 0 },
-  click: { args: [1, 1] },
-  fill: { args: [2, Infinity], flags: ['--submit'], rest: 1 },
-  select: { args: [2, 2] },
-  press: { args: [1, 1] },
-  back: { args: [0, 0] },
-  run: { args: [1, Infinity], rest: 1 },
+  open: { args: [1, 1], flags: ['--images'] },
+  snapshot: { args: [0, 1], flags: ['--full', '--images'] },
+  find: { args: [1, Infinity], flags: ['--images'], rest: 0 },
+  click: { args: [1, 1], flags: ['--images'] },
+  fill: { args: [2, Infinity], flags: ['--submit', '--images'], rest: 1 },
+  select: { args: [2, 2], flags: ['--images'] },
+  press: { args: [1, 1], flags: ['--images'] },
+  back: { args: [0, 0], flags: ['--images'] },
+  run: { args: [1, Infinity], flags: ['--images'], rest: 1 },
   sites: { args: [0, 0] },
   skill: { args: [0, 0] },
+  save: { args: [1, 50], options: ['--dir', '--max'] },
   close: { args: [0, 0] },
   serve: { args: [0, 0], flags: ['--local'] },
 });
 
 /**
  * @param {string[]} argv arguments after the script name
- * @returns {{ help: true } | { error: string } | { command: string, args: string[], flags: Set<string> }}
+ * @returns {{ help: true } | { error: string } | { command: string, args: string[], flags: Set<string>, options: Record<string, string> }}
  */
 function parseArgs(argv) {
   // Help only as the first word or as the command's only argument: `search what does git -h do` is a query.
@@ -84,11 +91,19 @@ function parseArgs(argv) {
     return { error: `unknown command ${command}` };
   /** @type {Set<string>} */
   const flags = new Set();
+  /** @type {Record<string, string>} */
+  const options = {};
   /** @type {string[]} */
   const args = [];
-  for (const a of rest) {
+  for (let i = 0; i < rest.length; i++) {
+    const a = rest[i];
+    if (s.options?.includes(a)) {
+      // `--dir --max 330` is a missing value, not a folder named `--max`.
+      if (i + 1 >= rest.length || !rest[i + 1] || rest[i + 1].startsWith('--'))
+        return { error: `${a} needs a value` };
+      options[a] = rest[++i];
     // Free text keeps its words as typed (`python -django`, a password `-Secret1`): only the command's own flags are flags.
-    if (s.rest !== undefined ? s.flags?.includes(a) : /^--?[a-z]/i.test(a)) {
+    } else if (s.rest !== undefined ? s.flags?.includes(a) : /^--?[a-z]/i.test(a)) {
       if (!s.flags?.includes(a))
         return { error: `${command} takes no ${a} option` };
       flags.add(a);
@@ -101,7 +116,14 @@ function parseArgs(argv) {
   // The text argument takes every remaining word, so it needs no quotes.
   if (s.rest !== undefined && args.length > s.rest)
     args.splice(s.rest, Infinity, args.slice(s.rest).join(' '));
-  return { command, args, flags };
+  if (command === 'save') {
+    if (options['--dir'] === undefined)
+      return { error: 'save needs --dir <folder>' };
+    const max = options['--max'];
+    if (max !== undefined && !(/^\d{2,4}$/.test(max) && Number(max) >= 16 && Number(max) <= 4096))
+      return { error: `--max must be a whole number from 16 to 4096, not ${max}` };
+  }
+  return { command, args, flags, options };
 }
 
 /** An expected failure: printed as one line, without a stack. */
@@ -287,29 +309,109 @@ async function runSite(server, site, input) {
  * Renders a page result. A site view that matched but found none of its Keep elements yet is polled until it does.
  * @param {{ base: string, token: string, remote: boolean }} server
  * @param {{ message?: string, url?: string, title?: string, tree?: any[] }} result
- * @param {{ full?: boolean, ref?: string, sites?: import('../lib/sites').Site[], site?: import('../lib/sites').Site }} options
- * `site` is the view after `run`; otherwise the first of `sites` that matches the URL
+ * @param {{ full?: boolean, ref?: string, sites?: import('../lib/sites').Site[], site?: import('../lib/sites').Site, images?: boolean }} options
+ * `site` is the view after `run`; otherwise the first of `sites` that matches the URL. `images` adds image URLs and sizes, as a site file's `images: on` does.
  */
-async function render(server, result, { full = false, ref, sites = [], site } = {}) {
-  /** @param {typeof result} r */
-  const view = r => {
+async function render(server, result, { full = false, ref, sites = [], site, images = false } = {}) {
+  /** @param {typeof result} r @param {{ images?: import('../lib/snapshot-md').Images }} [options] */
+  const view = (r, options) => {
+    /** @type {string[]} refs of the images printed */
+    const found = [];
+    const imageOptions = { ...options, found };
     if (ref) {
       const node = findRef(r.tree ?? [], ref);
       if (!node)
         throw new CliError(`ref ${ref} not found: run snapshot for current refs`);
-      return { page: snapshotToMarkdown([node]) || `(ref ${ref} has no visible content)`, pending: false };
+      return { page: snapshotToMarkdown([node], imageOptions) || `(ref ${ref} has no visible content)`, pending: false, images, found };
     }
     // The run's view, unless the steps ended on a page its match does not cover (a login or error page).
     const s = full ? undefined : site && (!site.match || (r.url && matchUrl(site.match, r.url))) ? site : siteFor(sites, r.url);
-    const kept = s && keepView(r.tree ?? [], s);
-    return { page: kept ?? snapshotToMarkdown(r.tree ?? [], { main: !full }), pending: !!s && !kept };
+    const kept = s && keepView(r.tree ?? [], s, imageOptions);
+    return { page: kept ?? snapshotToMarkdown(r.tree ?? [], { main: !full, ...imageOptions }), pending: !!s && !kept, images: images || !!(kept && s.images), found };
   };
   let last = { ...result, ...view(result) };
   // The action already ran: a failed poll keeps the last good page, marked as not finished, so the agent does not repeat it.
   if (last.pending)
     last = await waitForParser({ run: async () => { const r = await call(server, 'snapshot', []); return { ...r, ...view(r) }; } }).catch(() => last);
+  if (last.images) {
+    const unique = [...new Set(last.found)];
+    if (unique.length > 200)
+      console.error(`hushtab: image URLs only for the first 200 of ${unique.length} images and empty links`);
+    const refs = unique.slice(0, 200);
+    // An older server has no `imageinfo` (400): the page prints without image URLs.
+    const info = refs.length && /** @type {{ images?: import('../lib/snapshot-md').Images }} */ (await call(server, 'imageinfo', refs).catch(e => {
+      console.error(`hushtab: image URLs left out: ${e.message}`);
+      return {};
+    })).images;
+    if (info)
+      last = { ...last, ...view(last, { images: info }) };
+  }
   const note = last.pending ? `\n(page did not finish loading in ${TIMEOUT_MS / 1000} s)` : '';
   return { header: `${result.message ? result.message + '\n' : ''}### Page\n- URL: ${last.url}\n- Title: ${last.title}\n`, page: last.page + note };
+}
+
+const extensions = /** @type {Record<string, string>} */ ({ 'image/jpeg': '.jpg', 'image/png': '.png', 'image/gif': '.gif', 'image/webp': '.webp', 'image/avif': '.avif', 'image/svg+xml': '.svg' });
+
+/**
+ * Writes an image under a name from its URL, never over an existing file: `shoe.jpg`, then `shoe-2.jpg`, …
+ * The name has no path separator, so the file stays in `dir`.
+ * @param {string} dir @param {string} url @param {string} type @param {Buffer} data
+ * @returns {string} the file name
+ */
+function saveFile(dir, url, type, data) {
+  const segment = new URL(url).pathname.split('/').pop() ?? '';
+  let decoded;
+  try {
+    decoded = decodeURIComponent(segment);
+  } catch {
+    decoded = segment;
+  }
+  const base = decoded.replace(/\.[^.]*$/, '').replace(/[^A-Za-z0-9._-]/g, '-').slice(0, 80) || 'image';
+  const ext = extensions[type] ?? '.img';
+  for (let n = 1; ; n++) {
+    const name = `${base}${n > 1 ? `-${n}` : ''}${ext}`;
+    const file = path.join(dir, name);
+    let fd;
+    try {
+      fd = fs.openSync(file, 'wx');
+    } catch (e) {
+      if (e.code !== 'EEXIST')
+        throw e;
+      continue;
+    }
+    // A failed write (disk full) removes its own file, so no truncated image keeps the name.
+    try {
+      fs.writeFileSync(fd, data);
+    } catch (e) {
+      fs.rmSync(file, { force: true });
+      throw e;
+    } finally {
+      fs.closeSync(fd);
+    }
+    return name;
+  }
+}
+
+/**
+ * One server call per URL, so a failure loses only its own line.
+ * @param {string[]} urls @param {string} dir @param {string} max
+ */
+async function save(urls, dir, max) {
+  fs.mkdirSync(dir, { recursive: true });
+  const server = /** @type {NonNullable<Awaited<ReturnType<typeof connect>>>} */ (await connect(true));
+  for (const url of urls) {
+    try {
+      const r = /** @type {{ data: string, type: string, width?: number, height?: number, date?: string }} */ (/** @type {unknown} */ (await call(server, 'save', [url, max])));
+      const data = Buffer.from(r.data ?? '', 'base64');
+      if (!data.length)
+        throw new Error('empty image');
+      const name = saveFile(dir, url, r.type, data);
+      console.log([name, r.width && `${r.width}x${r.height}`, r.date && `date:${r.date}`, `src:${url}`].filter(Boolean).join(' '));
+    } catch (e) {
+      console.log(`error: ${e.message} src:${url}`);
+      process.exitCode = 1;
+    }
+  }
 }
 
 /** @param {ReturnType<typeof parseArgs>} parsed */
@@ -318,12 +420,14 @@ async function main(parsed) {
     return console.log(usage);
   if ('error' in parsed)
     throw new CliError(`${parsed.error}\n\n${usage}`);
-  const { command, args, flags } = parsed;
+  const { command, args, flags, options } = parsed;
 
   if (command === 'serve')
     return serve(flags.has('--local'));
   if (command === 'skill')
     return console.log(fs.readFileSync(path.join(__dirname, '../skills/hushtab/SKILL.md'), 'utf-8').trimEnd());
+  if (command === 'save')
+    return save(args, options['--dir'], options['--max'] ?? '');
 
   const { sites, errors } = loadSites();
   for (const e of errors)
@@ -362,6 +466,7 @@ async function main(parsed) {
   const failed = 'failed' in result && result.failed;
   const { header, page } = await render(server, result, {
     full: flags.has('--full') || command === 'find', ref: command === 'snapshot' ? args[0] : undefined, sites: failed ? [] : sites, site: failed ? undefined : site,
+    images: flags.has('--images'),
   });
   if (failed)
     process.exitCode = 1;
@@ -414,4 +519,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { parseArgs };
+module.exports = { parseArgs, saveFile };

@@ -15,6 +15,7 @@ const os = require('os');
 const path = require('path');
 const { execFile } = require('child_process');
 const { launch } = require('../../lib/browser');
+const { withExifDate } = require('../fixtures/exif-jpeg');
 
 const home = `<title>Fixture</title><h1>Fixture</h1>
 <a href="/two">Go two</a> <a href="/two" target="_blank">New tab</a>
@@ -24,8 +25,35 @@ const home = `<title>Fixture</title><h1>Fixture</h1>
 <p id="out">Nothing</p>
 <a href="/full.png"><img src="/thumb.png" alt="Pic"></a> <a href="/inline.png"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Inline"></a>`;
 
+const gif = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+// /img/<name>.svg?w=&h= serves an SVG of that size.
+const imagesPage = `<title>Images</title><main><h1>Images</h1>
+<img src="/img/plain.svg?w=40&h=20" alt="Plain">
+<img src="/img/s.svg?w=100&h=50" srcset="/img/s.svg?w=100&h=50 100w, /img/s.svg?w=800&h=400 800w, /img/s.svg?w=200&h=100 200w" alt="Set">
+<picture><source srcset="/img/p.svg?w=300&h=100 1x, /img/p.svg?w=600&h=200 2x"><img src="/img/p.svg?w=300&h=100" alt="Picture"></picture>
+<img src="/img/x1.svg?w=20&h=10" srcset="/img/x2.svg?w=40&h=20 2x" alt="Double">
+<img src="${gif}" data-src="/img/lazy.svg?w=500&h=250" width="500" height="250" alt="Lazy">
+<img src="${gif}" alt="Inline">
+<img src="/img/spacer.svg?w=1&h=1" width="500" height="250" alt="Spacer">
+<img src="${gif}" srcset="${gif} 1x" data-srcset="/img/c.svg?w=400&h=100 400w, /img/c,w_900.svg?w=900&h=300 900w" width="300" height="100" alt="Comma">
+<picture><source media="(max-width: 10px)" srcset="/img/m.svg?w=2000&h=2000 2000w"><img src="/img/d.svg?w=50&h=20" srcset="/img/d.svg?w=50&h=20 50w" alt="Media"></picture>
+<a href="/l/empty"><img src="/img/le.svg?w=300&h=200" alt=""></a>
+<a href="/l/noalt"><img src="/img/ln.svg?w=310&h=200"></a>
+<a href="/l/two"><img src="/img/badge.svg?w=16&h=16" alt=""><img src="/img/photo.svg?w=320&h=200" alt=""></a>
+<figure><a href="/l/fig"><img src="/img/fig.svg?w=330&h=200" alt=""></a><figcaption>Fig caption</figcaption></figure>
+<a href="/l/text">Text only</a>
+<a href="/l/lazy"><img src="${gif}" data-src="/img/ll.svg?w=340&h=200" width="340" height="200" alt=""></a>
+<a href="/l/unrendered">x<img src="/img/u1.svg?w=10&h=10" alt="" style="width:0;height:0"><img src="/img/u2.svg?w=350&h=200" alt="" style="width:0;height:0"></a>
+</main>`;
+
+// For save: a 120x80 JPEG with an EXIF date, and a 2x2 PNG shown on the page.
+const photo = withExifDate(Buffer.from('/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCABQAHgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwChRRRXmn0QUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQB/9k=', 'base64'), '2024:06:12 10:20:30');
+const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP8z8DAwMDAxMDAwMDAAAANHQEDasKb6QAAAABJRU5ErkJggg==', 'base64');
+/** Requests to /save/, with the headers save must send. @type {{ url: string, referer?: string, dest?: string | string[] }[]} */
+const saveRequests = [];
+
 /**
- * Ref of the first node with this role and name.
+ * Ref of the first node with this role and name, or with this URL (a link with no name).
  * @param {any} tree @param {string} role @param {string} name @returns {string}
  */
 function ref(tree, role, name) {
@@ -33,7 +61,7 @@ function ref(tree, role, name) {
     for (const node of nodes ?? []) {
       if (typeof node !== 'object')
         continue;
-      if (node.role === role && node.name === name)
+      if (node.role === role && (node.name === name || node.url === name))
         return node.ref;
       const inner = found(node.children);
       if (inner)
@@ -59,6 +87,24 @@ async function fixtureServer(host) {
       return res.end(`<title>Consent</title><main><h1>Article</h1></main>
 <div role="dialog" aria-label="Cookies"><p>We use cookies</p><button>Accept all</button>
 <button onclick="this.parentNode.remove(); document.querySelector('h1').textContent = 'Article, rejected'">Reject all</button></div>`);
+    if (req.url?.startsWith('/img/')) {
+      const q = new URL(req.url, 'http://x').searchParams;
+      res.setHeader('content-type', 'image/svg+xml');
+      return res.end(`<svg xmlns="http://www.w3.org/2000/svg" width="${Number(q.get('w'))}" height="${Number(q.get('h'))}"/>`);
+    }
+    if (req.url?.startsWith('/save/')) {
+      saveRequests.push({ url: req.url, referer: req.headers.referer, dest: req.headers['sec-fetch-dest'] });
+      if (req.url === '/save/page')
+        return res.end('<title>Save</title><main><h1>Save</h1><img src="/save/shown.png" alt="Shown"></main>');
+      if (req.url === '/save/shown.png' || req.url === '/save/photo.jpg') {
+        res.setHeader('content-type', req.url.endsWith('.png') ? 'image/png' : 'image/jpeg');
+        return res.end(req.url.endsWith('.png') ? png : photo);
+      }
+      res.statusCode = 404;
+      return res.end('not found');
+    }
+    if (req.url === '/images')
+      return res.end(imagesPage);
     if (req.url === '/three')
       return res.end('<title>Three</title><h1>Page three</h1>');
     if (req.url === '/two')
@@ -122,6 +168,52 @@ test('browser actions work under Patchright', { skip: !process.env.HUSHTAB_E2E, 
   assert.strictEqual((await browser.snapshot()).url, `${base}/`);
   assert.match(text((await browser.snapshot()).tree), /"url":"\/full.png"/, 'the tree has the raw href');
   assert.deepStrictEqual(await browser.thumbs(), { thumbs: { '/full.png': `${base}/thumb.png` } }, 'keyed by the raw href; data: images are left out');
+
+  page = await browser.open(`${base}/images`);
+  const refs = { plain: ref(page.tree, 'img', 'Plain'), set: ref(page.tree, 'img', 'Set'), picture: ref(page.tree, 'img', 'Picture'), double: ref(page.tree, 'img', 'Double'), lazy: ref(page.tree, 'img', 'Lazy'), inline: ref(page.tree, 'img', 'Inline'), spacer: ref(page.tree, 'img', 'Spacer'), comma: ref(page.tree, 'img', 'Comma'), media: ref(page.tree, 'img', 'Media') };
+  const { images } = await browser.imageinfo(...Object.values(refs), ref(page.tree, 'heading', 'Images'), 'e9999');
+  assert.deepStrictEqual(images, {
+    [refs.plain]: { url: `${base}/img/plain.svg?w=40&h=20`, width: 40, height: 20 },
+    [refs.set]: { url: `${base}/img/s.svg?w=800&h=400`, width: 800, height: 400 },
+    [refs.picture]: { url: `${base}/img/p.svg?w=600&h=200`, width: 600, height: 200 },
+    // `src` is the 1x candidate: the 2x size is its natural size doubled.
+    [refs.double]: { url: `${base}/img/x2.svg?w=40&h=20`, width: 40, height: 20 },
+    [refs.lazy]: { url: `${base}/img/lazy.svg?w=500&h=250`, width: 500, height: 250 },
+    [refs.comma]: { url: `${base}/img/c,w_900.svg?w=900&h=300`, width: 900, height: 300 },
+    [refs.media]: { url: `${base}/img/d.svg?w=50&h=20`, width: 50, height: 20 },
+  }, 'the heading, the data: image, the spacer and a stale ref are left out; data-srcset replaces a placeholder srcset; a source for another media is skipped');
+  // Images with alt="" or none have no node: a link around them gives its largest image.
+  const links = Object.fromEntries(['empty', 'noalt', 'two', 'fig', 'text', 'lazy', 'unrendered'].map(n => [n, ref(page.tree, 'link', `/l/${n}`)]));
+  assert.deepStrictEqual((await browser.imageinfo(...Object.values(links))).images, {
+    [links.empty]: { url: `${base}/img/le.svg?w=300&h=200`, width: 300, height: 200 },
+    [links.noalt]: { url: `${base}/img/ln.svg?w=310&h=200`, width: 310, height: 200 },
+    [links.two]: { url: `${base}/img/photo.svg?w=320&h=200`, width: 320, height: 200 },
+    [links.fig]: { url: `${base}/img/fig.svg?w=330&h=200`, width: 330, height: 200 },
+    [links.lazy]: { url: `${base}/img/ll.svg?w=340&h=200`, width: 340, height: 200 },
+    [links.unrendered]: { url: `${base}/img/u1.svg?w=10&h=10`, width: 10, height: 10 },
+  }, 'the photo wins over the badge; with none rendered, the first; a link with text only is left out');
+  await assert.rejects(browser.imageinfo('e1 >> css=body'), /invalid ref/);
+
+  page = await browser.open(`${base}/save/page`);
+  saveRequests.length = 0;
+  let saved = await browser.save(`${base}/save/shown.png`, '');
+  assert.deepStrictEqual(saved, { data: png.toString('base64'), type: 'image/png', width: 2, height: 2 });
+  assert.deepStrictEqual(saveRequests, [], 'an image the page loaded is read from its resources, with no request');
+  saved = await browser.save(`${base}/save/photo.jpg`, '');
+  assert.deepStrictEqual(saved, { data: photo.toString('base64'), type: 'image/jpeg', width: 120, height: 80, date: '2024-06-12' }, 'the original bytes');
+  assert.deepStrictEqual(saveRequests, [{ url: '/save/photo.jpg', referer: `${base}/save/page`, dest: 'image' }], 'an image request from the page');
+  assert.strictEqual((await browser.save(`${base}/save/shown.png#frag`, '')).width, 2, 'the fragment is ignored');
+  saved = await browser.save(`${base}/save/photo.jpg`, '50');
+  assert.deepStrictEqual({ ...saved, data: undefined }, { data: undefined, type: 'image/jpeg', width: 50, height: 33, date: '2024-06-12' });
+  assert.deepStrictEqual([...Buffer.from(saved.data, 'base64').subarray(0, 3)], [0xff, 0xd8, 0xff], 'a JPEG');
+  assert.strictEqual((await browser.save(`${base}/save/shown.png`, '50')).width, 2, 'never enlarged');
+  await assert.rejects(browser.save(`${base}/save/missing.png`, ''), /^Error: HTTP 404$/);
+  await assert.rejects(browser.save(`${base}/save/page`, ''), /^Error: not an image: text\/html$/);
+  await assert.rejects(browser.save('http://127.0.0.1:1/x.png', ''), /^Error: request failed: net::ERR_UNSAFE_PORT$/, 'a failed request ends at once');
+  await assert.rejects(browser.save(`${base}/save/shown.png`, '8'), /invalid max/);
+  await assert.rejects(browser.save('file:///etc/passwd', ''), /not an http\(s\) URL/);
+  const after = await browser.snapshot();
+  assert.deepStrictEqual([after.url, after.tree], [page.url, page.tree], 'the page is unchanged');
 });
 
 test('the hushtab CLI drives the browser through a server', { skip: !process.env.HUSHTAB_E2E, timeout: 300_000 }, async t => {

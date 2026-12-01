@@ -25,6 +25,8 @@ function stubBrowser() {
   };
   const browser = Object.fromEntries(['open', 'click', 'fill', 'select', 'press', 'back', 'snapshot'].map(n => [n, action(n)]));
   browser.thumbs = async () => (calls.push(['thumbs']), { thumbs: { 'https://example.com/a.jpg': 'https://example.com/a-small.jpg' } });
+  browser.imageinfo = async (...refs) => (calls.push(['imageinfo', ...refs]), { images: { e1: { url: 'https://example.com/a.jpg', width: 10, height: 5 } } });
+  browser.save = async (...args) => (calls.push(['save', ...args]), { data: 'AA==', type: 'image/png', width: 1, height: 1 });
   let dead = false;
   browser.close = async () => { closed++; };
   browser.closed = () => dead;
@@ -92,6 +94,24 @@ test('thumbs returns the image map and takes no arguments', async t => {
   assert.deepStrictEqual(calls, [], 'a refused request never reaches the browser');
   assert.deepStrictEqual((await post({ name: 'thumbs' })).body, { ok: true, thumbs: { 'https://example.com/a.jpg': 'https://example.com/a-small.jpg' } });
   assert.deepStrictEqual(calls, [['thumbs']]);
+});
+
+test('imageinfo returns the image map and takes 1 to 200 refs', async t => {
+  const { post, calls } = await start(t);
+  for (const args of [[], Array(201).fill('e1'), ['e1', true]])
+    assert.strictEqual((await post({ name: 'imageinfo', args })).status, 400, `${args.length} args`);
+  assert.deepStrictEqual(calls, [], 'a refused request never reaches the browser');
+  assert.deepStrictEqual((await post({ name: 'imageinfo', args: ['e1', 'e2'] })).body, { ok: true, images: { e1: { url: 'https://example.com/a.jpg', width: 10, height: 5 } } });
+  assert.deepStrictEqual(calls, [['imageinfo', 'e1', 'e2']]);
+});
+
+test('save takes a URL and a max size, as strings', async t => {
+  const { post, calls } = await start(t);
+  for (const args of [[], ['https://example.com/a.png'], ['https://example.com/a.png', '', ''], ['https://example.com/a.png', true]])
+    assert.strictEqual((await post({ name: 'save', args })).status, 400, JSON.stringify(args));
+  assert.deepStrictEqual(calls, [], 'a refused request never reaches the browser');
+  assert.deepStrictEqual((await post({ name: 'save', args: ['https://example.com/a.png', '50'] })).body, { ok: true, data: 'AA==', type: 'image/png', width: 1, height: 1 });
+  assert.deepStrictEqual(calls, [['save', 'https://example.com/a.png', '50']]);
 });
 
 test('commands run one at a time', async t => {

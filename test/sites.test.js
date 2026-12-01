@@ -50,12 +50,15 @@ test('parseSite: a valid file', () => {
   assert.deepStrictEqual(site.drop.map(k => [k.role, k.name]), [['button', undefined]]);
   // Without frontmatter and steps: a view for `run` only.
   assert.deepStrictEqual(parseSite('# T\n## Keep\n- [main]\n', 'v.md').match, undefined);
+  assert.strictEqual(parseSite('# T\n## Keep\n- [main]\n', 'v.md').images, undefined);
+  assert.strictEqual(parseSite('---\nimages: on\nmatch: x\n---\n# T\n## Keep\n- [main]\n', 'v.md').images, true);
 });
 
 test('parseSite: every error names the file and line', () => {
   const bad = (/** @type {string} */ source, /** @type {RegExp} */ error) => assert.throws(() => parseSite(source, 'f.md'), error, source);
   bad('---\nmatch: x\n', /^Error: f\.md:1: frontmatter is not closed/);
   bad('---\nurl: x\n---\n# T\n## Keep\n- [main]', /^Error: f\.md:2: the frontmatter takes only/);
+  bad('---\nmatch: x\nimages: yes\n---\n# T\n## Keep\n- [main]', /^Error: f\.md:3: images takes only on/);
   bad('Hello\n# T', /^Error: f\.md:1: expected the `# Title` heading/);
   bad('# T\nsome text', /^Error: f\.md:2: expected ## Steps or ## Keep/);
   bad('# T\n## Notes', /^Error: f\.md:2: unknown section "## Notes"/);
@@ -110,6 +113,13 @@ test('keepView: kept elements in page order, block headers cut, Drop removed, un
   ];
   assert.strictEqual(keepView(tree, site), '(B item lookup view; `snapshot --full` shows the whole page)\n[searchbox "Search products": shoes] e5\n[Red shoes](/p/1) e8');
   assert.strictEqual(keepView([tree[0]], site), undefined);
+  // Only the kept region's images are found and get URLs.
+  const withImages = [{ role: 'img', name: 'Logo', ref: 'e3' }, { ...tree[2], children: [...tree[2].children, { role: 'img', name: 'Red shoes photo', ref: 'e10' }] }];
+  /** @type {string[]} */
+  const found = [];
+  keepView(withImages, site, { found });
+  assert.deepStrictEqual(found, ['e10']);
+  assert.match(/** @type {string} */ (keepView(withImages, site, { images: { e10: { url: 'https://b.example/1.jpg', width: 600, height: 400 } } })), /\[Red shoes\]\(\/p\/1\) e8 !\[Red shoes photo\]\(https:\/\/b\.example\/1\.jpg\) 600x400 e10$/);
   // Not inside iframes (ads); a childless kept block and a clickable one keep their header line and ref.
   assert.strictEqual(keepView([{ role: 'iframe', ref: 'e1', children: [{ role: 'region', name: 'Results', ref: 'e2', children: [{ role: 'link', name: 'Ad', ref: 'e3', url: '/ad' }] }] }], site), undefined);
   const card = parseSite('# Cards\n## Keep\n- [article]\n- [row "Total: 42"]\n', 'c.md');

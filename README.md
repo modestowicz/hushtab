@@ -21,10 +21,10 @@ Pick where Chrome runs. The agent always runs the same `hushtab` commands; only 
 | Case | Chrome runs | Install on the agent's side | `HUSHTAB_URL` |
 |---|---|---|---|
 | [Local](#local) | on the agent's machine | `npm i -g hushtab patchright-core@1.64.3` | unset |
-| [Local agent, server in a container](#local-agent-server-in-a-container) | in a container on the same machine | `npm i -g hushtab@0.2.0` | `http://127.0.0.1:8931` |
-| [Agent in a container, server in another container](#agent-in-a-container-server-in-another-container) | in a container next to the agent's | `npm i -g hushtab@0.2.0` | `http://hushtab:8931` |
+| [Local agent, server in a container](#local-agent-server-in-a-container) | in a container on the same machine | `npm i -g hushtab@0.3.0` | `http://127.0.0.1:8931` |
+| [Agent in a container, server in another container](#agent-in-a-container-server-in-another-container) | in a container next to the agent's | `npm i -g hushtab@0.3.0` | `http://hushtab:8931` |
 
-All cases need Node 20 or later on the agent's side. Use the same version for the `hushtab` package and the server image: the container commands below pin both to 0.2.0.
+All cases need Node 20 or later on the agent's side. Use the same version for the `hushtab` package and the server image: the container commands below pin both to 0.3.0.
 
 ### Local
 
@@ -45,16 +45,16 @@ The first browser command starts a local Hushtab server and Chrome in the backgr
 Chrome runs in a container, so pages never run on the agent's machine. The container publishes its port on `127.0.0.1` only:
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/modestowicz/hushtab/v0.2.0/seccomp-chrome.json
+curl -fsSLO https://raw.githubusercontent.com/modestowicz/hushtab/v0.3.0/seccomp-chrome.json
 export HUSHTAB_TOKEN=$(openssl rand -hex 32)
 docker run -d --name hushtab -p 127.0.0.1:8931:8931 --shm-size=1g --security-opt seccomp=seccomp-chrome.json \
-  -e HUSHTAB_TOKEN -v hushtab-profiles:/home/hushtab/.cache ghcr.io/modestowicz/hushtab:0.2.0
+  -e HUSHTAB_TOKEN -v hushtab-profiles:/home/hushtab/.cache ghcr.io/modestowicz/hushtab:0.3.0
 ```
 
 On the agent's side, install only the client (it downloads no browser and no driver) and point it at the server:
 
 ```bash
-npm i -g hushtab@0.2.0
+npm i -g hushtab@0.3.0
 export HUSHTAB_URL=http://127.0.0.1:8931   # and HUSHTAB_TOKEN from above
 hushtab open https://example.com
 ```
@@ -64,22 +64,22 @@ hushtab open https://example.com
 Both containers join one user-defined Docker network, and the server publishes no port. The agent reaches it by its container name:
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/modestowicz/hushtab/v0.2.0/seccomp-chrome.json
+curl -fsSLO https://raw.githubusercontent.com/modestowicz/hushtab/v0.3.0/seccomp-chrome.json
 export HUSHTAB_TOKEN=$(openssl rand -hex 32)
 docker network create hushtab-net
 docker run -d --name hushtab --network hushtab-net --shm-size=1g --security-opt seccomp=seccomp-chrome.json \
-  -e HUSHTAB_TOKEN -v hushtab-profiles:/home/hushtab/.cache ghcr.io/modestowicz/hushtab:0.2.0
+  -e HUSHTAB_TOKEN -v hushtab-profiles:/home/hushtab/.cache ghcr.io/modestowicz/hushtab:0.3.0
 ```
 
 Start the agent's container with `--network hushtab-net`, or connect a running one with `docker network connect hushtab-net <agent-container>`. In a dev container built from an image or a Dockerfile, add `"runArgs": ["--network=hushtab-net"]` to `devcontainer.json` (the network must exist first). In the agent's image:
 
 ```bash
-npm i -g hushtab@0.2.0
+npm i -g hushtab@0.3.0
 export HUSHTAB_URL=http://hushtab:8931 HUSHTAB_TOKEN=...
 hushtab open https://example.com
 ```
 
-Or run both from [`docker-compose.example.yml`](https://raw.githubusercontent.com/modestowicz/hushtab/v0.2.0/docker-compose.example.yml): download it and `seccomp-chrome.json` into one directory, replace the `agent` service with your agent's image, and run `HUSHTAB_TOKEN=$(openssl rand -hex 32) docker compose -f docker-compose.example.yml up -d` there.
+Or run both from [`docker-compose.example.yml`](https://raw.githubusercontent.com/modestowicz/hushtab/v0.3.0/docker-compose.example.yml): download it and `seccomp-chrome.json` into one directory, replace the `agent` service with your agent's image, and run `HUSHTAB_TOKEN=$(openssl rand -hex 32) docker compose -f docker-compose.example.yml up -d` there.
 
 Site files live on the agent's side, in the agent container's `~/.config/hushtab/sites/`: mount a volume there to keep them when the container is recreated.
 
@@ -149,12 +149,13 @@ Use `http://hushtab:8931` when the agent runs in a container. `docker exec husht
 | `press <key>` | Press a key: `Enter`, `Escape`, `ArrowDown` |
 | `back` | Go back; on a new tab without history, close it |
 | `run <site> [input]` | Run a site file's steps and print its view |
+| `save <url...> --dir <folder> [--max <px>]` | Save up to 50 images to files; `--max` (16–4096) resizes to a JPEG of at most that many pixels on the longer side |
 | `sites` | List the site files |
 | `close` | Close the browser |
 | `skill` | Print the agent skill (`SKILL.md`) |
 | `serve` | Run a Hushtab server (see [the server in a container](#the-server-in-a-container)) |
 
-Every word after `search` or `images` is part of the query. A link that opens a new tab is followed automatically.
+Every word after `search` or `images` is part of the query. A link that opens a new tab is followed automatically. `--images` on `open`, `snapshot`, `find`, `click`, `fill`, `select`, `press`, `back` and `run` adds image URLs and sizes to the page output (see [images on a page](#images-on-a-page)).
 
 `images` prints each result as title, size and source domain, then the full image, a small thumbnail (left out when the server cannot read it) and the source page:
 
@@ -164,6 +165,30 @@ Every word after `search` or `images` is part of the query. A link that opens a 
    thumb: https://tse1.mm.bing.net/th/id/OIP.Sa1SWVNw9er4AeUTJPF3kAHaEv?r=0&pid=Api&w=200&h=200
    page: https://facts.net/fox-facts/
 ```
+
+### Images on a page
+
+With `--images`, each image line gives the image's URL (the largest `srcset` candidate, or the real source of a lazy image) and its size in pixels when known, so icons and logos can be dropped by size. A link around an image lists it after its own refs. Then `save` writes the images you pick:
+
+```
+$ hushtab open https://www.ikea.com/gb/en/cat/tables-chairs-fu002/ --images
+...
+- [An acacia/black SKOGSTA table](https://www.ikea.com/gb/en/cat/skogsta-series-60753/) e205 e207 ![An acacia/black SKOGSTA table](https://www.ikea.com/ext/ingkadam/m/4a12099bb03c48b0/original/PH195944.JPG?f=sg) 1600x2129
+- [A white/white VIHALS table](https://www.ikea.com/gb/en/cat/vihals-dining-room-series-700641/) e215 e217 ![A white/white VIHALS table](https://www.ikea.com/ext/ingkadam/m/4e389e8b94be7fad/original/PE994318.jpg?r=3:4&p=0.2,0.5&f=sg) 1600x2129
+...
+$ hushtab save 'https://www.ikea.com/ext/ingkadam/m/4a12099bb03c48b0/original/PH195944.JPG?f=sg' 'https://www.ikea.com/ext/ingkadam/m/4e389e8b94be7fad/original/PE994318.jpg?r=3:4&p=0.2,0.5&f=sg' --dir /tmp/imgs --max 330
+PH195944.jpg 248x330 src:https://www.ikea.com/ext/ingkadam/m/4a12099bb03c48b0/original/PH195944.JPG?f=sg
+PE994318.jpg 248x330 src:https://www.ikea.com/ext/ingkadam/m/4e389e8b94be7fad/original/PE994318.jpg?r=3:4&p=0.2,0.5&f=sg
+```
+
+- URLs are looked up for the first 200 images of the output, then for empty links; past 200, stderr says so and the rest print without URLs.
+- On this page, `--images` printed 65 images and made the output 49.5k characters instead of 36.7k. Without the switch the output is unchanged.
+- `save` reads each image through Chrome, in the current tab. An image the page already loaded is read from the page, with no new request. Any other image is requested as the page would request it: with the page as Referer and the browser's cookies. Open a page on the image's site first: sites that refuse foreign Referers then serve the image. A site's content security policy can refuse the request, which gives an error.
+- Each line gives the file name, the size when Chrome can decode the image, `date:<YYYY-MM-DD>` from the EXIF `DateTimeOriginal` when the image has one, and the URL. A failed URL prints `error: <message> src:<url>`, the others still save, and the exit code is 1. Files are never overwritten: a clash adds `-2`, `-3`, … to the name.
+- Images over 20 MB are refused, and `--max` fails on an image Chrome cannot decode (SVG).
+- Without `--max`, the original bytes are saved, in a format an agent may not be able to view: the first image above is a 258 KB AVIF. `--max 330` saved 248x330 JPEGs of 27 KB and 23 KB.
+- Product photos and article figures often have no alt text, inside a link that has no text either. Such a link prints its largest image after it, without a ref: `[](/p/mh100) e139 ![](https://…/mh100.jpg) 600x600`.
+- Images without alt text (or `title`) that are not inside such a link, and CSS background images, are not listed.
 
 ## Page output
 
@@ -209,6 +234,7 @@ match: https://b.example/search?*
 ```
 
 - The file name without `.md` is the site name. User files live in `~/.config/hushtab/sites/`. Built-in ones ship in `sites/` (`ecosia.md`, used by `search`, and `ecosia-images.md`, used by `images`); a user file overrides a built-in one of the same name. `hushtab sites` lists them.
+- `images: on` (optional frontmatter line): the Keep view prints image URLs and sizes, as with `--images`, so `run` can print a gallery's image URLs and nothing else.
 - `match` (optional): a URL pattern, `*` matches any characters. On a matching page, the page output (not `find` or `snapshot <ref>`) is the Keep view, waiting up to 10 s for its elements. Match only the pages the view is for: a whole-site pattern hides everything else on that site. Without `match`, the Keep view applies only to `run`.
 - `## Steps` (optional): `open <url>`, `fill <element> <text>`, `click <element>`, `select <element> <value>`, `press <key>`, `wait <element>` (up to 10 s). `{input}` is the `run` argument, URL-encoded in `open`.
 - `## Keep`: the elements to print, each with its content, in page order. `## Drop` (optional): elements removed from them.
